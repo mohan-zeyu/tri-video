@@ -438,6 +438,40 @@ def save_student(student, center, out_dir, snapshot, rank, world, no_fsdp, ema=N
         dist.barrier()
 
 
+_SAVE_TURN_GROUP = None
+
+
+def sequential_writer(path):
+    """A torch.distributed.checkpoint FileSystemWriter whose ranks write their shard files one at a time.
+
+    Same file layout and defaults as dcp.save(checkpoint_id=path), so dcp.load reads it unchanged. Rank 0 writes and
+    fsyncs its file, then rank 1, and so on; the turns are kept with barriers on a gloo group with a long timeout, so
+    a slow disk does not trip the NCCL watchdog. On the lab's network disk, two ~11 GB shard files written at once
+    stall at ~8 GB each, while one at a time takes about 47 s (measured 2026-11-28/29)."""
+    import datetime
+    from torch.distributed.checkpoint import FileSystemWriter
+    global _SAVE_TURN_GROUP
+    if _SAVE_TURN_GROUP is None:
+        _SAVE_TURN_GROUP = dist.new_group(backend="gloo", timeout=datetime.timedelta(hours=4))
+    group = _SAVE_TURN_GROUP
+
+    class SequentialFileSystemWriter(FileSystemWriter):
+        def write_data(self, plan, planner):
+            me, result, error = dist.get_rank(), None, None
+            for turn in range(dist.get_world_size()):
+                if turn == me:
+                    try:
+                        result = super().write_data(plan, planner)
+                    except BaseException as e:  # keep the barrier count equal on every rank, then re-raise
+                        error = e
+                dist.barrier(group=group)
+            if error is not None:
+                raise error
+            return result
+
+    return SequentialFileSystemWriter(path, sync_files=True)
+
+
 def save_training_state(student, opt_model, center, opt_center, step, out_dir, rank, world, no_fsdp, ema, rng,
                         *, save_torch_rng=False):
     root = Path(out_dir) / "checkpoint"
@@ -462,7 +496,7 @@ def save_training_state(student, opt_model, center, opt_center, step, out_dir, r
             from torch.distributed.checkpoint.state_dict import get_state_dict
             msd, osd = get_state_dict(student, opt_model)
             dcp.save({"model": msd, "optim": osd, "ema": {str(i): e for i, e in enumerate(ema)} if ema else {}},
-                     checkpoint_id=str(ckpt / "model"))
+                     storage_writer=sequential_writer(str(ckpt / "model")))
     if world > 1:
         dist.barrier()
     if rank == 0:
