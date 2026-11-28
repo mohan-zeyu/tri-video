@@ -14,7 +14,7 @@
   "wide": false
  },
  "bypass": {},
- "approved_gpu_hours": 30,
+ "approved_gpu_hours": 37,
  "train": {
   "steps": 2500,
   "lr": 1e-05,
