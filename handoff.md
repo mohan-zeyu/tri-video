@@ -759,3 +759,41 @@ it is 0.018 below s22_all_means in aesthetics. The inference-only zeros swap cos
 text-video -0.015 vs s32_means (s22_all's swap was within noise on those three). Trained-student guided velocity error
 0.0240 means / 0.0279 zeros (32 held-out prompts x 20 states, whole latent, CFG 5). 12.798 of 18 approved GPU-hours.
 Open: zeros-trained arm, other pair counts (need approval).
+
+
+### error16 and damage16 with nothing exempt, 27-30 November 2026
+
+Both complete, from `configs/studies/error16.json` and `damage16.json` (commit 3bc10ba) via `scripts/center_study.py`.
+Evidence is in `distill-results/error16/` and `distill-results/damage16/`. Each README holds the screens, the
+validation curve, and the 100-prompt means and zeros tables with paired 95% CIs. Lab root
+`/mnt/data/liuzeyu/tri-video-c16-3bc10ba`: everything under `out/study-{error16,damage16}/`, failed attempts kept as
+`train-a0N-oom`, `train-a03-killed` and `partial-saves/`.
+The lab cannot reach GitHub, so the runner's publish was off and results were committed from the research machine.
+
+Both replace 16 pairs per cell (shared on Q and K) by learned means after QK-RMSNorm, in all 30 layers and 20 steps,
+with nothing exempt. error16 ranks pairs by replacement error alone; damage16 by error x partner energy.
+
+Energy of the selected Q pairs over the average Q pair is 0.514 for error16 and 0.304 for damage16. This is pooled
+calibration energy over 64 prompts and 14,400 cells (layers x steps x branches x heads). Selected-pair damage, summed
+over Q and K, is 1.31e6 for error16 and 0.82e6 for damage16. 12.0 of error16's 16 pairs are also in damage22's set.
+
+Velocity error vs the bf16 teacher, guided: 32 held-out prompts x 20 teacher states, whole latent, CFG 5.
+- Training-free, means / zeros: error16 0.1845 / 0.1673; damage16 0.0230 / 0.0260.
+- Trained, means / zeros: error16 0.0195 / 0.0374; damage16 0.0174 / 0.0182.
+
+100 videos, paired 95% CIs (significant when the CI excludes 0):
+- damage16_means vs teacher: nothing significant.
+- error16_means vs teacher: imaging +0.030.
+- damage16_means vs error16_means: imaging -0.022; nothing else significant.
+- damage16_zeros vs damage16_means: dynamic degree +0.07, subject -0.004, background -0.003, motion -0.0008.
+- error16_zeros vs error16_means: text-video -0.007, aesthetics +0.017.
+- damage16_zeros vs error16_zeros: text-video +0.014.
+- Final-latent relative L2 vs teacher (step 20, prompt ratios averaged): 0.561 / 0.563 for damage16 means / zeros;
+  0.576 / 0.649 for error16.
+
+Budgets, raised by the user each time the run stopped: error16 used 41.97 of 46 GPU-hours (approved 14). Its
+update-1,000 and update-2,000 resume-state saves stalled on the lab's network disk four times. A two-file write test
+reproduced the stall, so the trainer now writes the two shards one at a time (6cb1a20), and the run then finished.
+damage16 used 15.34 of 17 (approved 14). Its first attempt reached update 2,420, and the trainer's budget-stop save
+was cut off by the runner's wall limit; it resumed from update 2,000.
+Open: errnorm16 (optional, not run, needs its own approval).
