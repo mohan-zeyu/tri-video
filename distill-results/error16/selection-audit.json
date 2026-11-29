@@ -1,0 +1,34 @@
+{
+  "variant": "policy",
+  "selection": {
+    "policies": [
+      {
+        "criterion": "error",
+        "combine": "shared",
+        "pairs": 16,
+        "rank": "lowest",
+        "role": "mean",
+        "pool": []
+      }
+    ],
+    "wide": false
+  },
+  "selection_hash": "1ef17e870f904c0f",
+  "choice": "16 lowest by error (shared) -> mean",
+  "bypass": {
+    "layers": [],
+    "steps": [],
+    "branches": [],
+    "heads": [],
+    "tokens": null
+  },
+  "pairs_per_cell_q": 16,
+  "pairs_per_cell_k": 16,
+  "content_pairs_per_cell": 0,
+  "wide": false,
+  "cells": 14400,
+  "layers_active": 30,
+  "steps_active": 20,
+  "cells_active": 14400,
+  "scope": "Per layer-step-branch-head cell, pair-level masks over the 64 rotary pairs per head; statistics pooled over the calibration prompts; bypass rules as recorded."
+}

@@ -1,0 +1,30 @@
+{
+  "updates": 2500,
+  "median_seconds_per_update": 6.941929155960679,
+  "time_scope": "Median of logged rank-mean optimizer-update wall time, excluding validation and checkpoint I/O.",
+  "peaks": [
+    {
+      "log": "train-a02.log",
+      "rank": 1,
+      "peak_cuda_allocated_bytes": 23121840128,
+      "wall_seconds": 4345.510064819129
+    },
+    {
+      "log": "train-a02.log",
+      "rank": 0,
+      "peak_cuda_allocated_bytes": 23125194752,
+      "wall_seconds": 4345.200486759888
+    }
+  ],
+  "mu_norm": {
+    "q": [
+      12.271143913269043,
+      12.270870208740234
+    ],
+    "k": [
+      12.71428394317627,
+      12.714016914367676
+    ]
+  },
+  "mu_scope": "Live per-cell Euclidean norm over all 128 mean coordinates, equal average over all cells; first and last logged update."
+}

@@ -1,0 +1,6160 @@
+{
+  "config": {
+    "experiment": "wan-learned-center-20261114",
+    "frames": 45,
+    "height": 480,
+    "width": 480,
+    "steps": 20,
+    "guidance_scale": 5.0,
+    "negative_prompt": "",
+    "fps": 16,
+    "center_policy": "error16 EMA (16 lowest by error (shared) -> mean; nothing exempt (all 30 layers, all 20 steps)): trained means on the selected pairs.",
+    "high_pairs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "modes": [
+      "baseline",
+      "error16_means"
+    ],
+    "vbench_commit": "fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490",
+    "sampling_seed": 20261109,
+    "prompt_scope": "100 prompts sampled without replacement within eight official VBench content-category lists, 13 each animal/architecture/food/human and 12 each lifestyle/plant/scenery/vehicles. One independent deterministic seed per prompt, shared across six arms.",
+    "dimensions": [
+      "subject_consistency",
+      "background_consistency",
+      "motion_smoothness",
+      "dynamic_degree",
+      "aesthetic_quality",
+      "imaging_quality"
+    ],
+    "prompts": [
+      {
+        "id": "v000",
+        "text": "lemur eating grass leaves",
+        "category": "animal",
+        "seed": 2026110900,
+        "audit": true
+      },
+      {
+        "id": "v013",
+        "text": "a miniature house",
+        "category": "architecture",
+        "seed": 2026110913,
+        "audit": true
+      },
+      {
+        "id": "v026",
+        "text": "a broccoli soup on wooden table",
+        "category": "food",
+        "seed": 2026110926,
+        "audit": true
+      },
+      {
+        "id": "v039",
+        "text": "a girl pushing the chair while her sister is on the chair",
+        "category": "human",
+        "seed": 2026110939,
+        "audit": true
+      },
+      {
+        "id": "v052",
+        "text": "modern office waiting room",
+        "category": "lifestyle",
+        "seed": 2026110952,
+        "audit": true
+      },
+      {
+        "id": "v064",
+        "text": "a man holding leaves looking at the camera",
+        "category": "plant",
+        "seed": 2026110964,
+        "audit": true
+      },
+      {
+        "id": "v076",
+        "text": "fireworks display in the sky at night",
+        "category": "scenery",
+        "seed": 2026110976,
+        "audit": true
+      },
+      {
+        "id": "v088",
+        "text": "video of passengers riding a double decker bus during night",
+        "category": "vehicles",
+        "seed": 2026110988,
+        "audit": true
+      },
+      {
+        "id": "v001",
+        "text": "chameleon eating ant",
+        "category": "animal",
+        "seed": 2026110901,
+        "audit": false
+      },
+      {
+        "id": "v014",
+        "text": "red paper lantern decorations hanging outside a building",
+        "category": "architecture",
+        "seed": 2026110914,
+        "audit": false
+      },
+      {
+        "id": "v027",
+        "text": "a mother preparing food with her kids",
+        "category": "food",
+        "seed": 2026110927,
+        "audit": false
+      },
+      {
+        "id": "v040",
+        "text": "cab driver talking to passenger",
+        "category": "human",
+        "seed": 2026110940,
+        "audit": false
+      },
+      {
+        "id": "v053",
+        "text": "woman painting at home",
+        "category": "lifestyle",
+        "seed": 2026110953,
+        "audit": false
+      },
+      {
+        "id": "v065",
+        "text": "green moss in forest nature",
+        "category": "plant",
+        "seed": 2026110965,
+        "audit": false
+      },
+      {
+        "id": "v077",
+        "text": "video of ocean during daytime",
+        "category": "scenery",
+        "seed": 2026110977,
+        "audit": false
+      },
+      {
+        "id": "v089",
+        "text": "cargo train traveling on the mountainside",
+        "category": "vehicles",
+        "seed": 2026110989,
+        "audit": false
+      },
+      {
+        "id": "v002",
+        "text": "a raccoon climbing a tree",
+        "category": "animal",
+        "seed": 2026110902,
+        "audit": false
+      },
+      {
+        "id": "v015",
+        "text": "modern wooden house interior",
+        "category": "architecture",
+        "seed": 2026110915,
+        "audit": false
+      },
+      {
+        "id": "v028",
+        "text": "boy getting a dumpling using chopsticks",
+        "category": "food",
+        "seed": 2026110928,
+        "audit": false
+      },
+      {
+        "id": "v041",
+        "text": "friends talking while on the basketball court",
+        "category": "human",
+        "seed": 2026110941,
+        "audit": false
+      },
+      {
+        "id": "v054",
+        "text": "woman and man in pajamas working from home",
+        "category": "lifestyle",
+        "seed": 2026110954,
+        "audit": false
+      },
+      {
+        "id": "v066",
+        "text": "a shadow of a swaying plant",
+        "category": "plant",
+        "seed": 2026110966,
+        "audit": false
+      },
+      {
+        "id": "v078",
+        "text": "scenery of desert landscape",
+        "category": "scenery",
+        "seed": 2026110978,
+        "audit": false
+      },
+      {
+        "id": "v090",
+        "text": "video of blinking traffic lights",
+        "category": "vehicles",
+        "seed": 2026110990,
+        "audit": false
+      },
+      {
+        "id": "v003",
+        "text": "koala eating leaves from a branch",
+        "category": "animal",
+        "seed": 2026110903,
+        "audit": false
+      },
+      {
+        "id": "v016",
+        "text": "silhouette of a building",
+        "category": "architecture",
+        "seed": 2026110916,
+        "audit": false
+      },
+      {
+        "id": "v029",
+        "text": "fresh dim sum set up on a bamboo steam tray for cooking",
+        "category": "food",
+        "seed": 2026110929,
+        "audit": false
+      },
+      {
+        "id": "v042",
+        "text": "brother and sister using hammock",
+        "category": "human",
+        "seed": 2026110942,
+        "audit": false
+      },
+      {
+        "id": "v055",
+        "text": "a toolbox and a paint roller beside a huge package in a room",
+        "category": "lifestyle",
+        "seed": 2026110955,
+        "audit": false
+      },
+      {
+        "id": "v067",
+        "text": "tree with golden leaves",
+        "category": "plant",
+        "seed": 2026110967,
+        "audit": false
+      },
+      {
+        "id": "v079",
+        "text": "sun view through a spider web",
+        "category": "scenery",
+        "seed": 2026110979,
+        "audit": false
+      },
+      {
+        "id": "v091",
+        "text": "a modern railway station in malaysia use for public transportation",
+        "category": "vehicles",
+        "seed": 2026110991,
+        "audit": false
+      },
+      {
+        "id": "v004",
+        "text": "paper cut out of a pair of hands a whale and a heart",
+        "category": "animal",
+        "seed": 2026110904,
+        "audit": false
+      },
+      {
+        "id": "v017",
+        "text": "candle on a jar and a house figurine on a surface",
+        "category": "architecture",
+        "seed": 2026110917,
+        "audit": false
+      },
+      {
+        "id": "v030",
+        "text": "a man eating a donut",
+        "category": "food",
+        "seed": 2026110930,
+        "audit": false
+      },
+      {
+        "id": "v043",
+        "text": "couple dancing with body paint",
+        "category": "human",
+        "seed": 2026110943,
+        "audit": false
+      },
+      {
+        "id": "v056",
+        "text": "video of a bathroom interior",
+        "category": "lifestyle",
+        "seed": 2026110956,
+        "audit": false
+      },
+      {
+        "id": "v068",
+        "text": "forest trees and a medieval castle at sunset",
+        "category": "plant",
+        "seed": 2026110968,
+        "audit": false
+      },
+      {
+        "id": "v080",
+        "text": "scenic view from wooden pathway",
+        "category": "scenery",
+        "seed": 2026110980,
+        "audit": false
+      },
+      {
+        "id": "v092",
+        "text": "drone view of an illuminated bridge across a river",
+        "category": "vehicles",
+        "seed": 2026110992,
+        "audit": false
+      },
+      {
+        "id": "v005",
+        "text": "a frog eating an ant",
+        "category": "animal",
+        "seed": 2026110905,
+        "audit": false
+      },
+      {
+        "id": "v018",
+        "text": "house in village",
+        "category": "architecture",
+        "seed": 2026110918,
+        "audit": false
+      },
+      {
+        "id": "v031",
+        "text": "preparing a cocktail drink",
+        "category": "food",
+        "seed": 2026110931,
+        "audit": false
+      },
+      {
+        "id": "v044",
+        "text": "teacher writing on her notebook",
+        "category": "human",
+        "seed": 2026110944,
+        "audit": false
+      },
+      {
+        "id": "v057",
+        "text": "a woman in a locker room",
+        "category": "lifestyle",
+        "seed": 2026110957,
+        "audit": false
+      },
+      {
+        "id": "v069",
+        "text": "flower field near the waterfall",
+        "category": "plant",
+        "seed": 2026110969,
+        "audit": false
+      },
+      {
+        "id": "v081",
+        "text": "close up view of swaying white flowers and leaves",
+        "category": "scenery",
+        "seed": 2026110981,
+        "audit": false
+      },
+      {
+        "id": "v093",
+        "text": "man wearing motorcycle helmet looking at the camera",
+        "category": "vehicles",
+        "seed": 2026110993,
+        "audit": false
+      },
+      {
+        "id": "v006",
+        "text": "a tortoise covered with algae",
+        "category": "animal",
+        "seed": 2026110906,
+        "audit": false
+      },
+      {
+        "id": "v019",
+        "text": "view of the sky through a building",
+        "category": "architecture",
+        "seed": 2026110919,
+        "audit": false
+      },
+      {
+        "id": "v032",
+        "text": "grilling a meat on a charcoal grill",
+        "category": "food",
+        "seed": 2026110932,
+        "audit": false
+      },
+      {
+        "id": "v045",
+        "text": "a group of campers with a cute dog",
+        "category": "human",
+        "seed": 2026110945,
+        "audit": false
+      },
+      {
+        "id": "v058",
+        "text": "aerial shot of interior of the warehouse",
+        "category": "lifestyle",
+        "seed": 2026110958,
+        "audit": false
+      },
+      {
+        "id": "v070",
+        "text": "a mossy fountain and green plants in a botanical garden",
+        "category": "plant",
+        "seed": 2026110970,
+        "audit": false
+      },
+      {
+        "id": "v082",
+        "text": "a bonfire near river",
+        "category": "scenery",
+        "seed": 2026110982,
+        "audit": false
+      },
+      {
+        "id": "v094",
+        "text": "a woman in a halloween costume posing on a motorcycle",
+        "category": "vehicles",
+        "seed": 2026110994,
+        "audit": false
+      },
+      {
+        "id": "v007",
+        "text": "a pig wallowing in mud",
+        "category": "animal",
+        "seed": 2026110907,
+        "audit": false
+      },
+      {
+        "id": "v020",
+        "text": "aerial view of the highway and building in a city",
+        "category": "architecture",
+        "seed": 2026110920,
+        "audit": false
+      },
+      {
+        "id": "v033",
+        "text": "an orange fruit cut in half",
+        "category": "food",
+        "seed": 2026110933,
+        "audit": false
+      },
+      {
+        "id": "v046",
+        "text": "a man video recording the movie in theater",
+        "category": "human",
+        "seed": 2026110946,
+        "audit": false
+      },
+      {
+        "id": "v059",
+        "text": "sunlight inside a room",
+        "category": "lifestyle",
+        "seed": 2026110959,
+        "audit": false
+      },
+      {
+        "id": "v071",
+        "text": "a woman opening a book with a flower inside",
+        "category": "plant",
+        "seed": 2026110971,
+        "audit": false
+      },
+      {
+        "id": "v083",
+        "text": "view of the sea from an abandoned building",
+        "category": "scenery",
+        "seed": 2026110983,
+        "audit": false
+      },
+      {
+        "id": "v095",
+        "text": "drone footage of a wreck ship on shore",
+        "category": "vehicles",
+        "seed": 2026110995,
+        "audit": false
+      },
+      {
+        "id": "v008",
+        "text": "spider making a web",
+        "category": "animal",
+        "seed": 2026110908,
+        "audit": false
+      },
+      {
+        "id": "v021",
+        "text": "city view reflected on a glass building",
+        "category": "architecture",
+        "seed": 2026110921,
+        "audit": false
+      },
+      {
+        "id": "v034",
+        "text": "grilling a steak on a pan grill",
+        "category": "food",
+        "seed": 2026110934,
+        "audit": false
+      },
+      {
+        "id": "v047",
+        "text": "pregnant woman exercising with trainer",
+        "category": "human",
+        "seed": 2026110947,
+        "audit": false
+      },
+      {
+        "id": "v060",
+        "text": "a person sanitizing an office space using smoke machine",
+        "category": "lifestyle",
+        "seed": 2026110960,
+        "audit": false
+      },
+      {
+        "id": "v072",
+        "text": "trees in the forest during sunny day",
+        "category": "plant",
+        "seed": 2026110972,
+        "audit": false
+      },
+      {
+        "id": "v084",
+        "text": "view of golden domed church",
+        "category": "scenery",
+        "seed": 2026110984,
+        "audit": false
+      },
+      {
+        "id": "v096",
+        "text": "boat sailing in the middle of the ocean",
+        "category": "vehicles",
+        "seed": 2026110996,
+        "audit": false
+      },
+      {
+        "id": "v009",
+        "text": "an american crocodile",
+        "category": "animal",
+        "seed": 2026110909,
+        "audit": false
+      },
+      {
+        "id": "v022",
+        "text": "time lapse footage of the sun light in front of a small house porch",
+        "category": "architecture",
+        "seed": 2026110922,
+        "audit": false
+      },
+      {
+        "id": "v035",
+        "text": "girl peeling a banana",
+        "category": "food",
+        "seed": 2026110935,
+        "audit": false
+      },
+      {
+        "id": "v048",
+        "text": "a family wearing paper bag masks",
+        "category": "human",
+        "seed": 2026110948,
+        "audit": false
+      },
+      {
+        "id": "v061",
+        "text": "a woman recording herself while exercising at home",
+        "category": "lifestyle",
+        "seed": 2026110961,
+        "audit": false
+      },
+      {
+        "id": "v073",
+        "text": "plucking leaves from plant",
+        "category": "plant",
+        "seed": 2026110973,
+        "audit": false
+      },
+      {
+        "id": "v085",
+        "text": "waterfalls in between mountain",
+        "category": "scenery",
+        "seed": 2026110985,
+        "audit": false
+      },
+      {
+        "id": "v097",
+        "text": "people in queue to military ship",
+        "category": "vehicles",
+        "seed": 2026110997,
+        "audit": false
+      },
+      {
+        "id": "v010",
+        "text": "cat licking another cat",
+        "category": "animal",
+        "seed": 2026110910,
+        "audit": false
+      },
+      {
+        "id": "v023",
+        "text": "waterfall and house",
+        "category": "architecture",
+        "seed": 2026110923,
+        "audit": false
+      },
+      {
+        "id": "v036",
+        "text": "pancake with blueberry on the top",
+        "category": "food",
+        "seed": 2026110936,
+        "audit": false
+      },
+      {
+        "id": "v049",
+        "text": "woman adding honey to the cinnamon rolls",
+        "category": "human",
+        "seed": 2026110949,
+        "audit": false
+      },
+      {
+        "id": "v062",
+        "text": "a family stacking cardboard boxes in a room",
+        "category": "lifestyle",
+        "seed": 2026110962,
+        "audit": false
+      },
+      {
+        "id": "v074",
+        "text": "reflection of tree branches",
+        "category": "plant",
+        "seed": 2026110974,
+        "audit": false
+      },
+      {
+        "id": "v086",
+        "text": "close up view of lighted candles",
+        "category": "scenery",
+        "seed": 2026110986,
+        "audit": false
+      },
+      {
+        "id": "v098",
+        "text": "video of a kayak boat in a river",
+        "category": "vehicles",
+        "seed": 2026110998,
+        "audit": false
+      },
+      {
+        "id": "v011",
+        "text": "brown chicken hunting for its food",
+        "category": "animal",
+        "seed": 2026110911,
+        "audit": false
+      },
+      {
+        "id": "v024",
+        "text": "a beach house built over a seawall protected from the sea waves",
+        "category": "architecture",
+        "seed": 2026110924,
+        "audit": false
+      },
+      {
+        "id": "v037",
+        "text": "a chef cutting sushi rolls",
+        "category": "food",
+        "seed": 2026110937,
+        "audit": false
+      },
+      {
+        "id": "v050",
+        "text": "a child playing with water",
+        "category": "human",
+        "seed": 2026110950,
+        "audit": false
+      },
+      {
+        "id": "v063",
+        "text": "man doing handstand in indoor garden",
+        "category": "lifestyle",
+        "seed": 2026110963,
+        "audit": false
+      },
+      {
+        "id": "v075",
+        "text": "a coconut tree by the house",
+        "category": "plant",
+        "seed": 2026110975,
+        "audit": false
+      },
+      {
+        "id": "v087",
+        "text": "a dark clouds over shadowing the full moon",
+        "category": "scenery",
+        "seed": 2026110987,
+        "audit": false
+      },
+      {
+        "id": "v099",
+        "text": "a white yacht traveling on a river and passing under the bridge",
+        "category": "vehicles",
+        "seed": 2026110999,
+        "audit": false
+      },
+      {
+        "id": "v012",
+        "text": "wild rabbit in a green meadow",
+        "category": "animal",
+        "seed": 2026110912,
+        "audit": false
+      },
+      {
+        "id": "v025",
+        "text": "water tower on the desert",
+        "category": "architecture",
+        "seed": 2026110925,
+        "audit": false
+      },
+      {
+        "id": "v038",
+        "text": "little boy pretending to eat the watermelon",
+        "category": "food",
+        "seed": 2026110938,
+        "audit": false
+      },
+      {
+        "id": "v051",
+        "text": "a man in a hoodie and woman with a red bandana talking to each other and smiling",
+        "category": "human",
+        "seed": 2026110951,
+        "audit": false
+      }
+    ],
+    "arms": {
+      "baseline": "teacher, replacement off (reused from the completed benchmark)",
+      "static": "teacher weights + calibrated per-step means, no training (stage 0)",
+      "student_s1": "teacher weights + stage-1 trained means",
+      "student": "stage-3 distilled weights + trained means",
+      "dense_control": "stage-2/3 recipe without replacement (center mode off)",
+      "deletion": "stage-2/3 recipe with HIGH coordinates zeroed (center mode delete)"
+    },
+    "note": "Same 100 prompts and seeds as center_benchmark_wan.json so every arm pairs with the existing baseline/all/high videos."
+  },
+  "dimensions": {
+    "subject_consistency": {
+      "means": {
+        "baseline": 0.9639986982128836,
+        "error16_means": 0.9664927879856393
+      },
+      "paired": {
+        "error16_means_minus_baseline": {
+          "mean": 0.0024940897727554435,
+          "ci95": [
+            -0.003645881890996625,
+            0.009015796464021229
+          ],
+          "lower_prompts": 51,
+          "equal_prompts": 0,
+          "higher_prompts": 49
+        }
+      },
+      "categories": {
+        "animal": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.9453127001236368,
+            "error16_means": 0.9575747853809303
+          }
+        },
+        "architecture": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.9946848500025022,
+            "error16_means": 0.9937861595120465
+          }
+        },
+        "food": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.9444492474406748,
+            "error16_means": 0.9686642960755976
+          }
+        },
+        "human": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.9522222223190161,
+            "error16_means": 0.9444024902019468
+          }
+        },
+        "lifestyle": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.9764614763923665,
+            "error16_means": 0.9751431545186224
+          }
+        },
+        "plant": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.9769564009074009,
+            "error16_means": 0.9819882155932261
+          }
+        },
+        "scenery": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.9766586950105247,
+            "error16_means": 0.9616219395150742
+          }
+        },
+        "vehicles": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.9468544745874224,
+            "error16_means": 0.9488898814853393
+          }
+        }
+      },
+      "per_prompt": {
+        "v000": {
+          "baseline": 0.9205445444042032,
+          "error16_means": 0.9191785298965194
+        },
+        "v013": {
+          "baseline": 0.9977922825650736,
+          "error16_means": 0.9978228123350577
+        },
+        "v026": {
+          "baseline": 0.9990251761945811,
+          "error16_means": 0.9994651085951112
+        },
+        "v039": {
+          "baseline": 0.9245662519877608,
+          "error16_means": 0.941496070813049
+        },
+        "v052": {
+          "baseline": 0.9991650114005263,
+          "error16_means": 0.9993368007920005
+        },
+        "v064": {
+          "baseline": 0.9901054189963774,
+          "error16_means": 0.985496162013574
+        },
+        "v076": {
+          "baseline": 0.9564466720277612,
+          "error16_means": 0.86500694738193
+        },
+        "v088": {
+          "baseline": 0.8550103543834253,
+          "error16_means": 0.8779472776434638
+        },
+        "v001": {
+          "baseline": 0.772319669411941,
+          "error16_means": 0.9124436974525452
+        },
+        "v014": {
+          "baseline": 0.9983377795327794,
+          "error16_means": 0.9983972263607112
+        },
+        "v027": {
+          "baseline": 0.9859603988853368,
+          "error16_means": 0.9662088074467399
+        },
+        "v040": {
+          "baseline": 0.9711371524767443,
+          "error16_means": 0.9756572686813094
+        },
+        "v053": {
+          "baseline": 0.986072613434358,
+          "error16_means": 0.9810096018693664
+        },
+        "v065": {
+          "baseline": 0.9968196864832531,
+          "error16_means": 0.9969197843562473
+        },
+        "v077": {
+          "baseline": 0.9780217619104818,
+          "error16_means": 0.9769144315611232
+        },
+        "v089": {
+          "baseline": 0.9085831818255511,
+          "error16_means": 0.8682827922430906
+        },
+        "v002": {
+          "baseline": 0.9554466544227167,
+          "error16_means": 0.9476336599750952
+        },
+        "v015": {
+          "baseline": 0.9988845403898846,
+          "error16_means": 0.9988289428028193
+        },
+        "v028": {
+          "baseline": 0.9194851456718012,
+          "error16_means": 0.9589321518486197
+        },
+        "v041": {
+          "baseline": 0.9088831706480547,
+          "error16_means": 0.9013961242003874
+        },
+        "v054": {
+          "baseline": 0.9933164302598346,
+          "error16_means": 0.9932534918189049
+        },
+        "v066": {
+          "baseline": 0.9686770811676979,
+          "error16_means": 0.9880119650201364
+        },
+        "v078": {
+          "baseline": 0.9959501637653871,
+          "error16_means": 0.9977021271532233
+        },
+        "v090": {
+          "baseline": 0.9147767709060148,
+          "error16_means": 0.8857967934825204
+        },
+        "v003": {
+          "baseline": 0.9918735352429476,
+          "error16_means": 0.9897463511336934
+        },
+        "v016": {
+          "baseline": 0.999467593702403,
+          "error16_means": 0.9987272532148794
+        },
+        "v029": {
+          "baseline": 0.9976279972629114,
+          "error16_means": 0.9927843334999952
+        },
+        "v042": {
+          "baseline": 0.978300119665536,
+          "error16_means": 0.9585717252709649
+        },
+        "v055": {
+          "baseline": 0.9950024248524145,
+          "error16_means": 0.999075485901399
+        },
+        "v067": {
+          "baseline": 0.9983419938520952,
+          "error16_means": 0.9980376613411036
+        },
+        "v079": {
+          "baseline": 0.995569228448651,
+          "error16_means": 0.9937017133290117
+        },
+        "v091": {
+          "baseline": 0.9180228744040836,
+          "error16_means": 0.9409629133614626
+        },
+        "v004": {
+          "baseline": 0.8612034290351651,
+          "error16_means": 0.9654504616152156
+        },
+        "v017": {
+          "baseline": 0.9991021955555136,
+          "error16_means": 0.9992263818329031
+        },
+        "v030": {
+          "baseline": 0.978061399676583,
+          "error16_means": 0.9844513311982155
+        },
+        "v043": {
+          "baseline": 0.9179961864243854,
+          "error16_means": 0.9026269763708115
+        },
+        "v056": {
+          "baseline": 0.9995285028761084,
+          "error16_means": 0.9991700046441772
+        },
+        "v068": {
+          "baseline": 0.9977522824298252,
+          "error16_means": 0.9964040463620966
+        },
+        "v080": {
+          "baseline": 0.9965131689201702,
+          "error16_means": 0.99789593775164
+        },
+        "v092": {
+          "baseline": 0.9979882470586083,
+          "error16_means": 0.9891844154758886
+        },
+        "v005": {
+          "baseline": 0.9758762148293582,
+          "error16_means": 0.9446354359388351
+        },
+        "v018": {
+          "baseline": 0.9918885969302871,
+          "error16_means": 0.9903114648027853
+        },
+        "v031": {
+          "baseline": 0.9818633225831118,
+          "error16_means": 0.9745925631035458
+        },
+        "v044": {
+          "baseline": 0.9930453456260941,
+          "error16_means": 0.9932456930929964
+        },
+        "v057": {
+          "baseline": 0.9553299898451025,
+          "error16_means": 0.9558832814747636
+        },
+        "v069": {
+          "baseline": 0.9872179356488314,
+          "error16_means": 0.9956030324101448
+        },
+        "v081": {
+          "baseline": 0.9106283689087088,
+          "error16_means": 0.8293121294541792
+        },
+        "v093": {
+          "baseline": 0.993137692863291,
+          "error16_means": 0.9927296848459677
+        },
+        "v006": {
+          "baseline": 0.9488552239808169,
+          "error16_means": 0.981880674985322
+        },
+        "v019": {
+          "baseline": 0.998791057955135,
+          "error16_means": 0.9976619190790437
+        },
+        "v032": {
+          "baseline": 0.9661113213409077,
+          "error16_means": 0.969335713847117
+        },
+        "v045": {
+          "baseline": 0.9944954792206938,
+          "error16_means": 0.9517457850954749
+        },
+        "v058": {
+          "baseline": 0.996098046953028,
+          "error16_means": 0.9972745092077688
+        },
+        "v070": {
+          "baseline": 0.9815783053636551,
+          "error16_means": 0.9953597756949338
+        },
+        "v082": {
+          "baseline": 0.9956784932450815,
+          "error16_means": 0.9884540696035732
+        },
+        "v094": {
+          "baseline": 0.9705411331220106,
+          "error16_means": 0.9600634026256475
+        },
+        "v007": {
+          "baseline": 0.9679593267765912,
+          "error16_means": 0.9372318346392025
+        },
+        "v020": {
+          "baseline": 0.9792253950780089,
+          "error16_means": 0.9605030857703902
+        },
+        "v033": {
+          "baseline": 0.8839823820374229,
+          "error16_means": 0.9929522160779346
+        },
+        "v046": {
+          "baseline": 0.9226382720199499,
+          "error16_means": 0.9406589154492725
+        },
+        "v059": {
+          "baseline": 0.9969803697683595,
+          "error16_means": 0.9785017323764887
+        },
+        "v071": {
+          "baseline": 0.8994228033856912,
+          "error16_means": 0.9131893949075178
+        },
+        "v083": {
+          "baseline": 0.9976794970306483,
+          "error16_means": 0.9909271489490162
+        },
+        "v095": {
+          "baseline": 0.9908044954592531,
+          "error16_means": 0.9976940304040909
+        },
+        "v008": {
+          "baseline": 0.9611883319237016,
+          "error16_means": 0.9708575315096162
+        },
+        "v021": {
+          "baseline": 0.9991688484495337,
+          "error16_means": 0.9990123408761892
+        },
+        "v034": {
+          "baseline": 0.8840329078110781,
+          "error16_means": 0.9040451645851135
+        },
+        "v047": {
+          "baseline": 0.9743043434890833,
+          "error16_means": 0.905603711577979
+        },
+        "v060": {
+          "baseline": 0.9077465459704399,
+          "error16_means": 0.9265005554665219
+        },
+        "v072": {
+          "baseline": 0.9963159852407195,
+          "error16_means": 0.9980013885281303
+        },
+        "v084": {
+          "baseline": 0.9972662471912124,
+          "error16_means": 0.9960671175609935
+        },
+        "v096": {
+          "baseline": 0.9834139069372957,
+          "error16_means": 0.9758104709061709
+        },
+        "v009": {
+          "baseline": 0.9887213916941122,
+          "error16_means": 0.9846037450161848
+        },
+        "v022": {
+          "baseline": 0.9783290489153429,
+          "error16_means": 0.9908554594625126
+        },
+        "v035": {
+          "baseline": 0.9464158327742056,
+          "error16_means": 0.9836781045252626
+        },
+        "v048": {
+          "baseline": 0.9564749510450796,
+          "error16_means": 0.9665299931710417
+        },
+        "v061": {
+          "baseline": 0.9486254589124159,
+          "error16_means": 0.9522132142023607
+        },
+        "v073": {
+          "baseline": 0.922276878898794,
+          "error16_means": 0.9243243790485642
+        },
+        "v085": {
+          "baseline": 0.987431642006744,
+          "error16_means": 0.9761223264715888
+        },
+        "v097": {
+          "baseline": 0.9123170687393709,
+          "error16_means": 0.9413650435480204
+        },
+        "v010": {
+          "baseline": 0.981641409072009,
+          "error16_means": 0.9850268763574687
+        },
+        "v023": {
+          "baseline": 0.9979118074883114,
+          "error16_means": 0.993584078821269
+        },
+        "v036": {
+          "baseline": 0.9990050311792981,
+          "error16_means": 0.9993490854447539
+        },
+        "v049": {
+          "baseline": 0.9632346901026639,
+          "error16_means": 0.9341100406917658
+        },
+        "v062": {
+          "baseline": 0.9613118720325556,
+          "error16_means": 0.960284105756066
+        },
+        "v074": {
+          "baseline": 0.9859071922573176,
+          "error16_means": 0.9939774322238836
+        },
+        "v086": {
+          "baseline": 0.9117915494875475,
+          "error16_means": 0.9377262497490103
+        },
+        "v098": {
+          "baseline": 0.9264345473863862,
+          "error16_means": 0.9638992358337749
+        },
+        "v011": {
+          "baseline": 0.9686078815297647,
+          "error16_means": 0.9387168809771538
+        },
+        "v024": {
+          "baseline": 0.995287612080574,
+          "error16_means": 0.9964663569222797
+        },
+        "v037": {
+          "baseline": 0.906266107477925,
+          "error16_means": 0.9018613669005308
+        },
+        "v050": {
+          "baseline": 0.9059419110417366,
+          "error16_means": 0.9410638497634367
+        },
+        "v063": {
+          "baseline": 0.9783604504032568,
+          "error16_means": 0.9592150707136501
+        },
+        "v075": {
+          "baseline": 0.9990612471645529,
+          "error16_means": 0.9985335652123798
+        },
+        "v087": {
+          "baseline": 0.9969275471839038,
+          "error16_means": 0.9896330752155997
+        },
+        "v099": {
+          "baseline": 0.9912234219637784,
+          "error16_means": 0.992942517453974
+        },
+        "v012": {
+          "baseline": 0.9948274892839518,
+          "error16_means": 0.9710665304552425
+        },
+        "v025": {
+          "baseline": 0.9967162913896821,
+          "error16_means": 0.9978227513757619
+        },
+        "v038": {
+          "baseline": 0.8300031938336112,
+          "error16_means": 0.9649799019098282
+        },
+        "v051": {
+          "baseline": 0.9678710163994269,
+          "error16_means": 0.9645262184468183
+        }
+      }
+    },
+    "background_consistency": {
+      "means": {
+        "baseline": 0.9764660089666193,
+        "error16_means": 0.9771073219992898
+      },
+      "paired": {
+        "error16_means_minus_baseline": {
+          "mean": 0.0006413130326704552,
+          "ci95": [
+            -0.0024424022327769915,
+            0.0037359313964843784
+          ],
+          "lower_prompts": 57,
+          "equal_prompts": 0,
+          "higher_prompts": 43
+        }
+      },
+      "categories": {
+        "animal": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.9722554667012674,
+            "error16_means": 0.9791789021525349
+          }
+        },
+        "architecture": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.9921418303376309,
+            "error16_means": 0.9893653709571679
+          }
+        },
+        "food": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.9740954845935315,
+            "error16_means": 0.9808921547202799
+          }
+        },
+        "human": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.9596544812609266,
+            "error16_means": 0.9594141820093968
+          }
+        },
+        "lifestyle": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.9839486786813447,
+            "error16_means": 0.9819853811553031
+          }
+        },
+        "plant": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.9786057905717329,
+            "error16_means": 0.9850043094519413
+          }
+        },
+        "scenery": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.986944025213068,
+            "error16_means": 0.9796068596117423
+          }
+        },
+        "vehicles": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.9647253787878788,
+            "error16_means": 0.9613763057824337
+          }
+        }
+      },
+      "per_prompt": {
+        "v000": {
+          "baseline": 0.95306396484375,
+          "error16_means": 0.9717684659090909
+        },
+        "v013": {
+          "baseline": 0.9913163618607954,
+          "error16_means": 0.9940352006392046
+        },
+        "v026": {
+          "baseline": 0.998046875,
+          "error16_means": 0.9991177645596591
+        },
+        "v039": {
+          "baseline": 0.9590176669034091,
+          "error16_means": 0.9589621803977273
+        },
+        "v052": {
+          "baseline": 0.9988847212357954,
+          "error16_means": 0.9965487393465909
+        },
+        "v064": {
+          "baseline": 0.9803355823863636,
+          "error16_means": 0.9743985262784091
+        },
+        "v076": {
+          "baseline": 0.9802079634232954,
+          "error16_means": 0.9510165127840909
+        },
+        "v088": {
+          "baseline": 0.9162930575284091,
+          "error16_means": 0.9200106534090909
+        },
+        "v001": {
+          "baseline": 0.9321677468039773,
+          "error16_means": 0.9743596857244318
+        },
+        "v014": {
+          "baseline": 0.9942127574573864,
+          "error16_means": 0.9939186789772727
+        },
+        "v027": {
+          "baseline": 0.9930142489346591,
+          "error16_means": 0.9750699129971591
+        },
+        "v040": {
+          "baseline": 0.9652266068892046,
+          "error16_means": 0.9717296253551136
+        },
+        "v053": {
+          "baseline": 0.9877485795454546,
+          "error16_means": 0.9917214133522727
+        },
+        "v065": {
+          "baseline": 0.9983354048295454,
+          "error16_means": 0.9985684481534091
+        },
+        "v077": {
+          "baseline": 0.9830044833096591,
+          "error16_means": 0.9910777698863636
+        },
+        "v089": {
+          "baseline": 0.9463112571022727,
+          "error16_means": 0.9155106977982954
+        },
+        "v002": {
+          "baseline": 0.9756580699573864,
+          "error16_means": 0.9793812144886364
+        },
+        "v015": {
+          "baseline": 0.9975086558948864,
+          "error16_means": 0.9951282848011364
+        },
+        "v028": {
+          "baseline": 0.9713190252130682,
+          "error16_means": 0.9700927734375
+        },
+        "v041": {
+          "baseline": 0.9263194691051136,
+          "error16_means": 0.9339655095880682
+        },
+        "v054": {
+          "baseline": 0.9965265447443182,
+          "error16_means": 0.9924260919744318
+        },
+        "v066": {
+          "baseline": 0.9841586026278409,
+          "error16_means": 0.9880759499289773
+        },
+        "v078": {
+          "baseline": 0.9837812943892046,
+          "error16_means": 0.9882313121448864
+        },
+        "v090": {
+          "baseline": 0.94140625,
+          "error16_means": 0.9270241477272727
+        },
+        "v003": {
+          "baseline": 0.98736572265625,
+          "error16_means": 0.9897793856534091
+        },
+        "v016": {
+          "baseline": 0.9946122602982954,
+          "error16_means": 0.9932472922585227
+        },
+        "v029": {
+          "baseline": 0.9964544122869318,
+          "error16_means": 0.9877541281960227
+        },
+        "v042": {
+          "baseline": 0.9651933149857954,
+          "error16_means": 0.96099853515625
+        },
+        "v055": {
+          "baseline": 0.9961492365056818,
+          "error16_means": 0.9979081587357954
+        },
+        "v067": {
+          "baseline": 0.99871826171875,
+          "error16_means": 0.9987626509232954
+        },
+        "v079": {
+          "baseline": 0.9901511452414773,
+          "error16_means": 0.9853127219460227
+        },
+        "v091": {
+          "baseline": 0.9732998934659091,
+          "error16_means": 0.9669688831676136
+        },
+        "v004": {
+          "baseline": 0.9446300159801136,
+          "error16_means": 0.9822942560369318
+        },
+        "v017": {
+          "baseline": 0.9973921342329546,
+          "error16_means": 0.9980246803977273
+        },
+        "v030": {
+          "baseline": 0.9814009232954546,
+          "error16_means": 0.9777332652698864
+        },
+        "v043": {
+          "baseline": 0.9462058327414773,
+          "error16_means": 0.9418168501420454
+        },
+        "v056": {
+          "baseline": 0.9992731267755682,
+          "error16_means": 0.9966652610085227
+        },
+        "v068": {
+          "baseline": 0.9677013050426136,
+          "error16_means": 0.9924871271306818
+        },
+        "v080": {
+          "baseline": 0.9926813299005682,
+          "error16_means": 0.9803688742897727
+        },
+        "v092": {
+          "baseline": 0.9946400035511364,
+          "error16_means": 0.9802357066761364
+        },
+        "v005": {
+          "baseline": 0.9882035688920454,
+          "error16_means": 0.9770951704545454
+        },
+        "v018": {
+          "baseline": 0.98907470703125,
+          "error16_means": 0.9895463423295454
+        },
+        "v031": {
+          "baseline": 0.9915272105823864,
+          "error16_means": 0.9823497425426136
+        },
+        "v044": {
+          "baseline": 0.9946677468039773,
+          "error16_means": 0.9938631924715909
+        },
+        "v057": {
+          "baseline": 0.9570201526988636,
+          "error16_means": 0.9712080522017046
+        },
+        "v069": {
+          "baseline": 0.9892689098011364,
+          "error16_means": 0.9889415394176136
+        },
+        "v081": {
+          "baseline": 0.9759632457386364,
+          "error16_means": 0.9470658735795454
+        },
+        "v093": {
+          "baseline": 0.9897128018465909,
+          "error16_means": 0.9857233220880682
+        },
+        "v006": {
+          "baseline": 0.9699485085227273,
+          "error16_means": 0.9862948330965909
+        },
+        "v019": {
+          "baseline": 0.9954057173295454,
+          "error16_means": 0.9938243519176136
+        },
+        "v032": {
+          "baseline": 0.9854625355113636,
+          "error16_means": 0.9814508611505682
+        },
+        "v045": {
+          "baseline": 0.9946011629971591,
+          "error16_means": 0.9713356711647727
+        },
+        "v058": {
+          "baseline": 0.9880260120738636,
+          "error16_means": 0.9952670010653409
+        },
+        "v070": {
+          "baseline": 0.9843084161931818,
+          "error16_means": 0.9970925071022727
+        },
+        "v082": {
+          "baseline": 0.99200439453125,
+          "error16_means": 0.9919489080255682
+        },
+        "v094": {
+          "baseline": 0.9635453657670454,
+          "error16_means": 0.9530251242897727
+        },
+        "v007": {
+          "baseline": 0.9768454811789773,
+          "error16_means": 0.9605712890625
+        },
+        "v020": {
+          "baseline": 0.9810014204545454,
+          "error16_means": 0.9679731889204546
+        },
+        "v033": {
+          "baseline": 0.9639448686079546,
+          "error16_means": 0.9899957830255682
+        },
+        "v046": {
+          "baseline": 0.9606378728693182,
+          "error16_means": 0.9557328657670454
+        },
+        "v059": {
+          "baseline": 0.9951671253551136,
+          "error16_means": 0.9748035777698864
+        },
+        "v071": {
+          "baseline": 0.9083973277698864,
+          "error16_means": 0.9349698153409091
+        },
+        "v083": {
+          "baseline": 0.9968650124289773,
+          "error16_means": 0.9710027521306818
+        },
+        "v095": {
+          "baseline": 0.9945956143465909,
+          "error16_means": 0.9931807084517046
+        },
+        "v008": {
+          "baseline": 0.9638283469460227,
+          "error16_means": 0.9725841175426136
+        },
+        "v021": {
+          "baseline": 0.9974143288352273,
+          "error16_means": 0.9971202503551136
+        },
+        "v034": {
+          "baseline": 0.9608487215909091,
+          "error16_means": 0.9650046608664773
+        },
+        "v047": {
+          "baseline": 0.9718405983664773,
+          "error16_means": 0.9407737038352273
+        },
+        "v060": {
+          "baseline": 0.9572088068181818,
+          "error16_means": 0.9453014026988636
+        },
+        "v072": {
+          "baseline": 0.9930142489346591,
+          "error16_means": 0.9910777698863636
+        },
+        "v084": {
+          "baseline": 0.9965376420454546,
+          "error16_means": 0.9921153675426136
+        },
+        "v096": {
+          "baseline": 0.9865778142755682,
+          "error16_means": 0.9889859286221591
+        },
+        "v009": {
+          "baseline": 0.9785822088068182,
+          "error16_means": 0.9847245649857954
+        },
+        "v022": {
+          "baseline": 0.9784934303977273,
+          "error16_means": 0.9728892933238636
+        },
+        "v035": {
+          "baseline": 0.9223854758522727,
+          "error16_means": 0.9868441495028409
+        },
+        "v048": {
+          "baseline": 0.9609707919034091,
+          "error16_means": 0.9772227894176136
+        },
+        "v061": {
+          "baseline": 0.9788152521306818,
+          "error16_means": 0.9865167791193182
+        },
+        "v073": {
+          "baseline": 0.9705255681818182,
+          "error16_means": 0.9704700816761364
+        },
+        "v085": {
+          "baseline": 0.9897238991477273,
+          "error16_means": 0.9766623757102273
+        },
+        "v097": {
+          "baseline": 0.9075594815340909,
+          "error16_means": 0.9483531605113636
+        },
+        "v010": {
+          "baseline": 0.9820501154119318,
+          "error16_means": 0.9866887872869318
+        },
+        "v023": {
+          "baseline": 0.9925648082386364,
+          "error16_means": 0.9962713068181818
+        },
+        "v036": {
+          "baseline": 0.9985573508522727,
+          "error16_means": 0.9973255504261364
+        },
+        "v049": {
+          "baseline": 0.95928955078125,
+          "error16_means": 0.9572975852272727
+        },
+        "v062": {
+          "baseline": 0.9809292879971591,
+          "error16_means": 0.9625410600142046
+        },
+        "v074": {
+          "baseline": 0.9857066761363636,
+          "error16_means": 0.9959716796875
+        },
+        "v086": {
+          "baseline": 0.9662808504971591,
+          "error16_means": 0.9868607954545454
+        },
+        "v098": {
+          "baseline": 0.9712746360085227,
+          "error16_means": 0.9684614701704546
+        },
+        "v011": {
+          "baseline": 0.9901566938920454,
+          "error16_means": 0.9739823774857954
+        },
+        "v024": {
+          "baseline": 0.9920376864346591,
+          "error16_means": 0.9905617453835227
+        },
+        "v037": {
+          "baseline": 0.9647549715909091,
+          "error16_means": 0.9612593217329546
+        },
+        "v050": {
+          "baseline": 0.9309026544744318,
+          "error16_means": 0.96405029296875
+        },
+        "v063": {
+          "baseline": 0.9716352982954546,
+          "error16_means": 0.9729170365767046
+        },
+        "v075": {
+          "baseline": 0.9827991832386364,
+          "error16_means": 0.9892356178977273
+        },
+        "v087": {
+          "baseline": 0.9961270419034091,
+          "error16_means": 0.9936190518465909
+        },
+        "v099": {
+          "baseline": 0.9914883700284091,
+          "error16_means": 0.9890358664772727
+        },
+        "v012": {
+          "baseline": 0.9968206232244318,
+          "error16_means": 0.9898015802556818
+        },
+        "v025": {
+          "baseline": 0.9968095259232954,
+          "error16_means": 0.9792092063210227
+        },
+        "v038": {
+          "baseline": 0.9355246803977273,
+          "error16_means": 0.97760009765625
+        },
+        "v051": {
+          "baseline": 0.9406349875710227,
+          "error16_means": 0.9446355646306818
+        }
+      }
+    },
+    "motion_smoothness": {
+      "means": {
+        "baseline": 0.9844626893681503,
+        "error16_means": 0.9853050965434573
+      },
+      "paired": {
+        "error16_means_minus_baseline": {
+          "mean": 0.0008424071753069917,
+          "ci95": [
+            -0.0005291077678335679,
+            0.0022806508983446564
+          ],
+          "lower_prompts": 46,
+          "equal_prompts": 0,
+          "higher_prompts": 54
+        }
+      },
+      "categories": {
+        "animal": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.9802667871486039,
+            "error16_means": 0.9839213347218098
+          }
+        },
+        "architecture": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.992835623251907,
+            "error16_means": 0.9931003298484149
+          }
+        },
+        "food": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.9861062995306255,
+            "error16_means": 0.985900424577125
+          }
+        },
+        "human": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.9850464548585719,
+            "error16_means": 0.9839671961769846
+          }
+        },
+        "lifestyle": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.9913657451678414,
+            "error16_means": 0.9919539615930547
+          }
+        },
+        "plant": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.9835274719424985,
+            "error16_means": 0.9890902595750878
+          }
+        },
+        "scenery": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.9840880893717266,
+            "error16_means": 0.9810428416750224
+          }
+        },
+        "vehicles": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.9719313430636705,
+            "error16_means": 0.9729920159176184
+          }
+        }
+      },
+      "per_prompt": {
+        "v000": {
+          "baseline": 0.9810146022108338,
+          "error16_means": 0.9794406885439362
+        },
+        "v013": {
+          "baseline": 0.9924647096475375,
+          "error16_means": 0.9957834136916551
+        },
+        "v026": {
+          "baseline": 0.9964502477285107,
+          "error16_means": 0.9970147425026408
+        },
+        "v039": {
+          "baseline": 0.9862373224173929,
+          "error16_means": 0.9794498810098534
+        },
+        "v052": {
+          "baseline": 0.9971341947869216,
+          "error16_means": 0.9972701684945864
+        },
+        "v064": {
+          "baseline": 0.9935903688127188,
+          "error16_means": 0.9938040355557206
+        },
+        "v076": {
+          "baseline": 0.9658262514338648,
+          "error16_means": 0.9381016873184459
+        },
+        "v088": {
+          "baseline": 0.9630592536888493,
+          "error16_means": 0.9727591927238066
+        },
+        "v001": {
+          "baseline": 0.9811320063378888,
+          "error16_means": 0.9828371660848683
+        },
+        "v014": {
+          "baseline": 0.9954624688469664,
+          "error16_means": 0.9964898334860038
+        },
+        "v027": {
+          "baseline": 0.9918461321239354,
+          "error16_means": 0.990097355035238
+        },
+        "v040": {
+          "baseline": 0.9890078101789959,
+          "error16_means": 0.9908498160733148
+        },
+        "v053": {
+          "baseline": 0.986470830651284,
+          "error16_means": 0.9909574663093352
+        },
+        "v065": {
+          "baseline": 0.995413324162788,
+          "error16_means": 0.9965631341499142
+        },
+        "v077": {
+          "baseline": 0.9592888156998911,
+          "error16_means": 0.9565584307639301
+        },
+        "v089": {
+          "baseline": 0.9242595676949231,
+          "error16_means": 0.9183402589518551
+        },
+        "v002": {
+          "baseline": 0.9852661284000132,
+          "error16_means": 0.9872158946491054
+        },
+        "v015": {
+          "baseline": 0.9965703467992837,
+          "error16_means": 0.9968983232550175
+        },
+        "v028": {
+          "baseline": 0.9901742282403282,
+          "error16_means": 0.9806918498196838
+        },
+        "v041": {
+          "baseline": 0.9500224389524328,
+          "error16_means": 0.9581575198471645
+        },
+        "v054": {
+          "baseline": 0.9957919542132931,
+          "error16_means": 0.9951518083717072
+        },
+        "v066": {
+          "baseline": 0.9865650035898198,
+          "error16_means": 0.988194486738298
+        },
+        "v078": {
+          "baseline": 0.9961999988652869,
+          "error16_means": 0.9965642704103949
+        },
+        "v090": {
+          "baseline": 0.9014715919406483,
+          "error16_means": 0.9090227558984452
+        },
+        "v003": {
+          "baseline": 0.9892340057024493,
+          "error16_means": 0.9913208599990923
+        },
+        "v016": {
+          "baseline": 0.997206036570773,
+          "error16_means": 0.9963255626114083
+        },
+        "v029": {
+          "baseline": 0.9938255922686835,
+          "error16_means": 0.9909764815227438
+        },
+        "v042": {
+          "baseline": 0.9892556513872384,
+          "error16_means": 0.9895041731654783
+        },
+        "v055": {
+          "baseline": 0.9961212551887337,
+          "error16_means": 0.9969583838796461
+        },
+        "v067": {
+          "baseline": 0.9954177242708953,
+          "error16_means": 0.9950900325250049
+        },
+        "v079": {
+          "baseline": 0.9936124152575593,
+          "error16_means": 0.9922990306970852
+        },
+        "v091": {
+          "baseline": 0.9711957911426355,
+          "error16_means": 0.9715100164223939
+        },
+        "v004": {
+          "baseline": 0.9849243556376676,
+          "error16_means": 0.9915721703348848
+        },
+        "v017": {
+          "baseline": 0.9970965963247673,
+          "error16_means": 0.9968934543040701
+        },
+        "v030": {
+          "baseline": 0.9936272704578464,
+          "error16_means": 0.9951015073116789
+        },
+        "v043": {
+          "baseline": 0.980858729245065,
+          "error16_means": 0.9773667160782664
+        },
+        "v056": {
+          "baseline": 0.9975488491429821,
+          "error16_means": 0.9975935349202812
+        },
+        "v068": {
+          "baseline": 0.9911313095208621,
+          "error16_means": 0.9972810542619825
+        },
+        "v080": {
+          "baseline": 0.9826530702243018,
+          "error16_means": 0.9899190642639631
+        },
+        "v092": {
+          "baseline": 0.9969096876650492,
+          "error16_means": 0.9962675532386777
+        },
+        "v005": {
+          "baseline": 0.983362383537169,
+          "error16_means": 0.9825816310057273
+        },
+        "v018": {
+          "baseline": 0.9753164183707995,
+          "error16_means": 0.9801121382843963
+        },
+        "v031": {
+          "baseline": 0.9923765419204298,
+          "error16_means": 0.9926038976880736
+        },
+        "v044": {
+          "baseline": 0.9944585793597742,
+          "error16_means": 0.9938388624810194
+        },
+        "v057": {
+          "baseline": 0.9860577623147323,
+          "error16_means": 0.9870967825208786
+        },
+        "v069": {
+          "baseline": 0.9852027876807288,
+          "error16_means": 0.9828964097160329
+        },
+        "v081": {
+          "baseline": 0.9715263083242557,
+          "error16_means": 0.9577663068594441
+        },
+        "v093": {
+          "baseline": 0.9944368864812339,
+          "error16_means": 0.9924072142482835
+        },
+        "v006": {
+          "baseline": 0.9661162758611441,
+          "error16_means": 0.9830373614618406
+        },
+        "v019": {
+          "baseline": 0.9970541588268305,
+          "error16_means": 0.9966769102895788
+        },
+        "v032": {
+          "baseline": 0.9809588999162375,
+          "error16_means": 0.9883890387226019
+        },
+        "v045": {
+          "baseline": 0.9938600145655906,
+          "error16_means": 0.9823906226789958
+        },
+        "v058": {
+          "baseline": 0.985994700115947,
+          "error16_means": 0.9888498346413481
+        },
+        "v070": {
+          "baseline": 0.9762971282473427,
+          "error16_means": 0.9919042908146003
+        },
+        "v082": {
+          "baseline": 0.9868501472032415,
+          "error16_means": 0.9908838837723641
+        },
+        "v094": {
+          "baseline": 0.9857764942624777,
+          "error16_means": 0.9828582090822441
+        },
+        "v007": {
+          "baseline": 0.9757904919806727,
+          "error16_means": 0.9789528712368786
+        },
+        "v020": {
+          "baseline": 0.9838908571004159,
+          "error16_means": 0.9837064285625866
+        },
+        "v033": {
+          "baseline": 0.994174926088912,
+          "error16_means": 0.9964746115670595
+        },
+        "v046": {
+          "baseline": 0.9897563585198389,
+          "error16_means": 0.9882417392883078
+        },
+        "v059": {
+          "baseline": 0.9971388215797683,
+          "error16_means": 0.9964022264103453
+        },
+        "v071": {
+          "baseline": 0.9887228496670132,
+          "error16_means": 0.9900285003837394
+        },
+        "v083": {
+          "baseline": 0.9935399883227701,
+          "error16_means": 0.9916555129522348
+        },
+        "v095": {
+          "baseline": 0.9963073819279396,
+          "error16_means": 0.9951192397834555
+        },
+        "v008": {
+          "baseline": 0.9532482976723938,
+          "error16_means": 0.9839724409123919
+        },
+        "v021": {
+          "baseline": 0.9973360744392453,
+          "error16_means": 0.9973981741949727
+        },
+        "v034": {
+          "baseline": 0.9386881560705089,
+          "error16_means": 0.9394693993653859
+        },
+        "v047": {
+          "baseline": 0.9920628153986762,
+          "error16_means": 0.9871306807866245
+        },
+        "v060": {
+          "baseline": 0.9917406734316201,
+          "error16_means": 0.9886076726723939
+        },
+        "v072": {
+          "baseline": 0.9910391597242854,
+          "error16_means": 0.9918669285790916
+        },
+        "v084": {
+          "baseline": 0.9915300123890044,
+          "error16_means": 0.9936325778206905
+        },
+        "v096": {
+          "baseline": 0.9875363879295405,
+          "error16_means": 0.9902057629501717
+        },
+        "v009": {
+          "baseline": 0.9796622459274114,
+          "error16_means": 0.9784453829037929
+        },
+        "v022": {
+          "baseline": 0.9878818363888063,
+          "error16_means": 0.9905811198690335
+        },
+        "v035": {
+          "baseline": 0.9922433467126328,
+          "error16_means": 0.9917953691840793
+        },
+        "v048": {
+          "baseline": 0.9891802520197894,
+          "error16_means": 0.9907674784507658
+        },
+        "v061": {
+          "baseline": 0.9877543134572853,
+          "error16_means": 0.9892173865390012
+        },
+        "v073": {
+          "baseline": 0.9221011759238629,
+          "error16_means": 0.9577410053352149
+        },
+        "v085": {
+          "baseline": 0.9873400281408861,
+          "error16_means": 0.985727975991533
+        },
+        "v097": {
+          "baseline": 0.9670109579764145,
+          "error16_means": 0.9732214766641084
+        },
+        "v010": {
+          "baseline": 0.9875135611115237,
+          "error16_means": 0.9847993200489371
+        },
+        "v023": {
+          "baseline": 0.9951098386850531,
+          "error16_means": 0.9886451904151813
+        },
+        "v036": {
+          "baseline": 0.9962219130128904,
+          "error16_means": 0.9969449976171024
+        },
+        "v049": {
+          "baseline": 0.9832749051482967,
+          "error16_means": 0.9819988258297847
+        },
+        "v062": {
+          "baseline": 0.9853461875701459,
+          "error16_means": 0.9838874158249158
+        },
+        "v074": {
+          "baseline": 0.9802575742102396,
+          "error16_means": 0.9914462096970522
+        },
+        "v086": {
+          "baseline": 0.9828146523445237,
+          "error16_means": 0.9816810888707335
+        },
+        "v098": {
+          "baseline": 0.9802823932234931,
+          "error16_means": 0.9787425400347428
+        },
+        "v011": {
+          "baseline": 0.9809883359225424,
+          "error16_means": 0.974476558115881
+        },
+        "v024": {
+          "baseline": 0.9962420286401598,
+          "error16_means": 0.9953082628779626
+        },
+        "v037": {
+          "baseline": 0.9738908831472404,
+          "error16_means": 0.9664408796399452
+        },
+        "v050": {
+          "baseline": 0.9785969168812306,
+          "error16_means": 0.9857299423978345
+        },
+        "v063": {
+          "baseline": 0.9892893995613818,
+          "error16_means": 0.9914548585322176
+        },
+        "v075": {
+          "baseline": 0.9965912574994223,
+          "error16_means": 0.9922670271444015
+        },
+        "v087": {
+          "baseline": 0.997875384255133,
+          "error16_means": 0.9977242703794481
+        },
+        "v099": {
+          "baseline": 0.9949297228308411,
+          "error16_means": 0.995449971013237
+        },
+        "v012": {
+          "baseline": 0.9952155426301413,
+          "error16_means": 0.9923250060861887
+        },
+        "v025": {
+          "baseline": 0.995231731634152,
+          "error16_means": 0.9954854761875289
+        },
+        "v038": {
+          "baseline": 0.9849037562099756,
+          "error16_means": 0.9907053895263914
+        },
+        "v051": {
+          "baseline": 0.989032119087113,
+          "error16_means": 0.986147292213392
+        }
+      }
+    },
+    "dynamic_degree": {
+      "means": {
+        "baseline": 0.33,
+        "error16_means": 0.29
+      },
+      "paired": {
+        "error16_means_minus_baseline": {
+          "mean": -0.04,
+          "ci95": [
+            -0.11,
+            0.03
+          ],
+          "lower_prompts": 9,
+          "equal_prompts": 86,
+          "higher_prompts": 5
+        }
+      },
+      "categories": {
+        "animal": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.5384615384615384,
+            "error16_means": 0.3076923076923077
+          }
+        },
+        "architecture": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.0,
+            "error16_means": 0.0
+          }
+        },
+        "food": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.46153846153846156,
+            "error16_means": 0.38461538461538464
+          }
+        },
+        "human": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.6153846153846154,
+            "error16_means": 0.6153846153846154
+          }
+        },
+        "lifestyle": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.08333333333333333,
+            "error16_means": 0.3333333333333333
+          }
+        },
+        "plant": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.08333333333333333,
+            "error16_means": 0.08333333333333333
+          }
+        },
+        "scenery": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.25,
+            "error16_means": 0.25
+          }
+        },
+        "vehicles": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.5833333333333334,
+            "error16_means": 0.3333333333333333
+          }
+        }
+      },
+      "per_prompt": {
+        "v000": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v013": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v026": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v039": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v052": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v064": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v076": {
+          "baseline": 0.0,
+          "error16_means": 1.0
+        },
+        "v088": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v001": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v014": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v027": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v040": {
+          "baseline": 1.0,
+          "error16_means": 0.0
+        },
+        "v053": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v065": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v077": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v089": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v002": {
+          "baseline": 1.0,
+          "error16_means": 0.0
+        },
+        "v015": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v028": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v041": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v054": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v066": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v078": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v090": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v003": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v016": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v029": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v042": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v055": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v067": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v079": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v091": {
+          "baseline": 1.0,
+          "error16_means": 0.0
+        },
+        "v004": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v017": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v030": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v043": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v056": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v068": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v080": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v092": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v005": {
+          "baseline": 1.0,
+          "error16_means": 0.0
+        },
+        "v018": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v031": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v044": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v057": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v069": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v081": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v093": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v006": {
+          "baseline": 1.0,
+          "error16_means": 0.0
+        },
+        "v019": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v032": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v045": {
+          "baseline": 0.0,
+          "error16_means": 1.0
+        },
+        "v058": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v070": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v082": {
+          "baseline": 1.0,
+          "error16_means": 0.0
+        },
+        "v094": {
+          "baseline": 1.0,
+          "error16_means": 0.0
+        },
+        "v007": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v020": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v033": {
+          "baseline": 1.0,
+          "error16_means": 0.0
+        },
+        "v046": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v059": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v071": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v083": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v095": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v008": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v021": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v034": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v047": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v060": {
+          "baseline": 0.0,
+          "error16_means": 1.0
+        },
+        "v072": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v084": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v096": {
+          "baseline": 1.0,
+          "error16_means": 0.0
+        },
+        "v009": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v022": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v035": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v048": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v061": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v073": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v085": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v097": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v010": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v023": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v036": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v049": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v062": {
+          "baseline": 0.0,
+          "error16_means": 1.0
+        },
+        "v074": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v086": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v098": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v011": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v024": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v037": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v050": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v063": {
+          "baseline": 0.0,
+          "error16_means": 1.0
+        },
+        "v075": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v087": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v099": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v012": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v025": {
+          "baseline": 0.0,
+          "error16_means": 0.0
+        },
+        "v038": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        },
+        "v051": {
+          "baseline": 1.0,
+          "error16_means": 1.0
+        }
+      }
+    },
+    "aesthetic_quality": {
+      "means": {
+        "baseline": 0.5885946694016456,
+        "error16_means": 0.5767738103866578
+      },
+      "paired": {
+        "error16_means_minus_baseline": {
+          "mean": -0.011820859014987946,
+          "ci95": [
+            -0.02567171099036932,
+            0.0019346297085285169
+          ],
+          "lower_prompts": 57,
+          "equal_prompts": 0,
+          "higher_prompts": 43
+        }
+      },
+      "categories": {
+        "animal": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.5641624216849987,
+            "error16_means": 0.5898058597858136
+          }
+        },
+        "architecture": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.5962667625684005,
+            "error16_means": 0.6096901205869821
+          }
+        },
+        "food": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.6336672214361337,
+            "error16_means": 0.6216250612185552
+          }
+        },
+        "human": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.5812504176910107,
+            "error16_means": 0.5579295548108908
+          }
+        },
+        "lifestyle": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.5274742866555849,
+            "error16_means": 0.4819335639476776
+          }
+        },
+        "plant": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.5897460902730624,
+            "error16_means": 0.5616080338756243
+          }
+        },
+        "scenery": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.592272162437439,
+            "error16_means": 0.581972303489844
+          }
+        },
+        "vehicles": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.622170646985372,
+            "error16_means": 0.6036297058065733
+          }
+        }
+      },
+      "per_prompt": {
+        "v000": {
+          "baseline": 0.6371126770973206,
+          "error16_means": 0.6256815791130066
+        },
+        "v013": {
+          "baseline": 0.7628036737442017,
+          "error16_means": 0.7205984592437744
+        },
+        "v026": {
+          "baseline": 0.6459634900093079,
+          "error16_means": 0.6467093825340271
+        },
+        "v039": {
+          "baseline": 0.45896896719932556,
+          "error16_means": 0.445398211479187
+        },
+        "v052": {
+          "baseline": 0.5400715470314026,
+          "error16_means": 0.5511130690574646
+        },
+        "v064": {
+          "baseline": 0.7560353875160217,
+          "error16_means": 0.5734143853187561
+        },
+        "v076": {
+          "baseline": 0.6442850232124329,
+          "error16_means": 0.5826831459999084
+        },
+        "v088": {
+          "baseline": 0.5568904876708984,
+          "error16_means": 0.5118378400802612
+        },
+        "v001": {
+          "baseline": 0.4724799394607544,
+          "error16_means": 0.5981574058532715
+        },
+        "v014": {
+          "baseline": 0.5748320817947388,
+          "error16_means": 0.5898963212966919
+        },
+        "v027": {
+          "baseline": 0.6889857053756714,
+          "error16_means": 0.6311691403388977
+        },
+        "v040": {
+          "baseline": 0.5570640563964844,
+          "error16_means": 0.7002726197242737
+        },
+        "v053": {
+          "baseline": 0.5050181150436401,
+          "error16_means": 0.4220416843891144
+        },
+        "v065": {
+          "baseline": 0.5300874710083008,
+          "error16_means": 0.5301932096481323
+        },
+        "v077": {
+          "baseline": 0.5898115038871765,
+          "error16_means": 0.5714067220687866
+        },
+        "v089": {
+          "baseline": 0.5958626866340637,
+          "error16_means": 0.5537813305854797
+        },
+        "v002": {
+          "baseline": 0.5827969908714294,
+          "error16_means": 0.5822467803955078
+        },
+        "v015": {
+          "baseline": 0.6643186807632446,
+          "error16_means": 0.5652316808700562
+        },
+        "v028": {
+          "baseline": 0.5806871056556702,
+          "error16_means": 0.5774707794189453
+        },
+        "v041": {
+          "baseline": 0.6074191927909851,
+          "error16_means": 0.5444177389144897
+        },
+        "v054": {
+          "baseline": 0.4998842477798462,
+          "error16_means": 0.5127620697021484
+        },
+        "v066": {
+          "baseline": 0.5018438100814819,
+          "error16_means": 0.5061137676239014
+        },
+        "v078": {
+          "baseline": 0.5516812205314636,
+          "error16_means": 0.6643863320350647
+        },
+        "v090": {
+          "baseline": 0.4652537703514099,
+          "error16_means": 0.4742521643638611
+        },
+        "v003": {
+          "baseline": 0.6248767375946045,
+          "error16_means": 0.6315722465515137
+        },
+        "v016": {
+          "baseline": 0.4981733560562134,
+          "error16_means": 0.5450258851051331
+        },
+        "v029": {
+          "baseline": 0.6596693396568298,
+          "error16_means": 0.608418345451355
+        },
+        "v042": {
+          "baseline": 0.6533819437026978,
+          "error16_means": 0.5831396579742432
+        },
+        "v055": {
+          "baseline": 0.354018896818161,
+          "error16_means": 0.2502606213092804
+        },
+        "v067": {
+          "baseline": 0.6550835371017456,
+          "error16_means": 0.5807653069496155
+        },
+        "v079": {
+          "baseline": 0.4967958331108093,
+          "error16_means": 0.5226015448570251
+        },
+        "v091": {
+          "baseline": 0.6041749715805054,
+          "error16_means": 0.5982194542884827
+        },
+        "v004": {
+          "baseline": 0.356575608253479,
+          "error16_means": 0.5613228678703308
+        },
+        "v017": {
+          "baseline": 0.5946122407913208,
+          "error16_means": 0.5949448347091675
+        },
+        "v030": {
+          "baseline": 0.5791673064231873,
+          "error16_means": 0.5003944039344788
+        },
+        "v043": {
+          "baseline": 0.4078477621078491,
+          "error16_means": 0.39109888672828674
+        },
+        "v056": {
+          "baseline": 0.5608006119728088,
+          "error16_means": 0.5425760746002197
+        },
+        "v068": {
+          "baseline": 0.6422516703605652,
+          "error16_means": 0.6486556529998779
+        },
+        "v080": {
+          "baseline": 0.6126900911331177,
+          "error16_means": 0.5922980308532715
+        },
+        "v092": {
+          "baseline": 0.6000769734382629,
+          "error16_means": 0.634080171585083
+        },
+        "v005": {
+          "baseline": 0.6396582722663879,
+          "error16_means": 0.5839565396308899
+        },
+        "v018": {
+          "baseline": 0.46977129578590393,
+          "error16_means": 0.6346505880355835
+        },
+        "v031": {
+          "baseline": 0.6115474700927734,
+          "error16_means": 0.5675989389419556
+        },
+        "v044": {
+          "baseline": 0.628703773021698,
+          "error16_means": 0.5489019155502319
+        },
+        "v057": {
+          "baseline": 0.5521854758262634,
+          "error16_means": 0.4954847991466522
+        },
+        "v069": {
+          "baseline": 0.7438088655471802,
+          "error16_means": 0.6818497180938721
+        },
+        "v081": {
+          "baseline": 0.5221045613288879,
+          "error16_means": 0.4788707494735718
+        },
+        "v093": {
+          "baseline": 0.809937059879303,
+          "error16_means": 0.7029014825820923
+        },
+        "v006": {
+          "baseline": 0.6232585906982422,
+          "error16_means": 0.6635777354240417
+        },
+        "v019": {
+          "baseline": 0.5393818020820618,
+          "error16_means": 0.5232532024383545
+        },
+        "v032": {
+          "baseline": 0.6036489605903625,
+          "error16_means": 0.5840529203414917
+        },
+        "v045": {
+          "baseline": 0.6189478039741516,
+          "error16_means": 0.6136361956596375
+        },
+        "v058": {
+          "baseline": 0.44282597303390503,
+          "error16_means": 0.3640952408313751
+        },
+        "v070": {
+          "baseline": 0.42877858877182007,
+          "error16_means": 0.47408542037010193
+        },
+        "v082": {
+          "baseline": 0.7076741456985474,
+          "error16_means": 0.4961718022823334
+        },
+        "v094": {
+          "baseline": 0.6996760964393616,
+          "error16_means": 0.5850951671600342
+        },
+        "v007": {
+          "baseline": 0.5568212270736694,
+          "error16_means": 0.5847873687744141
+        },
+        "v020": {
+          "baseline": 0.564893364906311,
+          "error16_means": 0.5739482641220093
+        },
+        "v033": {
+          "baseline": 0.6716820597648621,
+          "error16_means": 0.6292985081672668
+        },
+        "v046": {
+          "baseline": 0.41188013553619385,
+          "error16_means": 0.6027120351791382
+        },
+        "v059": {
+          "baseline": 0.7021077871322632,
+          "error16_means": 0.6044080257415771
+        },
+        "v071": {
+          "baseline": 0.555308997631073,
+          "error16_means": 0.46150970458984375
+        },
+        "v083": {
+          "baseline": 0.5149402022361755,
+          "error16_means": 0.5521972179412842
+        },
+        "v095": {
+          "baseline": 0.6137436032295227,
+          "error16_means": 0.6991888284683228
+        },
+        "v008": {
+          "baseline": 0.47123387455940247,
+          "error16_means": 0.4409533143043518
+        },
+        "v021": {
+          "baseline": 0.6079943776130676,
+          "error16_means": 0.5295803546905518
+        },
+        "v034": {
+          "baseline": 0.5391157269477844,
+          "error16_means": 0.5561792850494385
+        },
+        "v047": {
+          "baseline": 0.6100488305091858,
+          "error16_means": 0.5299592018127441
+        },
+        "v060": {
+          "baseline": 0.5136011242866516,
+          "error16_means": 0.4529848098754883
+        },
+        "v072": {
+          "baseline": 0.5790629982948303,
+          "error16_means": 0.5403053164482117
+        },
+        "v084": {
+          "baseline": 0.7150465250015259,
+          "error16_means": 0.7427167296409607
+        },
+        "v096": {
+          "baseline": 0.6174183487892151,
+          "error16_means": 0.6944305300712585
+        },
+        "v009": {
+          "baseline": 0.5920804738998413,
+          "error16_means": 0.6073969006538391
+        },
+        "v022": {
+          "baseline": 0.6364582180976868,
+          "error16_means": 0.7050139904022217
+        },
+        "v035": {
+          "baseline": 0.6944965124130249,
+          "error16_means": 0.7084302306175232
+        },
+        "v048": {
+          "baseline": 0.6765823364257812,
+          "error16_means": 0.6170929074287415
+        },
+        "v061": {
+          "baseline": 0.5448629260063171,
+          "error16_means": 0.4904666543006897
+        },
+        "v073": {
+          "baseline": 0.5301937460899353,
+          "error16_means": 0.539215624332428
+        },
+        "v085": {
+          "baseline": 0.6489537954330444,
+          "error16_means": 0.6414640545845032
+        },
+        "v097": {
+          "baseline": 0.5515071749687195,
+          "error16_means": 0.47316446900367737
+        },
+        "v010": {
+          "baseline": 0.47026824951171875,
+          "error16_means": 0.5196384191513062
+        },
+        "v023": {
+          "baseline": 0.6368270516395569,
+          "error16_means": 0.5737150311470032
+        },
+        "v036": {
+          "baseline": 0.6871734857559204,
+          "error16_means": 0.7713345885276794
+        },
+        "v049": {
+          "baseline": 0.6209969520568848,
+          "error16_means": 0.5747236609458923
+        },
+        "v062": {
+          "baseline": 0.5494968891143799,
+          "error16_means": 0.5357571840286255
+        },
+        "v074": {
+          "baseline": 0.4892748296260834,
+          "error16_means": 0.5189863443374634
+        },
+        "v086": {
+          "baseline": 0.6157825589179993,
+          "error16_means": 0.6335671544075012
+        },
+        "v098": {
+          "baseline": 0.7100255489349365,
+          "error16_means": 0.7234703898429871
+        },
+        "v011": {
+          "baseline": 0.5970279574394226,
+          "error16_means": 0.6124385595321655
+        },
+        "v024": {
+          "baseline": 0.6305080056190491,
+          "error16_means": 0.7019023299217224
+        },
+        "v037": {
+          "baseline": 0.5657323598861694,
+          "error16_means": 0.5112427473068237
+        },
+        "v050": {
+          "baseline": 0.5621428489685059,
+          "error16_means": 0.5507797002792358
+        },
+        "v063": {
+          "baseline": 0.5648178458213806,
+          "error16_means": 0.5612525343894958
+        },
+        "v075": {
+          "baseline": 0.6652231812477112,
+          "error16_means": 0.6842019557952881
+        },
+        "v087": {
+          "baseline": 0.48750048875808716,
+          "error16_means": 0.5053041577339172
+        },
+        "v099": {
+          "baseline": 0.6414810419082642,
+          "error16_means": 0.5931346416473389
+        },
+        "v012": {
+          "baseline": 0.7099208831787109,
+          "error16_means": 0.6557464599609375
+        },
+        "v025": {
+          "baseline": 0.5708937644958496,
+          "error16_means": 0.6682106256484985
+        },
+        "v038": {
+          "baseline": 0.709804356098175,
+          "error16_means": 0.7888265252113342
+        },
+        "v051": {
+          "baseline": 0.742270827293396,
+          "error16_means": 0.5509514808654785
+        }
+      }
+    },
+    "imaging_quality": {
+      "means": {
+        "baseline": 0.6606793984879387,
+        "error16_means": 0.690152097583347
+      },
+      "paired": {
+        "error16_means_minus_baseline": {
+          "mean": 0.029472699095408127,
+          "ci95": [
+            0.01333169181627698,
+            0.04549908276451958
+          ],
+          "lower_prompts": 36,
+          "equal_prompts": 0,
+          "higher_prompts": 64
+        }
+      },
+      "categories": {
+        "animal": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.6503054897275745,
+            "error16_means": 0.7137994605170357
+          }
+        },
+        "architecture": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.7346590393588074,
+            "error16_means": 0.773717800303402
+          }
+        },
+        "food": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.6334409821013101,
+            "error16_means": 0.6804135518522343
+          }
+        },
+        "human": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.6550936237237391,
+            "error16_means": 0.6645893822368395
+          }
+        },
+        "lifestyle": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.6943677913524486,
+            "error16_means": 0.7095758949562355
+          }
+        },
+        "plant": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.6980890550966615,
+            "error16_means": 0.7145568111560964
+          }
+        },
+        "scenery": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.569153754569866,
+            "error16_means": 0.6223380771919532
+          }
+        },
+        "vehicles": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.6477603235597963,
+            "error16_means": 0.636233152071635
+          }
+        }
+      },
+      "per_prompt": {
+        "v000": {
+          "baseline": 0.5740763151380751,
+          "error16_means": 0.6622196197509765
+        },
+        "v013": {
+          "baseline": 0.7887455291748047,
+          "error16_means": 0.752364747789171
+        },
+        "v026": {
+          "baseline": 0.7521011047363281,
+          "error16_means": 0.7469254743787976
+        },
+        "v039": {
+          "baseline": 0.6979554977416993,
+          "error16_means": 0.6565752385457357
+        },
+        "v052": {
+          "baseline": 0.7611365085177951,
+          "error16_means": 0.7425769415961372
+        },
+        "v064": {
+          "baseline": 0.7782627919514974,
+          "error16_means": 0.767080340915256
+        },
+        "v076": {
+          "baseline": 0.5805375077989366,
+          "error16_means": 0.5775235663519965
+        },
+        "v088": {
+          "baseline": 0.3554325273301866,
+          "error16_means": 0.3032901835971408
+        },
+        "v001": {
+          "baseline": 0.6582105026245116,
+          "error16_means": 0.7253548956976996
+        },
+        "v014": {
+          "baseline": 0.7929888305664062,
+          "error16_means": 0.7977789391411676
+        },
+        "v027": {
+          "baseline": 0.7394124688042535,
+          "error16_means": 0.7640061204698351
+        },
+        "v040": {
+          "baseline": 0.7264369167751736,
+          "error16_means": 0.7098203328450521
+        },
+        "v053": {
+          "baseline": 0.6846372290717231,
+          "error16_means": 0.6565218955145942
+        },
+        "v065": {
+          "baseline": 0.7312756890190972,
+          "error16_means": 0.7526079881456164
+        },
+        "v077": {
+          "baseline": 0.42099322297838,
+          "error16_means": 0.5856309712727864
+        },
+        "v089": {
+          "baseline": 0.7747663048638238,
+          "error16_means": 0.6740650134616427
+        },
+        "v002": {
+          "baseline": 0.7179565751817492,
+          "error16_means": 0.6302874365912543
+        },
+        "v015": {
+          "baseline": 0.7731099294026693,
+          "error16_means": 0.7870123257107206
+        },
+        "v028": {
+          "baseline": 0.5277773903740777,
+          "error16_means": 0.5038552220662436
+        },
+        "v041": {
+          "baseline": 0.5832235421074761,
+          "error16_means": 0.6446876491970487
+        },
+        "v054": {
+          "baseline": 0.745178227742513,
+          "error16_means": 0.7675823855929904
+        },
+        "v066": {
+          "baseline": 0.4126113967895508,
+          "error16_means": 0.709249994913737
+        },
+        "v078": {
+          "baseline": 0.3776018591986762,
+          "error16_means": 0.6669312116834852
+        },
+        "v090": {
+          "baseline": 0.3866995951334636,
+          "error16_means": 0.35751370747884115
+        },
+        "v003": {
+          "baseline": 0.7406550632052951,
+          "error16_means": 0.7060589090983074
+        },
+        "v016": {
+          "baseline": 0.7334254082573785,
+          "error16_means": 0.7788909149169921
+        },
+        "v029": {
+          "baseline": 0.7436474083794488,
+          "error16_means": 0.7869820624457465
+        },
+        "v042": {
+          "baseline": 0.7662393934461805,
+          "error16_means": 0.7848795742458767
+        },
+        "v055": {
+          "baseline": 0.7915167592366537,
+          "error16_means": 0.76802757941352
+        },
+        "v067": {
+          "baseline": 0.7606223008897569,
+          "error16_means": 0.7664243469238281
+        },
+        "v079": {
+          "baseline": 0.6818338470458984,
+          "error16_means": 0.7738036719428169
+        },
+        "v091": {
+          "baseline": 0.7754687288072374,
+          "error16_means": 0.7317152065700955
+        },
+        "v004": {
+          "baseline": 0.50243904071384,
+          "error16_means": 0.7216988830566406
+        },
+        "v017": {
+          "baseline": 0.641399424235026,
+          "error16_means": 0.7194093119303385
+        },
+        "v030": {
+          "baseline": 0.5902336629231771,
+          "error16_means": 0.6055679355197483
+        },
+        "v043": {
+          "baseline": 0.6994133309258355,
+          "error16_means": 0.6629563802083334
+        },
+        "v056": {
+          "baseline": 0.6797167036268447,
+          "error16_means": 0.768890621609158
+        },
+        "v068": {
+          "baseline": 0.5471831919352214,
+          "error16_means": 0.5659534327189127
+        },
+        "v080": {
+          "baseline": 0.7980595855712891,
+          "error16_means": 0.7577926042344835
+        },
+        "v092": {
+          "baseline": 0.6481218711005318,
+          "error16_means": 0.633760737101237
+        },
+        "v005": {
+          "baseline": 0.5736042675442166,
+          "error16_means": 0.6603360714382596
+        },
+        "v018": {
+          "baseline": 0.7936734941270616,
+          "error16_means": 0.8001515452067057
+        },
+        "v031": {
+          "baseline": 0.352327936384413,
+          "error16_means": 0.5528440712822809
+        },
+        "v044": {
+          "baseline": 0.7159212358262803,
+          "error16_means": 0.6209605848524306
+        },
+        "v057": {
+          "baseline": 0.6484340710110135,
+          "error16_means": 0.5417187533908421
+        },
+        "v069": {
+          "baseline": 0.7519124145507813,
+          "error16_means": 0.7999330969916449
+        },
+        "v081": {
+          "baseline": 0.3097325880262587,
+          "error16_means": 0.31992280748155383
+        },
+        "v093": {
+          "baseline": 0.7045109134250217,
+          "error16_means": 0.7246416998969184
+        },
+        "v006": {
+          "baseline": 0.7955142652723524,
+          "error16_means": 0.7850343288845487
+        },
+        "v019": {
+          "baseline": 0.7087499643961589,
+          "error16_means": 0.7933916371663412
+        },
+        "v032": {
+          "baseline": 0.5931729999118381,
+          "error16_means": 0.7244426506890191
+        },
+        "v045": {
+          "baseline": 0.7312695465087891,
+          "error16_means": 0.7175867614746093
+        },
+        "v058": {
+          "baseline": 0.7683529018825955,
+          "error16_means": 0.8005750528971355
+        },
+        "v070": {
+          "baseline": 0.7802575225830078,
+          "error16_means": 0.7651271141899957
+        },
+        "v082": {
+          "baseline": 0.7918490075005425,
+          "error16_means": 0.7802337205674914
+        },
+        "v094": {
+          "baseline": 0.7266385430230035,
+          "error16_means": 0.7819669698079427
+        },
+        "v007": {
+          "baseline": 0.6871867930094401,
+          "error16_means": 0.7699230753580728
+        },
+        "v020": {
+          "baseline": 0.7885770704481336,
+          "error16_means": 0.7861925811767578
+        },
+        "v033": {
+          "baseline": 0.6702717556423612,
+          "error16_means": 0.7296050771077474
+        },
+        "v046": {
+          "baseline": 0.16238699128892686,
+          "error16_means": 0.3446912905375163
+        },
+        "v059": {
+          "baseline": 0.5136554429796008,
+          "error16_means": 0.6758315463595921
+        },
+        "v071": {
+          "baseline": 0.7256013988918728,
+          "error16_means": 0.519965072631836
+        },
+        "v083": {
+          "baseline": 0.7972912462022569,
+          "error16_means": 0.8029134470621745
+        },
+        "v095": {
+          "baseline": 0.7520803561740452,
+          "error16_means": 0.7979504699707032
+        },
+        "v008": {
+          "baseline": 0.4363354602389865,
+          "error16_means": 0.6924180976019966
+        },
+        "v021": {
+          "baseline": 0.6489987386067709,
+          "error16_means": 0.7940690307617188
+        },
+        "v034": {
+          "baseline": 0.5849600118001301,
+          "error16_means": 0.5410162862141927
+        },
+        "v047": {
+          "baseline": 0.7067260403103299,
+          "error16_means": 0.6775637859768338
+        },
+        "v060": {
+          "baseline": 0.46205947197808156,
+          "error16_means": 0.49631923336452904
+        },
+        "v072": {
+          "baseline": 0.7850077718098959,
+          "error16_means": 0.7875754004584418
+        },
+        "v084": {
+          "baseline": 0.7667277560763889,
+          "error16_means": 0.8065411851671007
+        },
+        "v096": {
+          "baseline": 0.6307474958631727,
+          "error16_means": 0.6781921149359809
+        },
+        "v009": {
+          "baseline": 0.7474829728868272,
+          "error16_means": 0.7815814107259115
+        },
+        "v022": {
+          "baseline": 0.6225560217963324,
+          "error16_means": 0.6977114444308811
+        },
+        "v035": {
+          "baseline": 0.6594159673055013,
+          "error16_means": 0.7609618038601346
+        },
+        "v048": {
+          "baseline": 0.7479263186984592,
+          "error16_means": 0.7631935916476779
+        },
+        "v061": {
+          "baseline": 0.7567646441989474,
+          "error16_means": 0.7570188564724393
+        },
+        "v073": {
+          "baseline": 0.6621628061930339,
+          "error16_means": 0.745475343492296
+        },
+        "v085": {
+          "baseline": 0.6676017727322049,
+          "error16_means": 0.7776858384874131
+        },
+        "v097": {
+          "baseline": 0.5655064358181423,
+          "error16_means": 0.5972601496378581
+        },
+        "v010": {
+          "baseline": 0.6497989145914714,
+          "error16_means": 0.6954029490152994
+        },
+        "v023": {
+          "baseline": 0.7971883884006077,
+          "error16_means": 0.8050043097601997
+        },
+        "v036": {
+          "baseline": 0.7515271538628473,
+          "error16_means": 0.6769028167724609
+        },
+        "v049": {
+          "baseline": 0.6879905819363065,
+          "error16_means": 0.7681311628553602
+        },
+        "v062": {
+          "baseline": 0.7690946875678167,
+          "error16_means": 0.7818137834337022
+        },
+        "v074": {
+          "baseline": 0.7549989725748698,
+          "error16_means": 0.6140795449150933
+        },
+        "v086": {
+          "baseline": 0.3268958729637994,
+          "error16_means": 0.22917435540093314
+        },
+        "v098": {
+          "baseline": 0.7226651848687067,
+          "error16_means": 0.6273181304931641
+        },
+        "v011": {
+          "baseline": 0.6250935168796116,
+          "error16_means": 0.7050674981011285
+        },
+        "v024": {
+          "baseline": 0.6848009389241537,
+          "error16_means": 0.7635944925944009
+        },
+        "v037": {
+          "baseline": 0.566914687262641,
+          "error16_means": 0.7345761388142904
+        },
+        "v050": {
+          "baseline": 0.5064730826483832,
+          "error16_means": 0.5215249218410916
+        },
+        "v063": {
+          "baseline": 0.7518668484157986,
+          "error16_means": 0.7580340898301867
+        },
+        "v075": {
+          "baseline": 0.6871724039713542,
+          "error16_means": 0.7812100575764974
+        },
+        "v087": {
+          "baseline": 0.31072078874376086,
+          "error16_means": 0.3899035466512044
+        },
+        "v099": {
+          "baseline": 0.7304859263102214,
+          "error16_means": 0.7271234419080946
+        },
+        "v012": {
+          "baseline": 0.745617679172092,
+          "error16_means": 0.7440098114013672
+        },
+        "v025": {
+          "baseline": 0.7763537733289931,
+          "error16_means": 0.7827601233588325
+        },
+        "v038": {
+          "baseline": 0.7029702199300131,
+          "error16_means": 0.7176905144585504
+        },
+        "v051": {
+          "baseline": 0.7842546301947699,
+          "error16_means": 0.7670906948513455
+        }
+      }
+    },
+    "overall_consistency": {
+      "means": {
+        "baseline": 0.2325550375878811,
+        "error16_means": 0.23179942294955252
+      },
+      "paired": {
+        "error16_means_minus_baseline": {
+          "mean": -0.0007556146383285523,
+          "ci95": [
+            -0.007219818770885468,
+            0.005627178147435187
+          ],
+          "lower_prompts": 52,
+          "equal_prompts": 0,
+          "higher_prompts": 48
+        }
+      },
+      "categories": {
+        "animal": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.2495161249087407,
+            "error16_means": 0.25100351640811336
+          }
+        },
+        "architecture": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.24347367882728577,
+            "error16_means": 0.23970231299216932
+          }
+        },
+        "food": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.25485359590787154,
+            "error16_means": 0.2585135274208509
+          }
+        },
+        "human": {
+          "prompts": 13,
+          "means": {
+            "baseline": 0.2185436601822193,
+            "error16_means": 0.21313921075600845
+          }
+        },
+        "lifestyle": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.22364975636204085,
+            "error16_means": 0.2144848754008611
+          }
+        },
+        "plant": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.2373678870499134,
+            "error16_means": 0.23066549251476923
+          }
+        },
+        "scenery": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.20737879474957785,
+            "error16_means": 0.21939411635200182
+          }
+        },
+        "vehicles": {
+          "prompts": 12,
+          "means": {
+            "baseline": 0.22264289359251657,
+            "error16_means": 0.2245622587700685
+          }
+        }
+      },
+      "per_prompt": {
+        "v000": {
+          "baseline": 0.25151512026786804,
+          "error16_means": 0.2960180938243866
+        },
+        "v013": {
+          "baseline": 0.2637780010700226,
+          "error16_means": 0.2593175172805786
+        },
+        "v026": {
+          "baseline": 0.31376197934150696,
+          "error16_means": 0.2819971442222595
+        },
+        "v039": {
+          "baseline": 0.20642198622226715,
+          "error16_means": 0.2447431981563568
+        },
+        "v052": {
+          "baseline": 0.2417811006307602,
+          "error16_means": 0.23330537974834442
+        },
+        "v064": {
+          "baseline": 0.2822622060775757,
+          "error16_means": 0.23433080315589905
+        },
+        "v076": {
+          "baseline": 0.2516976594924927,
+          "error16_means": 0.23808474838733673
+        },
+        "v088": {
+          "baseline": 0.15850497782230377,
+          "error16_means": 0.2020074725151062
+        },
+        "v001": {
+          "baseline": 0.22008483111858368,
+          "error16_means": 0.2612729072570801
+        },
+        "v014": {
+          "baseline": 0.29863792657852173,
+          "error16_means": 0.26100391149520874
+        },
+        "v027": {
+          "baseline": 0.2437276393175125,
+          "error16_means": 0.25235193967819214
+        },
+        "v040": {
+          "baseline": 0.12685124576091766,
+          "error16_means": 0.12056775391101837
+        },
+        "v053": {
+          "baseline": 0.23221704363822937,
+          "error16_means": 0.25824490189552307
+        },
+        "v065": {
+          "baseline": 0.27913975715637207,
+          "error16_means": 0.2380700558423996
+        },
+        "v077": {
+          "baseline": 0.17525362968444824,
+          "error16_means": 0.2008792906999588
+        },
+        "v089": {
+          "baseline": 0.20762014389038086,
+          "error16_means": 0.21765857934951782
+        },
+        "v002": {
+          "baseline": 0.27822253108024597,
+          "error16_means": 0.28529536724090576
+        },
+        "v015": {
+          "baseline": 0.22230882942676544,
+          "error16_means": 0.21049465239048004
+        },
+        "v028": {
+          "baseline": 0.20357972383499146,
+          "error16_means": 0.23716484010219574
+        },
+        "v041": {
+          "baseline": 0.19779904186725616,
+          "error16_means": 0.17570620775222778
+        },
+        "v054": {
+          "baseline": 0.15616658329963684,
+          "error16_means": 0.22288325428962708
+        },
+        "v066": {
+          "baseline": 0.21716350317001343,
+          "error16_means": 0.2079237550497055
+        },
+        "v078": {
+          "baseline": 0.20432329177856445,
+          "error16_means": 0.22235575318336487
+        },
+        "v090": {
+          "baseline": 0.1831740289926529,
+          "error16_means": 0.22809600830078125
+        },
+        "v003": {
+          "baseline": 0.2962462902069092,
+          "error16_means": 0.2890843451023102
+        },
+        "v016": {
+          "baseline": 0.18180079758167267,
+          "error16_means": 0.14405609667301178
+        },
+        "v029": {
+          "baseline": 0.2827381491661072,
+          "error16_means": 0.286037802696228
+        },
+        "v042": {
+          "baseline": 0.19975945353507996,
+          "error16_means": 0.21377010643482208
+        },
+        "v055": {
+          "baseline": 0.18391361832618713,
+          "error16_means": 0.1683046519756317
+        },
+        "v067": {
+          "baseline": 0.28178671002388,
+          "error16_means": 0.2539091110229492
+        },
+        "v079": {
+          "baseline": 0.19607411324977875,
+          "error16_means": 0.2546290159225464
+        },
+        "v091": {
+          "baseline": 0.2390613555908203,
+          "error16_means": 0.2217417061328888
+        },
+        "v004": {
+          "baseline": 0.24002103507518768,
+          "error16_means": 0.2582482397556305
+        },
+        "v017": {
+          "baseline": 0.29980266094207764,
+          "error16_means": 0.31721195578575134
+        },
+        "v030": {
+          "baseline": 0.28786033391952515,
+          "error16_means": 0.2518087327480316
+        },
+        "v043": {
+          "baseline": 0.2367517054080963,
+          "error16_means": 0.2105511724948883
+        },
+        "v056": {
+          "baseline": 0.19240722060203552,
+          "error16_means": 0.18885314464569092
+        },
+        "v068": {
+          "baseline": 0.322221577167511,
+          "error16_means": 0.3063151240348816
+        },
+        "v080": {
+          "baseline": 0.17442922294139862,
+          "error16_means": 0.20184649527072906
+        },
+        "v092": {
+          "baseline": 0.24953821301460266,
+          "error16_means": 0.2609134018421173
+        },
+        "v005": {
+          "baseline": 0.23899249732494354,
+          "error16_means": 0.2462300956249237
+        },
+        "v018": {
+          "baseline": 0.1972922384738922,
+          "error16_means": 0.1715470254421234
+        },
+        "v031": {
+          "baseline": 0.22320084273815155,
+          "error16_means": 0.22973290085792542
+        },
+        "v044": {
+          "baseline": 0.2143974006175995,
+          "error16_means": 0.19708101451396942
+        },
+        "v057": {
+          "baseline": 0.17637130618095398,
+          "error16_means": 0.15896758437156677
+        },
+        "v069": {
+          "baseline": 0.25395703315734863,
+          "error16_means": 0.2611924409866333
+        },
+        "v081": {
+          "baseline": 0.25924748182296753,
+          "error16_means": 0.24527913331985474
+        },
+        "v093": {
+          "baseline": 0.26914310455322266,
+          "error16_means": 0.2628002464771271
+        },
+        "v006": {
+          "baseline": 0.2861051857471466,
+          "error16_means": 0.2404709905385971
+        },
+        "v019": {
+          "baseline": 0.26679959893226624,
+          "error16_means": 0.2465335875749588
+        },
+        "v032": {
+          "baseline": 0.2322273850440979,
+          "error16_means": 0.23071113228797913
+        },
+        "v045": {
+          "baseline": 0.1805301159620285,
+          "error16_means": 0.22443823516368866
+        },
+        "v058": {
+          "baseline": 0.16074901819229126,
+          "error16_means": 0.12817715108394623
+        },
+        "v070": {
+          "baseline": 0.18510934710502625,
+          "error16_means": 0.16018836200237274
+        },
+        "v082": {
+          "baseline": 0.10478179156780243,
+          "error16_means": 0.06760090589523315
+        },
+        "v094": {
+          "baseline": 0.2536064088344574,
+          "error16_means": 0.3046666383743286
+        },
+        "v007": {
+          "baseline": 0.24521423876285553,
+          "error16_means": 0.24687057733535767
+        },
+        "v020": {
+          "baseline": 0.22756844758987427,
+          "error16_means": 0.1885538101196289
+        },
+        "v033": {
+          "baseline": 0.2394760698080063,
+          "error16_means": 0.24644142389297485
+        },
+        "v046": {
+          "baseline": 0.16390712559223175,
+          "error16_means": 0.1785559058189392
+        },
+        "v059": {
+          "baseline": 0.2630675137042999,
+          "error16_means": 0.23288209736347198
+        },
+        "v071": {
+          "baseline": 0.20272201299667358,
+          "error16_means": 0.264788419008255
+        },
+        "v083": {
+          "baseline": 0.2450205385684967,
+          "error16_means": 0.2460920512676239
+        },
+        "v095": {
+          "baseline": 0.2132813185453415,
+          "error16_means": 0.22596475481987
+        },
+        "v008": {
+          "baseline": 0.20978784561157227,
+          "error16_means": 0.19968469440937042
+        },
+        "v021": {
+          "baseline": 0.2368088811635971,
+          "error16_means": 0.2562839984893799
+        },
+        "v034": {
+          "baseline": 0.2641092836856842,
+          "error16_means": 0.2625836730003357
+        },
+        "v047": {
+          "baseline": 0.27381449937820435,
+          "error16_means": 0.21369272470474243
+        },
+        "v060": {
+          "baseline": 0.34780213236808777,
+          "error16_means": 0.31389570236206055
+        },
+        "v072": {
+          "baseline": 0.23708544671535492,
+          "error16_means": 0.23922628164291382
+        },
+        "v084": {
+          "baseline": 0.2530161440372467,
+          "error16_means": 0.2436809241771698
+        },
+        "v096": {
+          "baseline": 0.22245806455612183,
+          "error16_means": 0.2143525779247284
+        },
+        "v009": {
+          "baseline": 0.2635954022407532,
+          "error16_means": 0.220267653465271
+        },
+        "v022": {
+          "baseline": 0.26977774500846863,
+          "error16_means": 0.2726794183254242
+        },
+        "v035": {
+          "baseline": 0.2355143129825592,
+          "error16_means": 0.21982446312904358
+        },
+        "v048": {
+          "baseline": 0.3175961971282959,
+          "error16_means": 0.23601838946342468
+        },
+        "v061": {
+          "baseline": 0.27023568749427795,
+          "error16_means": 0.19261716306209564
+        },
+        "v073": {
+          "baseline": 0.19550591707229614,
+          "error16_means": 0.19102609157562256
+        },
+        "v085": {
+          "baseline": 0.21684470772743225,
+          "error16_means": 0.1889139711856842
+        },
+        "v097": {
+          "baseline": 0.15277786552906036,
+          "error16_means": 0.13195101916790009
+        },
+        "v010": {
+          "baseline": 0.18132272362709045,
+          "error16_means": 0.18953797221183777
+        },
+        "v023": {
+          "baseline": 0.28057730197906494,
+          "error16_means": 0.3157283365726471
+        },
+        "v036": {
+          "baseline": 0.2428356111049652,
+          "error16_means": 0.31327322125434875
+        },
+        "v049": {
+          "baseline": 0.2508707642555237,
+          "error16_means": 0.24436183273792267
+        },
+        "v062": {
+          "baseline": 0.23977771401405334,
+          "error16_means": 0.262662410736084
+        },
+        "v074": {
+          "baseline": 0.2439182996749878,
+          "error16_means": 0.25448334217071533
+        },
+        "v086": {
+          "baseline": 0.2114335149526596,
+          "error16_means": 0.2732815146446228
+        },
+        "v098": {
+          "baseline": 0.20893558859825134,
+          "error16_means": 0.23382341861724854
+        },
+        "v011": {
+          "baseline": 0.20945176482200623,
+          "error16_means": 0.2135869711637497
+        },
+        "v024": {
+          "baseline": 0.18424805998802185,
+          "error16_means": 0.2079632580280304
+        },
+        "v037": {
+          "baseline": 0.2817472517490387,
+          "error16_means": 0.27825790643692017
+        },
+        "v050": {
+          "baseline": 0.21955104172229767,
+          "error16_means": 0.20122428238391876
+        },
+        "v063": {
+          "baseline": 0.21930813789367676,
+          "error16_means": 0.2130250632762909
+        },
+        "v075": {
+          "baseline": 0.1475428342819214,
+          "error16_means": 0.15653212368488312
+        },
+        "v087": {
+          "baseline": 0.19642344117164612,
+          "error16_means": 0.25008559226989746
+        },
+        "v099": {
+          "baseline": 0.3136136531829834,
+          "error16_means": 0.19077128171920776
+        },
+        "v012": {
+          "baseline": 0.3231501579284668,
+          "error16_means": 0.31647780537605286
+        },
+        "v025": {
+          "baseline": 0.23575733602046967,
+          "error16_means": 0.2647565007209778
+        },
+        "v038": {
+          "baseline": 0.2623181641101837,
+          "error16_means": 0.2704906761646271
+        },
+        "v051": {
+          "baseline": 0.2528170049190521,
+          "error16_means": 0.31009891629219055
+        }
+      }
+    }
+  },
+  "videos": [
+    {
+      "path": "videos/baseline/v000.mp4",
+      "sha256": "fe6424c4a9b90f86b4137aa24f40094bc078b0480ef77086321a88c1e036f1e7",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v000.mp4",
+      "sha256": "6a4e9674430d2cefac1b7acf3aaeeb63c1f1a3acef2f401c3c65bc77f301b274",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v013.mp4",
+      "sha256": "4e01d99696984e9eaaffadba52778cd6848f01eb3b4d545ce8bd8ad61f8378c6",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v013.mp4",
+      "sha256": "c1adeb2d14e930bc66db66e39756fa9004d6a677d32464fff5522b89d7033298",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v026.mp4",
+      "sha256": "7f37568f1b2f6f648e06e4ed506cf983d1531f42b1af24f16862ed310be4beb1",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v026.mp4",
+      "sha256": "0bf8d0ce8a0fd3c38fd5c8523c2f73bde8c8763a518dc020d9f29170c1654699",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v039.mp4",
+      "sha256": "9d1397a95e98f7cfbe6bdaa5256165900ff4917a8cd9b3a7ac8f603192c6ee0f",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v039.mp4",
+      "sha256": "566c832fcd511285b6d561717be87aa9036ed10252097dd4baa134f78f385314",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v052.mp4",
+      "sha256": "4735812070f912d793a7eaa60c5b1066584c9f899c94674e57ca2e39e59ff983",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v052.mp4",
+      "sha256": "4e05fa983a62434301bc304828f18ae3f5b6f95c9b37e5897d4a5ab6f2e0b106",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v064.mp4",
+      "sha256": "87f4a278d11878b73f435076af5bc439b40fc1ee90c84798d4f73aa33af32586",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v064.mp4",
+      "sha256": "008a47ae233150a09a168e54b168734a5134fd8f1f20391c189b6e6537c3a3bf",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v076.mp4",
+      "sha256": "365832733a78552cd582c0508cb5eb0d8a83629e21e588b6433fa70f1cf296a6",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v076.mp4",
+      "sha256": "07f3311439e392760ce83c9dccb38f57b0320f857be46c655efd39a9f348abb5",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v088.mp4",
+      "sha256": "5c2e057a607b30d2317d8cc52803541aa698ef172eedab0c91cbc3bab3ec4fea",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v088.mp4",
+      "sha256": "acb9d46fe03c27cb489d3ff20149837ac5f0e4eab29d6806acf396cb03eab684",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v001.mp4",
+      "sha256": "b2e55812acee11ab4a0f73cc9d8361fd2252c46a5db102aa5dbce13f06dccf29",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v001.mp4",
+      "sha256": "d72b21cb5dd39024d06aad0e743170f79b8cd76623c0ccc3af84474e345aefce",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v014.mp4",
+      "sha256": "c92c36a3668d8c4bf15ed676d5fa533f2b557f3e58758d1f31c2cd162937f44e",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v014.mp4",
+      "sha256": "b92aade86dfc3cf497d8ba780e44629c1d3f259de2cf0fb9236494228e72729d",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v027.mp4",
+      "sha256": "bbf3bcade21dd491e428ae50cfc3bd9460e399fd746969d0a4acf972bf80e8c8",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v027.mp4",
+      "sha256": "35b2125697bbcc1f7282c3a8f6ed9d098595bb70ed05a348951e0ccaa4d4f33f",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v040.mp4",
+      "sha256": "1a632e3ddc226a70651b90d5b9a39a1e85ae757c9206f3c909f4c188aecd5554",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v040.mp4",
+      "sha256": "5423790b4054efdaa1a70a53f25c8c51312d38f27cb92600f2c0d01a4683f147",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v053.mp4",
+      "sha256": "bd312b92da7b3a1d040ff93c695a986e5656d03fb755a770084fda6dee24ab73",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v053.mp4",
+      "sha256": "7ab7d1f2ebb7c107b62eab08b7e99847b8c70d43188fdf384992402bb4f971aa",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v065.mp4",
+      "sha256": "70d19419540ced04a1c4af7b5ae79b40123a795ad4b13af0f5f5855d79fcd4ad",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v065.mp4",
+      "sha256": "ade5d351df9bca89aacb070d36cec0e6f6bd01eae89418074e6430822abdad6f",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v077.mp4",
+      "sha256": "ad6a5648b5712a10568003f263869905e3a42d21caa8691b087ac2feb870cbb8",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v077.mp4",
+      "sha256": "fd268ad148c588a13029872489e50c0ca8956435f9df5b57f696248ca3b4f730",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v089.mp4",
+      "sha256": "9c95d2c7c65c09e9120ecc2cd5c76b4b7e26b6f6cd5123e76d4edcae50871f6b",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v089.mp4",
+      "sha256": "c34b99c821d2f75af262b791b68c1c354842de7feec39c356728d68b72946f84",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v002.mp4",
+      "sha256": "6ffc34624ff1f2fc1624652c663019ca85863576276cebb3051a7f1461442e46",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v002.mp4",
+      "sha256": "f5737514e9f4f2aef9757e921b619fff02d7aa8ba7e5d388c73cc3de29285bf3",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v015.mp4",
+      "sha256": "4a0ba8e73eac284381245fb18c2495e2b0f4b2b71c919767684ec26d46fd275d",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v015.mp4",
+      "sha256": "9362164c2107a3afd8739b6923736fb1e2be5544540bfaacbb992977c2efb627",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v028.mp4",
+      "sha256": "ff9202c5011fbd87003c5043f27262c28354a1603946dfb66437c2c2423dd4fd",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v028.mp4",
+      "sha256": "97e6acf0ed5b063244639c23559fb126a5b110450fb4ea7b2af09e9d2d1147a7",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v041.mp4",
+      "sha256": "1bf3c727e50f52f3586aeed1aeb2921c94b2701ee8ac06c06fe89bb4d56ae65c",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v041.mp4",
+      "sha256": "567fc00802e7823ab53f3aa494e82da74b1211830a0326f141ad8bfe09b55492",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v054.mp4",
+      "sha256": "3f3af64640831b147062d25daf26152910619ff48ab13a35d699fc8f3707d973",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v054.mp4",
+      "sha256": "f54be5d8e1233e5c8173ffbb69e4d04db43431b5eebe17655d0c423269d93236",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v066.mp4",
+      "sha256": "e47cbc03afded5cdf82aee9658e3b4dfc326ecc579110e8a35c4242023b06c9c",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v066.mp4",
+      "sha256": "29b26e1a5222082e7034c94f1de88e174fd5bd0b0c1f1b491519fef3784dd747",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v078.mp4",
+      "sha256": "5b649f495df56a793b7a15fa984a9171e20ec9d6b4e063876550c4869e6dce70",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v078.mp4",
+      "sha256": "67449a0fe89e35b0fba56d9064fc69baadb4641d989d2371a430a7dea5f5e5b7",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v090.mp4",
+      "sha256": "ce10724d44f536c360277f7fe75ae591424d33feb7b99d6be1f2fb50f71a2152",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v090.mp4",
+      "sha256": "cd94280ef306b2dcf964a16559da4e99b9f2469093dded6fcb3eb5c5b11bd2da",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v003.mp4",
+      "sha256": "667578fe17db82e82207817903ecca8ed7330c7ea0d93fe177f2062c5128fbab",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v003.mp4",
+      "sha256": "714c9c4f8ce65b22c5e00e7d9b064c03765e03a3b27ee4165a85e075e352027b",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v016.mp4",
+      "sha256": "94052eb3e1fd354d82fb4fa503ebad2c1854284e9fd1bf1a3eb6103d37144bd7",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v016.mp4",
+      "sha256": "68cf6198f85fa1cd18baedd13047e3aceb0533fd7aaa416b8da2b14c3112e36c",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v029.mp4",
+      "sha256": "eae612d15a1d628a3c32d155db9750cdbfef8efed4704363f6bbf9a0c6f82c7a",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v029.mp4",
+      "sha256": "fd6e01ec790bb484f5a22a0be2704b075e4cf18d4617843bc51c573472005b12",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v042.mp4",
+      "sha256": "daab9c402419673c8e336b814aa5fcd2ca9f89ae3750b7872f26de359c1a791f",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v042.mp4",
+      "sha256": "ce7e5ea6cd3fba94bb10a48a8395f83330562c5c653428c02242869bc96ba46b",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v055.mp4",
+      "sha256": "9c1d66f9f8cfe5c736ee31d69cb3100666791617983bbb0fa1d85a4943c407a9",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v055.mp4",
+      "sha256": "a04fd18f0ac0f2d66f9622c8e21c1792bebacc6180ece06dcf2c4bec17171956",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v067.mp4",
+      "sha256": "1a2c989367c37dbd7ff92b7617abadcef731ecf4571deff29ed893f250356db5",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v067.mp4",
+      "sha256": "75b8bd3a98b874895a2305e135ea418f30fe8814a6c1360788fff7bc81100b3b",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v079.mp4",
+      "sha256": "6795e69e593dbaad65150a83b8c7e3e9e4c652e4a23063681552e788ba6c3124",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v079.mp4",
+      "sha256": "e9c2fdde9e590b2f3fe547e0347a8e581b2e3c9fa61eb7f46875b18e67a1c552",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v091.mp4",
+      "sha256": "a5de0b1bb8615f6439b27756fb91c70af2164535a1a70e2fe0dedb6817972edb",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v091.mp4",
+      "sha256": "62114b001f35b3ae8ccbc7b1afe34f8d67f28fc168c1d2cd26a06a7499eb89ef",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v004.mp4",
+      "sha256": "899ddb25e9a32089f1c8a5dfe1d7031e440bba43e40375dfc7828141f734b8d7",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v004.mp4",
+      "sha256": "001cdd9ad9c68dd77d7446d38c235e7804f6d34416771e53dc952b318e4b556e",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v017.mp4",
+      "sha256": "fe6ca79701c8d3e8634f420d585a57b6949e6ad4d28fe3aceae58919e067a5dd",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v017.mp4",
+      "sha256": "6eb8b720623b1eea70d958e903c2ffab2e6c174821cacf10346bf88db5f8c6ea",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v030.mp4",
+      "sha256": "5a4b4173b1ee138e3d3cc9e64c1df3fa0b988092d24e093d0f7d0c69782062bd",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v030.mp4",
+      "sha256": "ea15344c3461d1e22cefe6ad131da6b4b901aeabfe251d05d2e2b7d2cd88cfe8",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v043.mp4",
+      "sha256": "4b6c0efa68c24d9450b0346139ba3bc69561f94f9802f90355deb20b04a99766",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v043.mp4",
+      "sha256": "3e8d9ffdf8a5d5fb6d73d259876383bfe92e78cde0334b909f3833f09e0610a6",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v056.mp4",
+      "sha256": "225c78a6eabd41681c441923f3295ebe3aa24e93f43cf206be209575476e4c0b",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v056.mp4",
+      "sha256": "a7da8d854db1d1f2216d04f5723a60b460fad39056ea5b67ad5919beea1ba6db",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v068.mp4",
+      "sha256": "968209e21d25afb6e6c7602716fb81e693f2c59cc23abc5c2eef15cedee7423d",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v068.mp4",
+      "sha256": "49d65f73a09cf74b2dae02a3839f27d80d33a36e6dadef6e5a397e56607c8bdd",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v080.mp4",
+      "sha256": "a86eae5137c6f54701aa18961526af7048f1bab07891e4a3b16894184e6b3eff",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v080.mp4",
+      "sha256": "0632b4b5e60bafc143f8e456740b9c5669bb62ea1dc49c1d62c49a3a53ef853d",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v092.mp4",
+      "sha256": "e6be3fca0fe01eab726275fbc20dbd2f6a938d10f9e9d2c631e949b8d2b3c925",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v092.mp4",
+      "sha256": "a277928a5b4b8b49162cf3be7eb569e25164a22a0c0354ab7e4f2d308d062163",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v005.mp4",
+      "sha256": "538d18041b13fc7e73405bb34d1ae59fb966a8c462b40517f82046e9b835baa7",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v005.mp4",
+      "sha256": "c8c14723f682ad7efa3d1f4ff86cd5e0b667319be84206128588ace8ca96d5c1",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v018.mp4",
+      "sha256": "dc757a877a24ada7a8f753fd04c820da52f67beda1af1b841cde332f072c384a",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v018.mp4",
+      "sha256": "353a1032e25f7ecbae847a90fff0149651dd370edf151b384a7eb23592d99213",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v031.mp4",
+      "sha256": "8617578623d2fc0a08cdff61474273ed99a9efcf726d0ead50b8fafdaac053e0",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v031.mp4",
+      "sha256": "c22cf862620e03e4656866f59a7d4e57c015f46ba824e443ad68456d714c86f4",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v044.mp4",
+      "sha256": "a7419631a5f473abacb3e7d1550b0faafbfecc37b2a32d931f814b165eac3daf",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v044.mp4",
+      "sha256": "4e1d3d9481a62d60dae4344e74bde31445a3377c07b97ada4806bad032d477bb",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v057.mp4",
+      "sha256": "647429228118ecf09dc83bf7460d2f6a162dc4f84a8d307403a93f3153c9ef96",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v057.mp4",
+      "sha256": "26dc100e60ed6c7833239b96d33c19e5c289416578cc68c9017ebb3f721e413e",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v069.mp4",
+      "sha256": "3dfa918a3dda4ad6e0aed95beebff6fc2468029f4e444f7263d84380178adcbf",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v069.mp4",
+      "sha256": "17ed40eb4099215640848e2515316231661e2f495163ac3ee6aba5790b9eb004",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v081.mp4",
+      "sha256": "2702f8fde3496dcd7bc3c6eaafb26429f706344b49a97480080729fd4b91826a",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v081.mp4",
+      "sha256": "15120aa1603bb61f14bac1b033d1629f0ce9dc7a5bdc171f3f5e91c8412cf5cd",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v093.mp4",
+      "sha256": "012b7dda16a13830582973a77961d5bbbf02884a2fd9742b14adb760f3f3abf1",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v093.mp4",
+      "sha256": "9f023862d1cf746a5a4b56228920eaa7373aeb7dfa6970095471462cdc2d8ee3",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v006.mp4",
+      "sha256": "93c3db076d30cb21c4609e7651bf28f7514750fa1bed82c8dcdf401236a8dcb5",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v006.mp4",
+      "sha256": "852391aa2586c83216fbf3b15d915924e7093cf9c08ee8e799eea6391421ba96",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v019.mp4",
+      "sha256": "9741cb345b8576302398d7b237ea391dac7f0a46624ef41dab788c33b258593f",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v019.mp4",
+      "sha256": "0b420f2decbfa62b937b5535118d29cb525d01fd10ced61390206e27fba70d1b",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v032.mp4",
+      "sha256": "7b6fcc7b6d63c68f17206fed342e734b53bce7813672ff93ef01b1e02734e74c",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v032.mp4",
+      "sha256": "2eefb720f7742817cf2041ebfd868a33718cdf19ec59fa27d665a4912ba2565a",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v045.mp4",
+      "sha256": "6af71008497c71c108aa6eeb31e1268419f734828fa326cfa1e848f4ff8d1a8d",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v045.mp4",
+      "sha256": "1cb9cf12525b2f9e966da8680d0fb41fc78942f2c5f5568947e647125f6cf1ba",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v058.mp4",
+      "sha256": "106abd06d595630f53265d751ee99f4d3f68c7ecadac1445e72c0cdc10b5d04d",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v058.mp4",
+      "sha256": "0fce7b563bc1ad6fb93dc7d5c60af1171a330dddf5df0c42dad9a8572dd2cf1f",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v070.mp4",
+      "sha256": "ce751aa55b6350d6b6b3537796e1e3664039ce00aaabdc98839aa05ce99748c0",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v070.mp4",
+      "sha256": "a6e95aeea38dd1aae5613ceb900cad033b3c09875f67f5100e70a65c13dbb66f",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v082.mp4",
+      "sha256": "912a628b29b52e21d5faf115fafcf9866b9f91877056d1b91b858bf11dd40c6e",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v082.mp4",
+      "sha256": "47af3c2daada5c31a6175f6a2be3b0a1e9bfce4e7971853f7aea5170b094f823",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v094.mp4",
+      "sha256": "6414b0a033a09e341fabef39e51e06fd41906891ca7b768b2b57eb3a204227ff",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v094.mp4",
+      "sha256": "3a6dbc03bbe2ded87a70ed4e1291d5e9bc0295f4b91cb36fbf4d29100d7de7ce",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v007.mp4",
+      "sha256": "ee30de848323113e2a7598cec96ed82c4bced79022a6482d540b40b2f2bf6b7f",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v007.mp4",
+      "sha256": "bfbb1bd4d5f6571dc60a67d9d651a3caf074968e328200106c0f12619813459b",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v020.mp4",
+      "sha256": "c019ce676b455769b205b3e921a66ae190143d2de87379e4dc7830eb7fa44c6d",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v020.mp4",
+      "sha256": "92d4744a1e271360ea09f7079d027c9b0ab0c495910802bf8919b1d3031b1474",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v033.mp4",
+      "sha256": "0acc3de2fa9848f41d24c2f147f8355b1d8f9481b2b968d4036f66936a7d6d0c",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v033.mp4",
+      "sha256": "99c5b4ee502e4777bf053d9d012a68efb96c69d383906c73b6f1ead8029b73e1",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v046.mp4",
+      "sha256": "8cc4be50f1edb0e2f0737e0a2a638dcc0457a7271ebfb12c9ee18d9159e11b96",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v046.mp4",
+      "sha256": "10ced2f726e278eb1f356cf64c830aedf45cb64cd722c765f6df06fc27af5105",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v059.mp4",
+      "sha256": "9b5e03c51fe012143b9d2875b5771d5343290f3f5ad4e6fc06dc7e819c1fb6a8",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v059.mp4",
+      "sha256": "0a816153f8ebc614ce63d193da675379eeaa96250283c88689c0cb7bea5260bf",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v071.mp4",
+      "sha256": "51c2dea9cbdf8626109ff34afe161f1f6a1841a16e788c76e54d4812d3a1cee0",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v071.mp4",
+      "sha256": "dead2797c04e5d1868a80ba5c52a9876471c017a8d0c8e3ef0815fa95ed85e0f",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v083.mp4",
+      "sha256": "47e8b0993a7d7eb3b6e9377fab744df4a6a4be37d58d62ca5ca4bc63741d5091",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v083.mp4",
+      "sha256": "540621d74438b1012e80ebdd8ae7bb705888bba2823477a20c3cad9ce27d2cb2",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v095.mp4",
+      "sha256": "d6db59a0e2564b4a694910a19d6493c9d655cd069853b69bac83696aa206eea9",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v095.mp4",
+      "sha256": "5501d541280dc491926b040d7c4d0b38d8204b6ad61590fef6bca6905e5d8238",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v008.mp4",
+      "sha256": "45490a6b261fe14202268496730b98fe6117a6811505336cc17ffa4db52d47cb",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v008.mp4",
+      "sha256": "054905fecfd4a9f2d30541b3e47c58ca1d562acd8124a712f4019cfd7974e669",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v021.mp4",
+      "sha256": "d2842c9c4864f0351a6243296e646b8a7cfa91175f15c124171b02130727cbfa",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v021.mp4",
+      "sha256": "2714fcda9cadd6b20752c8accf816839ca74719e40680fe4fb461bc92d3a7491",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v034.mp4",
+      "sha256": "6dbdd5be31953e201ac664312c38e3cf048a4e755da6346900f8c8c26fedd141",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v034.mp4",
+      "sha256": "2caa882d546d5db3eb0c71074b56a6b024249e18f81c692ff5304125f5b81d15",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v047.mp4",
+      "sha256": "472bb81f6a57ff439ed74f3e2dcedaf0fba5da79a4bda142e5e39c0b5214c500",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v047.mp4",
+      "sha256": "b83eec6761ca5d6a49635b27b20b557f610f0a33b7edb59b12faaa231cb7a6fd",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v060.mp4",
+      "sha256": "4b9a1779f0bda39ffceedbc9f5668ecc17f2940ba77d844398a45119b8658066",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v060.mp4",
+      "sha256": "915f4a3f760ce31aeaabe18582b91d37a8f5425bec3b9aed6cbcb1fb96791933",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v072.mp4",
+      "sha256": "3322e934fc7594ab780d40bc5e2605876947acee1ccb814932b290f73fb8165c",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v072.mp4",
+      "sha256": "4d1b698b2c9a4209154c2c5f858701b4e67fc6d7cdca4c7b0110061bcf68717b",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v084.mp4",
+      "sha256": "294fe7a74b7de11c86f38a9ac232425b38e6551d62fde5263df2d2044b24ae8c",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v084.mp4",
+      "sha256": "628cbb506bd7f32aec9c06d0c3aa4d68f79387c84e09b0f40497cf5573f892aa",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v096.mp4",
+      "sha256": "5d4d7bb71e7fa901c673c02538b995ee1fd513261090d6f4f4a1c637ef41e3a3",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v096.mp4",
+      "sha256": "1a155c35c38f172626bd7fd1e0d98cb3740ddd93c40e3bac93155d129c7ae478",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v009.mp4",
+      "sha256": "4c4c0309934160eb5213849d843a1b31d44b734a6c0e0d41cbdbbd006f4709bd",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v009.mp4",
+      "sha256": "a761ce87d60c2bdb6efb94446837a9d289ff9f540755ff3344f2d08ef7447d37",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v022.mp4",
+      "sha256": "1c3643799ebde8b13037855e5d6761138643f052897c282bccd1c119d89a1a84",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v022.mp4",
+      "sha256": "0322b41584af4a8d18f68ffcc2db7ec27926a6a27066109a4412a284303399f5",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v035.mp4",
+      "sha256": "8e78f86bcdb73a2e89be0d3910dce94abfad58d804437a5a6c853fd6e9f0f880",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v035.mp4",
+      "sha256": "89d0013f8bc28890bd5a252d40f6a1df44114ac1ae5f00a2ce64f0a6fc7b0fbd",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v048.mp4",
+      "sha256": "564cd7ef3ffd6a195d4b919cc88e8bc7cf3f8b65122794242f51dfd7f723a60b",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v048.mp4",
+      "sha256": "f364039e7226c2dec9f7789c1860cad8f5e029f6aeb00a39d2daf95549964621",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v061.mp4",
+      "sha256": "d3f191f02e715da6320654ad605437073ae7858e0ed08405757e192f48d1f879",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v061.mp4",
+      "sha256": "3152e788946de7953acb42c155ae0ca7d47d48007c5558d80d7041ecc8959ec1",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v073.mp4",
+      "sha256": "79b60b5830d77989ff36484037ea1d195ed1911d85eda9c88709f2e723f28bef",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v073.mp4",
+      "sha256": "9b4ed9672472f39331420774094486548c850b61d90d573eb517fd6e5d7fae3d",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v085.mp4",
+      "sha256": "de5e5aeadddd26099f2950a921e7e2aed6f1e84a7d0ad2131e9bcd52519d8488",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v085.mp4",
+      "sha256": "75d150db7d77d559fbb5d29ddca485e9178c299146bc712f7be8136a9557b88b",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v097.mp4",
+      "sha256": "832cf5ea5fe1ad423b34fd240d4d3fda06cdbc53ed438ee781ce668de9344cb0",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v097.mp4",
+      "sha256": "796520ba49bcf8b3ddf970242080fd652e2737a6359733b2809e3fae7fbcdecc",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v010.mp4",
+      "sha256": "0c6c03ce9d125f2dd2213ebf304fa31798429a28a690462b8fb91752415fd527",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v010.mp4",
+      "sha256": "d90e601e7442f2b45c3f65f7770d28dd54b079a27db2776ebfdef30846e16554",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v023.mp4",
+      "sha256": "de5555f8114c84b8a7c883063999258131312f9a04888bead1419253118016f9",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v023.mp4",
+      "sha256": "b1494ad438b7fbdcfdaea99b75cf259cb9678c6afef360c60614059d5642f9d8",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v036.mp4",
+      "sha256": "f4a6f6bd380ebea4583ffbc703b31c6f81296554ed79864ddc0da38d21a2e9b3",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v036.mp4",
+      "sha256": "7020183745dacb493cdd62f5d7a1648a5608342788dc19b58ad754fd9e02a6b7",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v049.mp4",
+      "sha256": "21d9fcf6ca6f9ff2cb08a34ac62e320bfb768ab0d6f06769f6acc880592d8fee",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v049.mp4",
+      "sha256": "faf11ab1b189885a4417432b3ea0229e5d9806c162320203af6c370b54b59179",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v062.mp4",
+      "sha256": "75db7598dd317f3cfcd2c39c7627ee1aff6de5a1095a4975b4214cfbb2c0ad69",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v062.mp4",
+      "sha256": "73b41419859dec80040e3db849160814aaaa368cc314892c1f9ffd3e36ddd322",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v074.mp4",
+      "sha256": "5c4562f5a0431ea5407190f8de69903cbcce8abe8f2b3ee07cbfbce1e735f201",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v074.mp4",
+      "sha256": "21a179555d9c99e0647fa34e40a55270e60c2bb9754230729f3e76e4fbfec8fb",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v086.mp4",
+      "sha256": "0612c30414b978eb99767cf22aeb207bfa0b7f37ee6192136ec6a726885aa6ee",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v086.mp4",
+      "sha256": "c807077c71b8f015d4e0ac38e341e31dab16f21acdb829e59b5d277b4d7dc434",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v098.mp4",
+      "sha256": "b34de8c7a8eb09d68ee3be064012f9f4b3ee200292edf2b85e560db853df04b3",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v098.mp4",
+      "sha256": "4e14aeae67fff0e3e7675ce558496010039104593d11675d70060225171a4af2",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v011.mp4",
+      "sha256": "4ea143bf7c9aded49313522bfc20b0f4c07e6594cf033977f636aefe40a78ea1",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v011.mp4",
+      "sha256": "496ac91da8bd51121504227077a2fca6fcdce46ec2cb162acff2e95f10d8b613",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v024.mp4",
+      "sha256": "8824b0096bcc97aa1914ad7c39fe52250411824b651932cff0e41ee3b5886f42",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v024.mp4",
+      "sha256": "a1f2cc243bfcae524745a7671eb325333acc7ceaad3a31d53ca66c6098c799c8",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v037.mp4",
+      "sha256": "20464f20030bcfcd4a0f5dd439cfc320f5c1233ae664e99edff157a398046a80",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v037.mp4",
+      "sha256": "7e59d83ba60d17282959aac15241c02e18bea76affaa9af21dfd9f52efb51327",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v050.mp4",
+      "sha256": "34eb71bbeefe720ff77e76941ac2b5666f958584607be79e370dd60b6718c52f",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v050.mp4",
+      "sha256": "8573707acd15fcda98e59a53e6cf49cbc3accb9a4023b4879305918e3fb2be48",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v063.mp4",
+      "sha256": "5cc21db7e3b699f815cd00ad5c88663a68cb5de37ee2bae1cdd693c476af870a",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v063.mp4",
+      "sha256": "d6b2aa1acd769192a9ee7ae83d20e9fb09cd6b169fda7874399846d19ea3eb23",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v075.mp4",
+      "sha256": "c0adbbf6dee8f0d0eb8e14887d7c3b81f60c7c9db088a1adef0287467d65bb4f",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v075.mp4",
+      "sha256": "baef857798e4689475251e07b074bf7f4ded73822d635a0f2035666930030b23",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v087.mp4",
+      "sha256": "91a54b35a40d23c53c00360d2f8d66578beb05e8df0fac9578118302a3220a52",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v087.mp4",
+      "sha256": "ca2994c79f5acc930fb46fc1adc480ad343f5bcde2189edbc7d81da845c71da5",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v099.mp4",
+      "sha256": "c5e2cfc1514fb39519522708a0c893969680fa7068bee9e54d1db57fd077f510",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v099.mp4",
+      "sha256": "7115fa257e0e4cdea0dbca2ecebf4d1487c8add9357439935fc0057aa242528f",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v012.mp4",
+      "sha256": "49aa0962baa92c08f0adc4a733bbe6f16b06a4a1ad135bafd90de24ed9476e27",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v012.mp4",
+      "sha256": "bea2ebe0a2217769d350f252ef4d5ee1b20276689f0a7b2bcbe0c74f78c8e056",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v025.mp4",
+      "sha256": "96c9446284d0fbf655f04134832831940943c23bd86ee59dbea4a62129b68394",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v025.mp4",
+      "sha256": "002611df342ab2e89d5db8b59fd94fea4f53a7a2a94d176201263fcb6ef68ce0",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v038.mp4",
+      "sha256": "45801a2e10bf38758b80252fea1d6d2ae357704cc79476a0964dba7e491af444",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v038.mp4",
+      "sha256": "05ae0c33bb5fe98f121793b03b2a616b4f982bd70fe62abd71b7bf811c3c990a",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/baseline/v051.mp4",
+      "sha256": "5a9d5d9432cb08645afae717d2d1f6c5d8256cec5afe6842ebd0808f15b1c83a",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    },
+    {
+      "path": "videos/error16_means/v051.mp4",
+      "sha256": "5c35190abb6a67ddfe559c2fcbf7d1f36e6d347a59cd811909e3a0a97420821f",
+      "frames_width_height_fps": [
+        45,
+        480,
+        480,
+        16
+      ]
+    }
+  ],
+  "coverage": {
+    "prompts": 100,
+    "videos": 200,
+    "qk_hook_calls": 480000,
+    "frames_per_video": 45,
+    "tokens_per_forward": 10800,
+    "denoising_steps": 20,
+    "layers": 30,
+    "heads": 12
+  },
+  "generation_code_sha256": {
+    "baseline": {
+      "center_replacement.py": "e2316b2314e1ad6230111c811fbf8db919b888a55bfbef56c25fca95c782b57a",
+      "run_center_benchmark.py": "a34e9de8c540c08d25901f78de9c4e212972aad22f2c5c5ff8d0499412d5c570"
+    },
+    "error16_means": {
+      "generate_learned_center.py": "5c94be9995b9cd338f96fdfbed2f071fec9c44a06709ec0e05c93505f1e34cc3",
+      "learned_center.py": "5f3cbcafeb7141fed4a5720e6f22f9157e03843ab8661d68e05c22ebbcf6656c"
+    }
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261109,
+    "unit": "paired prompt with its one fixed seed; retain all arms together",
+    "interval": "2.5th and 97.5th percentiles of resampled mean paired difference"
+  },
+  "timing": {
+    "baseline": {
+      "mean_seconds": 15.352797548770905,
+      "median_seconds": 15.272468328475952,
+      "min_seconds": 15.139758586883545,
+      "max_seconds": 16.159030437469482
+    },
+    "error16_means": {
+      "mean_seconds": 15.894680128097534,
+      "median_seconds": 15.868180751800537,
+      "min_seconds": 15.627637147903442,
+      "max_seconds": 16.28701615333557
+    }
+  },
+  "audit": {},
+  "source_copy": {
+    "raw_sha256": "79d5db2517f96aa7292aecc423e7bb9bcb46f0a154376113e09238d094da70f7",
+    "omitted_fields": [
+      "config.model"
+    ]
+  }
+}
