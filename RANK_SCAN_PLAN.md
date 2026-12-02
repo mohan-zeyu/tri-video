@@ -4,7 +4,13 @@ Task list for an agent with the GPU data host: the Wan snapshot, CUDA, and the
 full-sweep archive `out/full-sweep-wan-20261101/`. Results so far and the scope
 of every number are in [`out/rank-scan/README.md`](out/rank-scan/README.md).
 Everything already there was produced on a 4-core CPU container without the
-archive: weights for all layers; activations for prompt p03 only, fp32.
+archive, fp32: weights for all layers; activations for p03 (steps 1, 5, 10,
+15, 20) and p00 (steps 1, 10, 20), every layer; raw tensors for layer 15 on
+p03 and layers 0, 1, 15, 28, 29 on p00.
+
+**Priority order after the CPU results:** task 4b (positional-head census) is
+now the most informative measurement; task 5 (PCA latents) already failed its
+decision rule at the layers probed on CPU and only needs confirming.
 
 ## Rules (from `AGENTS.md` and the user)
 
@@ -96,8 +102,13 @@ step and aborts above `--validate-tolerance` (default 1e-3 relative).
 ```sh
 python scripts/rank_capture.py encode --device cuda --prompts p00 p01 p02 p03
 python scripts/rank_capture.py run --device cuda --dtype bfloat16 --prompts p00 p01 p02 p03 \
-    --steps 1 5 10 15 20 --save-raw 0 5 10 15 20 25 29
+    --steps 1 5 10 15 20 --save-raw $(seq 0 29)
 ```
+
+`--save-raw` applies to every captured step and writes about 230 MB per layer
+per step (fp16): all 30 layers × 5 steps × 4 prompts is about 140 GB. If that
+is too much, keep all 30 layers but capture steps 1, 10, 20 only (85 GB), or
+two prompts. Task 4b needs every layer.
 
 **Accept** if (i) every printed validation error is ≤ 1e-3, and (ii) with the
 CUDA generator and bf16 this run follows the archive's protocol, so the saved
@@ -121,7 +132,7 @@ all four prompts and five steps. On CPU, p03, heads with V r90 ≤ 64 fell from
 ## Task 4 — Position-only vs content, more layers
 
 ```sh
-for s in 1 5 10 15 20; do for l in 0 5 10 15 20 25 29; do
+for s in 1 5 10 15 20; do for l in $(seq 0 29); do
   python scripts/rank_center_probe.py --prompt p03 --step $s --layer $l
 done; done
 ```
@@ -131,6 +142,43 @@ head. **Answer**: in which layers and steps does the position-only term
 `R(p)c` hold a large share of K energy in few directions, and is the rotated
 content always higher-rank than the pre-RoPE content (true for all 12 heads of
 layer 15 at steps 1 and 5 on CPU)?
+
+## Task 4b — Census of positional and fixed-offset heads (all layers)
+
+CPU finding to extend (README §3.6, p00 only, layers 0, 1, 28, 29 only): heads
+whose QK weight form is rank 1–2 behave as content-free operators. Layer 28 H8
+copies the token above, H11 the token below, layer 29 H9 the same site one
+frame earlier: for every query that has that neighbour, a hard gather of V
+reproduces the head's output to ≤ 0.0003 relative error at steps 10 and 20.
+
+```sh
+for p in p00 p01 p02 p03; do for s in 1 10 20; do for l in $(seq 0 29); do
+  python scripts/rank_position_probe.py --calib $p:$s --test $p:$s --layer $l
+  python scripts/rank_kernel_probe.py   --spec  $p:$s --layer $l
+done; done; done
+# does one video's position-only kernel serve another?
+for l in $(seq 0 29); do python scripts/rank_position_probe.py --calib p03:10 --test p00:10 --layer $l; done
+```
+
+Both scripts run attention on CPU one head at a time (about 1–2 minutes per
+layer on 4 idle cores). Do not run them alongside a CPU capture: on the 4-core
+container that slowed the capture several-fold.
+
+**Accept** (reproduces the CPU run): p00 step 10, layer 28, in
+`figures/kernel-L028-p00-s10.md` — H8 modal offset (0, −1, 0), 10440 of 10440
+queries, hard-gather error 0.0000; H11 (0, 1, 0), 10440 of 10440, 0.0000; and
+layer 29 H9 (−1, 0, 0), 9900 of 9900, 0.0000. With bf16 capture expect the
+same counts and errors below 1e-3.
+
+**Answer**, per prompt and step, never pooled: (a) the list of (layer, head)
+with position-only output error < 0.05 and < 0.15, next to the uniform
+attention error and the weight-level QK r90 (first row of the README §3.6
+tables); (b) the list of heads whose hard-gather error is < 0.01 for the
+queries that have the neighbour, with the offset; (c) whether those lists are
+the same four prompts and three steps; (d) for the cross-prompt run, whether
+position-only error with another video's centers stays within 0.02 of the
+in-sample value. If (a)/(b) stay at a handful of heads, this is a mechanism
+note, not a speed-up: say so.
 
 ## Task 5 — Go/no-go: does a low-rank [K ; V] latent preserve attention output?
 
@@ -158,6 +206,13 @@ CPU reference point, layer 15, p03, statistics and test both from step 5
 With statistics from step 1 tested on step 5 it is 0.500 – 0.794, 0.361 –
 0.568 and 0.162 – 0.290, driven by V (README §3.4). Step 1 is a pure-noise
 input, so also calibrate on a mid-trajectory step.
+**Held-out prompt, already run on CPU:** layer 15, latent from p03 step 10
+tested on p00 step 10: 0.518 – 0.805 at rank 256, 0.346 – 0.572 at rank 512,
+0.148 – 0.249 at rank 1024 (in-sample on p00: 0.016 – 0.030 at 1024). Held-out
+step on p00 (step 10 → 20) at layers 0, 1, 28, 29: worst head 0.58, 0.56,
+0.69, 0.89 at rank 1024. The decision rule below is therefore already failed
+at every layer probed; this task is confirmation on the remaining layers and
+prompts, not an open question.
 
 **Answer**, per layer and step, without pooling heads: the smallest rank at
 which the *worst* head is under 5% and under 1% error, for in-sample, held-out
@@ -194,8 +249,12 @@ plainly which accept checks passed, which failed, and which were not run.
 - `rank_capture.py`: GPU and bf16 paths never executed (task 3 validates them).
 - `rank_report.py steps/tables` assume all listed steps were rendered with
   `acts` first.
-- `rank_center_probe.py` and `rank_truncation_probe.py` rebuild the RoPE angles
+- `rank_center_probe.py`, `rank_truncation_probe.py`, `rank_position_probe.py`
+  and `rank_kernel_probe.py` rebuild the RoPE angles
   from the formula for a 12×30×30 grid; the reconstruction reproduces the main
   scan's layer-15 head ranks exactly, but pass `--grid` for any other size.
+- `rank_kernel_probe.py` picks one modal offset per head; a head that mixes
+  several fixed offsets is reported as a poor single-offset fit.
+- The probes use 2 threads each by default and stall a concurrent CPU capture.
 - Cross-attention activations and the unconditional CFG branch are not
   captured by any script here.
