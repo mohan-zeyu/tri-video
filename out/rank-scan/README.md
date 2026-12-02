@@ -151,10 +151,10 @@ layer 15 and 0 / 7 / 2 in layer 18 (`figures/weights-cells.npz`, key
 
 ## 3. Activations — prompt p03, real trajectory
 
-Status: **step 1 of 20 analysed** (model timestep 999, pure-noise latent
-input); steps 5, 10, 15 and 20 of the same trajectory are being captured and
-this section will gain one table row per step. Step 1 alone cannot say what
-happens once video content has formed.
+Status: **one prompt (p03), five denoising steps analysed** — steps 1, 5, 10,
+15, 20 of 20 (model timesteps 999, 923, 786, 563, 138), every layer. Each step
+is reported separately; nothing is pooled across steps. Step 1 has a pure-noise
+latent input. Other prompts and the unconditional branch are not covered.
 
 Captured tensors per layer: residual stream `h`, attention input `x` (after
 norm1 and timestep modulation), `Q`/`K` at the `norm_q`/`norm_k` outputs
@@ -187,9 +187,10 @@ for the weight stack. The weights are high-rank; **the inputs they see are
 not**, so a data-aware (activation-weighted) factorization is a very different
 problem from factorizing `W_k`, `W_v` themselves.
 
-Layer 0 is a structural special case that holds at every step: its input is
-the patch embedding of a 16×1×2×2 = 64-number latent patch, so `h`, `x`, `Q`,
-`K`, `V` of layer 0 all have r99 between 57 and 64.
+Layer 0 is a structural special case: its input is the patch embedding of a
+16×1×2×2 = 64-number latent patch, so `h`, `x`, `Q`, `K`, `V` of layer 0 can
+never exceed rank 64. Their r99 is 56–64 at steps 1–15 and drops to 27–47 at
+step 20, when the latent is nearly clean video.
 
 ![head r90 centered](figures/acts-p03-step001-head-r90-centered.png)
 
@@ -211,6 +212,40 @@ up to 116 of 128), so the spectra are a few strong directions on a long tail,
 not a hard rank cut. Second, the logit-matrix rank counts energy of the logits
 (all 10,800 queries × all 10,800 keys of one head), not of the attention
 weights after softmax.
+
+**Across the trajectory.** Layer level, centered, p03 — each value is one
+layer's matrix; cell = `min r90 (layer) – max r90 (layer) / min r99 – max r99`
+over the 30 layers of that one step:
+
+| step (timestep) | attn input x | K pre-RoPE | K post-RoPE | V | [K;V] pre-RoPE (3072) | [K;V] post-RoPE (3072) | head outputs z |
+|---|---|---|---|---|---|---|---|
+| 1 (999) | 53 (L0) – 350 (L18) / 63 – 1016 | 20 (L28) – 160 (L4) / 64 – 580 | 6 (L28) – 159 (L15) / 17 – 753 | 28 (L0) – 178 (L18) / 57 – 628 | 29 (L0) – 177 (L21) / 57 – 696 | 7 (L28) – 208 (L15) / 23 – 949 | 22 (L27) – 161 (L2) / 171 – 549 |
+| 5 (923) | 53 (L0) – 430 (L22) / 63 – 1064 | 35 (L28) – 136 (L5) / 64 – 566 | 7 (L28) – 140 (L6) / 20 – 720 | 31 (L0) – 268 (L24) / 58 – 688 | 31 (L0) – 211 (L21) / 58 – 742 | 9 (L28) – 230 (L22) / 55 – 964 | 32 (L26) – 197 (L5) / 180 – 709 |
+| 10 (786) | 53 (L0) – 433 (L22) / 63 – 1061 | 36 (L1) – 120 (L5) / 64 – 550 | 7 (L28) – 134 (L16) / 21 – 707 | 31 (L0) – 288 (L24) / 58 – 702 | 31 (L0) – 210 (L21) / 58 – 745 | 9 (L28) – 220 (L22) / 72 – 952 | 44 (L26) – 203 (L24) / 156 – 790 |
+| 15 (563) | 50 (L0) – 431 (L22) / 63 – 1060 | 28 (L1) – 108 (L16) / 62 – 543 | 7 (L28) – 130 (L16) / 21 – 700 | 28 (L0) – 291 (L24) / 56 – 707 | 28 (L0) – 211 (L24) / 57 – 748 | 9 (L28) – 214 (L22) / 79 – 944 | 17 (L0) – 242 (L24) / 118 – 865 |
+| 20 (138) | 12 (L0) – 438 (L24) / 47 – 1065 | 7 (L0) – 122 (L8) / 28 – 571 | 8 (L28) – 118 (L16) / 21 – 697 | 14 (L0) – 266 (L22) / 33 – 690 | 14 (L0) – 213 (L24) / 35 – 732 | 9 (L28) – 211 (L24) / 60 – 931 | 9 (L0) – 244 (L24) / 60 – 896 |
+
+Head level, centered, p03 — table cell = `min – max r90 of 128 over the 360
+heads of that one step; heads with r90 ≤ 16 / ≤ 32 / ≤ 64`:
+
+| step | Q pre | K pre | K post | V | head output z | post-RoPE logits, K mean removed |
+|---|---|---|---|---|---|---|
+| 1 | 1 – 66; 11 / 48 / 356 | 3 – 69; 11 / 44 / 348 | 3 – 77; 53 / 142 / 337 | 7 – 81; 6 / 49 / 266 | 2 – 55; 244 / 335 / 360 | 2 – 30; 337 / 360 / 360 |
+| 5 | 1 – 70; 8 / 38 / 349 | 6 – 68; 7 / 55 / 359 | 3 – 73; 28 / 108 / 339 | 13 – 91; 2 / 33 / 147 | 2 – 68; 134 / 255 / 356 | 2 – 26; 352 / 360 / 360 |
+| 10 | 1 – 70; 8 / 41 / 346 | 5 – 68; 9 / 64 / 359 | 3 – 73; 25 / 108 / 339 | 15 – 94; 1 / 30 / 137 | 2 – 74; 109 / 232 / 352 | 2 – 27; 350 / 360 / 360 |
+| 15 | 2 – 71; 11 / 44 / 339 | 6 – 67; 12 / 67 / 358 | 3 – 75; 24 / 113 / 345 | 14 – 95; 2 / 26 / 132 | 2 – 78; 96 / 223 / 341 | 2 – 28; 342 / 360 / 360 |
+| 20 | 2 – 74; 22 / 55 / 325 | 4 – 68; 25 / 64 / 354 | 3 – 77; 24 / 123 / 342 | 8 – 94; 17 / 32 / 136 | 1 – 83; 79 / 203 / 331 | 1 – 28; 331 / 360 / 360 |
+
+![V across steps](figures/acts-p03-steps-v.png)
+
+*p03. One panel per step; each cell is one head of one layer at that step.*
+
+Rank moves mainly between step 1 and step 5: heads whose V needs ≤ 64 of 128
+directions fall from 266 to 147 and then stay at 132–137. K is stable
+throughout (348–359 heads ≤ 64 pre-RoPE). The layer-level joint [K ; V] needs
+at most 177–213 of 3072 directions for 90% and at most 696–748 for 99% at
+every step. Per-step maps for Q, K, the head output and the logit matrix:
+`figures/acts-p03-steps-*.png`.
 
 ### 3.2 Frequency bands: RoPE creates low rank in the high-frequency pairs
 
@@ -258,6 +293,45 @@ rebuild 90% of that pair's centered variance.*
 K post-RoPE 635 / 6 / 7 (t), 855 / 10 / 6 (h), 683 / 10 / 4 (w); K pre-RoPE
 226 / 34 / 31, 141 / 34 / 30, 176 / 36 / 33.
 
+**Across the trajectory.** K post-RoPE, one pair index across the 12 heads of
+a layer — number of (layer, pair) cells with r90 ≤ 4 of 24 (210 cells per
+band, 240 for t-high), p03, each step separately:
+
+| step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 85 | 0 | 0 | 128 | 0 | 0 | 124 | 0 | 0 |
+| 5 | 78 | 0 | 0 | 115 | 0 | 0 | 88 | 0 | 0 |
+| 10 | 79 | 0 | 0 | 120 | 0 | 0 | 99 | 0 | 0 |
+| 15 | 82 | 1 | 0 | 135 | 0 | 0 | 107 | 1 | 1 |
+| 20 | 89 | 7 | 6 | 152 | 4 | 5 | 126 | 4 | 8 |
+
+K pre-RoPE, same count:
+
+| step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 6 | 0 | 0 | 3 | 0 | 0 | 5 | 0 | 0 |
+| 5 | 7 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
+| 10 | 7 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
+| 15 | 9 | 1 | 0 | 1 | 0 | 0 | 1 | 1 | 1 |
+| 20 | 12 | 7 | 6 | 4 | 4 | 5 | 4 | 5 | 8 |
+
+K post-RoPE inside one frequency third of one head — heads (of 360) with
+r90 ≤ 6 dims, then min – max r90:
+
+| step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 144; 3 – 13 | 9; 4 – 12 | 8; 1 – 12 | 79; 2 – 12 | 9; 3 – 12 | 10; 4 – 12 | 85; 2 – 12 | 12; 1 – 12 | 12; 1 – 12 |
+| 5 | 133; 3 – 14 | 7; 4 – 12 | 8; 4 – 12 | 43; 2 – 12 | 9; 3 – 12 | 6; 4 – 11 | 46; 2 – 12 | 11; 1 – 12 | 13; 4 – 11 |
+| 10 | 132; 3 – 13 | 9; 4 – 12 | 14; 4 – 12 | 40; 2 – 12 | 10; 3 – 12 | 11; 4 – 12 | 38; 2 – 12 | 12; 1 – 12 | 15; 4 – 11 |
+| 15 | 134; 3 – 13 | 13; 3 – 12 | 20; 4 – 12 | 40; 2 – 11 | 13; 3 – 12 | 15; 3 – 12 | 34; 2 – 12 | 14; 2 – 12 | 14; 3 – 12 |
+| 20 | 151; 3 – 13 | 16; 2 – 12 | 22; 2 – 12 | 44; 2 – 11 | 19; 2 – 12 | 21; 2 – 12 | 41; 2 – 12 | 17; 2 – 12 | 16; 2 – 12 |
+
+The post-RoPE collapse of the high-frequency third is present at every step
+(78–89 / 115–152 / 88–126 cells for t / h / w). Middle and low thirds have no
+such cell at steps 1–10, 3 at step 15 and 34 at step 20, where the pre-RoPE
+counts rise as well (12 / 4 / 4 high, 4–8 elsewhere): by the last step some
+pairs are low-rank across heads before any rotation.
+
 ### 3.3 Why: the low-rank part after RoPE is position-only
 
 With c = the token mean of a head's pre-RoPE K, post-RoPE K splits exactly as
@@ -296,6 +370,21 @@ it makes the token-specific remainder *harder* to compress. Q behaves the same
 `figures/center-probe-p03-step001-layer015.json`). The probe's pre/post
 centered r90 equal the values in the main scan for all 12 heads, which also
 confirms the reconstructed RoPE angles.
+
+The same layer-15 probe at the other steps (p03; range over the 12 heads of
+that one step; `figures/center-probe-p03-step*-layer015.json`):
+
+| step | position-only share of K energy | position-only r90 | content r90 pre-RoPE | content r90 post-RoPE | heads where rotation raised the content r90 |
+|---|---|---|---|---|---|
+| 1 | 0.360 – 0.706 | 2 – 8 | 39 – 53 | 57 – 72 | 12 of 12 |
+| 5 | 0.192 – 0.535 | 2 – 9 | 36 – 55 | 51 – 72 | 12 of 12 |
+| 10 | 0.132 – 0.514 | 3 – 10 | 20 – 55 | 28 – 72 | 12 of 12 |
+| 15 | 0.143 – 0.512 | 3 – 12 | 11 – 55 | 12 – 71 | 12 of 12 |
+| 20 | 0.141 – 0.573 | 3 – 13 | 7 – 58 | 7 – 73 | 11 of 12 |
+
+The position-only share is largest at step 1 and the content of two heads
+(H6, H9) becomes low-rank late in the trajectory; otherwise the split is
+stable.
 
 ### 3.4 Energy rank is not approximation quality: one-layer truncation test
 
@@ -392,7 +481,7 @@ have not been tested (raw tensors were saved for layer 15 only).
 ## 4. Reading across weights and activations
 
 What the scan supports so far (weights: all layers and heads; activations:
-one prompt, step 1 only):
+one prompt, five steps of its trajectory, conditional branch):
 
 1. **Individual weight matrices are high-rank at every granularity** except a
    few single-coordinate spike heads in layers 28–29. Stacking K and V does
@@ -407,12 +496,12 @@ one prompt, step 1 only):
 3. **The activation is far more compressible than the weight in energy terms,
    but §3.4 shows that energy is a poor guide.** The joint
    K+V activation of a layer reached 90% of its centered energy with ≤ 177 of
-   3072 directions at step 1.
+   3072 directions at step 1 and ≤ 213 at every later captured step.
 
 What it does not establish:
 
-- Anything about steps after the first, other prompts, or the unconditional
-  branch (pending / not run).
+- Anything about other prompts or the unconditional branch (a second prompt,
+  p00, is being captured).
 - That truncating to r90 or r99 preserves attention outputs or video quality.
   The one-layer test in §3.4 says it does not for a plain PCA latent.
   Energy fractions of Q/K are not logit or softmax errors; the earlier
@@ -424,7 +513,7 @@ What it does not establish:
   for later steps (`figures/acts-*-thirds-k.png` is the pre-RoPE version).
 
 Suggested next measurements, in order of value for the MLA idea: (a) the same
-tables at steps 5–20 and on the four archive prompts via
+tables on the four archive prompts via
 `scripts/rank_activations.py` (Q/K only, minutes, no forward); (b) the rank of
 the *content* part with the center removed, per band and jointly for K+V,
 across steps; (c) an activation-weighted factorization of `[W_k ; W_v]`
