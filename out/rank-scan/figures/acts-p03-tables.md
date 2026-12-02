@@ -3,57 +3,67 @@
 | step (timestep) | attn input x | K pre-RoPE | K post-RoPE | V | [K;V] pre-RoPE (3072) | [K;V] post-RoPE (3072) | head outputs z |
 |---|---|---|---|---|---|---|---|
 | 1 (999) | 53 (L0) – 350 (L18) / 63 – 1016 | 20 (L28) – 160 (L4) / 64 – 580 | 6 (L28) – 159 (L15) / 17 – 753 | 28 (L0) – 178 (L18) / 57 – 628 | 29 (L0) – 177 (L21) / 57 – 696 | 7 (L28) – 208 (L15) / 23 – 949 | 22 (L27) – 161 (L2) / 171 – 549 |
+| 5 (923) | 53 (L0) – 430 (L22) / 63 – 1064 | 35 (L28) – 136 (L5) / 64 – 566 | 7 (L28) – 140 (L6) / 20 – 720 | 31 (L0) – 268 (L24) / 58 – 688 | 31 (L0) – 211 (L21) / 58 – 742 | 9 (L28) – 230 (L22) / 55 – 964 | 32 (L26) – 197 (L5) / 180 – 709 |
 
 **Head level, centered** — each cell of the source map is one head of one layer (N×128); table cell = `min – max r90 of 128 over the 360 heads; heads with r90 ≤ 16 / ≤ 32 / ≤ 64`.
 
 | step | Q pre | K pre | K post | V | head output z | post-RoPE logits, K mean removed |
 |---|---|---|---|---|---|---|
 | 1 | 1 – 66; 11 / 48 / 356 | 3 – 69; 11 / 44 / 348 | 3 – 77; 53 / 142 / 337 | 7 – 81; 6 / 49 / 266 | 2 – 55; 244 / 335 / 360 | 2 – 30; 337 / 360 / 360 |
+| 5 | 1 – 70; 8 / 38 / 349 | 6 – 68; 7 / 55 / 359 | 3 – 73; 28 / 108 / 339 | 13 – 91; 2 / 33 / 147 | 2 – 68; 134 / 255 / 356 | 2 – 26; 352 / 360 / 360 |
 
 **K post-RoPE, one pair index across the 12 heads of a layer (N×24), centered** — number of (layer, pair) cells with r90 ≤ 4 of 24; 210 cells per band (240 for t-high).
 
 | step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 85 | 0 | 0 | 128 | 0 | 0 | 124 | 0 | 0 |
+| 5 | 78 | 0 | 0 | 115 | 0 | 0 | 88 | 0 | 0 |
 
 **K pre-RoPE, one pair index across the 12 heads of a layer (N×24), centered** — number of (layer, pair) cells with r90 ≤ 4 of 24; 210 cells per band (240 for t-high).
 
 | step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 6 | 0 | 0 | 3 | 0 | 0 | 5 | 0 | 0 |
+| 5 | 7 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
 
 **Q post-RoPE, one pair index across the 12 heads of a layer (N×24), centered** — number of (layer, pair) cells with r90 ≤ 4 of 24; 210 cells per band (240 for t-high).
 
 | step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 39 | 0 | 0 | 83 | 0 | 0 | 69 | 0 | 0 |
+| 5 | 45 | 0 | 0 | 68 | 0 | 0 | 41 | 0 | 0 |
 
 **Q pre-RoPE, one pair index across the 12 heads of a layer (N×24), centered** — number of (layer, pair) cells with r90 ≤ 4 of 24; 210 cells per band (240 for t-high).
 
 | step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 6 | 0 | 0 | 6 | 0 | 0 | 6 | 0 | 0 |
+| 5 | 4 | 0 | 0 | 3 | 0 | 0 | 4 | 0 | 0 |
 
 **K post-RoPE, inside one frequency third of one head (N×14, N×16 for t-high), centered** — number of heads (of 360) with r90 ≤ 6 dims, then the min – max r90.
 
 | step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 144; 3 – 13 | 9; 4 – 12 | 8; 1 – 12 | 79; 2 – 12 | 9; 3 – 12 | 10; 4 – 12 | 85; 2 – 12 | 12; 1 – 12 | 12; 1 – 12 |
+| 5 | 133; 3 – 14 | 7; 4 – 12 | 8; 4 – 12 | 43; 2 – 12 | 9; 3 – 12 | 6; 4 – 11 | 46; 2 – 12 | 11; 1 – 12 | 13; 4 – 11 |
 
 **K pre-RoPE, inside one frequency third of one head (N×14, N×16 for t-high), centered** — number of heads (of 360) with r90 ≤ 6 dims, then the min – max r90.
 
 | step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 25; 1 – 13 | 8; 4 – 12 | 8; 1 – 12 | 15; 1 – 11 | 7; 2 – 12 | 10; 4 – 12 | 30; 2 – 11 | 10; 2 – 12 | 12; 1 – 12 |
+| 5 | 33; 2 – 13 | 7; 4 – 12 | 8; 4 – 12 | 27; 2 – 11 | 9; 3 – 12 | 6; 4 – 11 | 42; 3 – 11 | 8; 2 – 12 | 13; 4 – 11 |
 
 **K post-RoPE: leading head principal components (of 128) needed for 90% of one pair's centered variance** — number of (layer, head, pair) cells needing ≤ 16; 2520 cells per band (2880 for t-high).
 
 | step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 635 | 6 | 7 | 855 | 10 | 6 | 683 | 10 | 4 |
+| 5 | 517 | 5 | 15 | 590 | 17 | 11 | 472 | 17 | 18 |
 
 **K pre-RoPE: leading head principal components (of 128) needed for 90% of one pair's centered variance** — number of (layer, head, pair) cells needing ≤ 16; 2520 cells per band (2880 for t-high).
 
 | step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 226 | 34 | 31 | 141 | 34 | 30 | 176 | 36 | 33 |
+| 5 | 256 | 45 | 56 | 162 | 54 | 53 | 168 | 40 | 61 |
