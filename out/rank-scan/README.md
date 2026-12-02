@@ -330,15 +330,64 @@ step 5:
 | 1024 | 0.984 | 0.974 | k+v | 0.210 | 0.164 | 0.201 | 0.210 | 0.202 | 0.175 | 0.251 | 0.162 | 0.283 | 0.227 | 0.216 | 0.290 |
 | fp16 recompute floor | | | | 0.0002 | 0.0003 | 0.0003 | 0.0003 | 0.0004 | 0.0002 | 0.0003 | 0.0003 | 0.0003 | 0.0002 | 0.0002 | 0.0003 |
 
+Held-out step, mid-trajectory — statistics from p03 step 5, tested on p03
+step 10:
+
+| rank of 3072 | K energy kept | V energy kept | variant | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 64 | 0.792 | 0.600 | k+v | 0.393 | 0.457 | 0.477 | 0.459 | 0.522 | 0.391 | 0.616 | 0.389 | 0.451 | 0.549 | 0.475 | 0.515 |
+| 128 | 0.866 | 0.756 | k+v | 0.314 | 0.356 | 0.374 | 0.360 | 0.423 | 0.300 | 0.519 | 0.310 | 0.378 | 0.449 | 0.381 | 0.441 |
+| 256 | 0.924 | 0.874 | k+v | 0.244 | 0.256 | 0.276 | 0.263 | 0.313 | 0.225 | 0.350 | 0.231 | 0.286 | 0.315 | 0.291 | 0.346 |
+| 512 | 0.969 | 0.952 | k+v | 0.164 | 0.158 | 0.179 | 0.175 | 0.190 | 0.157 | 0.226 | 0.158 | 0.208 | 0.200 | 0.199 | 0.242 |
+| 1024 | 0.995 | 0.993 | k+v | 0.076 | 0.067 | 0.080 | 0.079 | 0.078 | 0.070 | 0.092 | 0.069 | 0.108 | 0.090 | 0.097 | 0.121 |
+| fp16 recompute floor | | | | 0.0002 | 0.0003 | 0.0003 | 0.0002 | 0.0004 | 0.0002 | 0.0005 | 0.0002 | 0.0003 | 0.0003 | 0.0002 | 0.0002 |
+
 Even in-sample, the rank that holds 90% of K energy (128) leaves 14–27% error
 in every head's attention output, and 12× compression (rank 256) leaves 8–17%.
 With statistics from step 1 applied to step 5, rank 1024 (3× compression)
 still leaves 16–29%, and the "V only" rows of the full tables show V is what
 fails to transfer (0.16–0.29 at rank 1024 against 0.04–0.10 for K only).
-Step 1 is a pure-noise input and probably the worst possible calibration
-condition; a held-out *prompt* at the same step has not been tested. Layer 15
+Step 1 is a pure-noise input and the worst calibration condition tried: with
+statistics from step 5 tested on step 10, rank 1024 leaves 7–12% and rank 512
+leaves 16–24%. A held-out *prompt* at the same step has not been tested. Layer 15
 is also among the highest-rank layers of the scan. Full tables with the
 K-only and V-only variants: `figures/truncation-L015-*.md`.
+
+### 3.5 Position-only logits do not reproduce attention: one-layer test
+
+`scripts/rank_position_probe.py`, **layer 15 only**, p03 step 5, centers taken
+from the same forward. The logit splits exactly into a position-only term
+`R(p)c_q·R(p′)c_k`, a key-content term, a query-content term and a
+content×content term. Each head's logits are replaced by a subset of the
+terms and its attention output compared with the full one: relative error over
+all 10,800 tokens, every query against every key, **one number per head**.
+
+| logits used | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| position only | 0.828 | 0.739 | 0.855 | 0.892 | 0.742 | 0.810 | 0.840 | 0.866 | 0.747 | 0.834 | 0.800 | 0.744 |
+| position + key content | 0.898 | 0.883 | 0.895 | 0.946 | 1.566 | 0.838 | 0.923 | 0.880 | 0.639 | 0.900 | 0.769 | 0.790 |
+| position + query content | 0.822 | 0.726 | 0.849 | 0.891 | 0.716 | 0.808 | 0.836 | 0.862 | 0.742 | 0.826 | 0.795 | 0.735 |
+| all but content-content | 0.890 | 0.874 | 0.885 | 0.945 | 1.492 | 0.834 | 0.920 | 0.876 | 0.608 | 0.888 | 0.761 | 0.784 |
+| uniform attention (mean of V) | 0.896 | 0.916 | 0.908 | 0.896 | 0.936 | 0.903 | 0.879 | 0.911 | 0.844 | 0.900 | 0.852 | 0.814 |
+
+Share of each head's logit variance (over all query–key pairs of that head)
+left unexplained:
+
+| logits used | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| position only | 0.885 | 0.761 | 0.898 | 0.992 | 0.745 | 0.824 | 0.973 | 0.942 | 0.706 | 0.906 | 0.901 | 0.852 |
+| position + key content | 0.666 | 0.481 | 0.750 | 0.786 | 0.359 | 0.692 | 0.606 | 0.776 | 0.305 | 0.720 | 0.606 | 0.615 |
+| position + query content | 0.773 | 0.623 | 0.748 | 0.871 | 0.615 | 0.701 | 0.925 | 0.794 | 0.640 | 0.771 | 0.827 | 0.720 |
+| all but content-content | 0.554 | 0.342 | 0.600 | 0.664 | 0.224 | 0.569 | 0.556 | 0.628 | 0.223 | 0.584 | 0.536 | 0.481 |
+
+Position-only logits are barely better than uniform attention in every head
+of this layer, and adding both one-sided content terms does not help: the
+content×content term holds 22–66% of the logit variance and decides which
+keys win. With centers from step 5 tested on step 10 the position-only error
+is 0.729–0.886 (`figures/position-L015-calib-p03-s5-test-p03-s10.md`). So the
+large position-only share of K *energy* in §3.3 does not make these heads
+positional. Layers 0–1 and 27–29, where the weights have rank-1–2 QK forms,
+have not been tested (raw tensors were saved for layer 15 only).
 
 ## 4. Reading across weights and activations
 
