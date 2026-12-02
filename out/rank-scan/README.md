@@ -297,6 +297,49 @@ it makes the token-specific remainder *harder* to compress. Q behaves the same
 centered r90 equal the values in the main scan for all 12 heads, which also
 confirms the reconstructed RoPE angles.
 
+### 3.4 Energy rank is not approximation quality: one-layer truncation test
+
+`scripts/rank_truncation_probe.py`, **layer 15 only**, raw fp16 tensors. The
+joint pre-RoPE [K ; V] (N×3072) is projected onto the leading r principal
+directions of a calibration condition, with the calibration token mean kept
+exactly (so the position-only part of K is not approximated). The layer's real
+attention is then run with the true Q, every query against every key, and each
+head's output is compared with the uncompressed one: relative error
+‖ẑ − z‖_F / ‖z‖_F over all 10,800 tokens, **one number per head**.
+
+In-sample — statistics and test both from p03 step 5 (the easiest case):
+
+| rank of 3072 | K energy kept | V energy kept | variant | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 64 | 0.839 | 0.676 | k+v | 0.239 | 0.337 | 0.369 | 0.293 | 0.394 | 0.246 | 0.296 | 0.279 | 0.277 | 0.314 | 0.276 | 0.288 |
+| 128 | 0.904 | 0.819 | k+v | 0.144 | 0.225 | 0.246 | 0.195 | 0.273 | 0.151 | 0.190 | 0.184 | 0.193 | 0.203 | 0.158 | 0.187 |
+| 256 | 0.952 | 0.918 | k+v | 0.078 | 0.133 | 0.148 | 0.120 | 0.166 | 0.085 | 0.108 | 0.110 | 0.114 | 0.115 | 0.088 | 0.112 |
+| 512 | 0.984 | 0.975 | k+v | 0.037 | 0.062 | 0.076 | 0.059 | 0.071 | 0.041 | 0.050 | 0.055 | 0.060 | 0.056 | 0.040 | 0.056 |
+| 1024 | 0.998 | 0.997 | k+v | 0.011 | 0.017 | 0.025 | 0.019 | 0.019 | 0.013 | 0.013 | 0.017 | 0.023 | 0.018 | 0.015 | 0.029 |
+| fp16 recompute floor | | | | 0.0002 | 0.0003 | 0.0003 | 0.0003 | 0.0004 | 0.0002 | 0.0003 | 0.0003 | 0.0003 | 0.0002 | 0.0002 | 0.0003 |
+
+Held-out step — statistics from p03 step 1 (pure-noise input), tested on p03
+step 5:
+
+| rank of 3072 | K energy kept | V energy kept | variant | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 64 | 0.556 | 0.370 | k+v | 0.781 | 0.753 | 0.779 | 0.870 | 1.026 | 0.705 | 0.931 | 0.701 | 0.853 | 0.859 | 0.848 | 0.911 |
+| 128 | 0.671 | 0.520 | k+v | 0.716 | 0.639 | 0.682 | 0.767 | 0.842 | 0.614 | 0.873 | 0.611 | 0.830 | 0.816 | 0.784 | 0.871 |
+| 256 | 0.789 | 0.693 | k+v | 0.587 | 0.524 | 0.558 | 0.645 | 0.679 | 0.500 | 0.777 | 0.504 | 0.737 | 0.672 | 0.681 | 0.794 |
+| 512 | 0.909 | 0.858 | k+v | 0.416 | 0.370 | 0.397 | 0.437 | 0.473 | 0.361 | 0.546 | 0.362 | 0.563 | 0.490 | 0.492 | 0.568 |
+| 1024 | 0.984 | 0.974 | k+v | 0.210 | 0.164 | 0.201 | 0.210 | 0.202 | 0.175 | 0.251 | 0.162 | 0.283 | 0.227 | 0.216 | 0.290 |
+| fp16 recompute floor | | | | 0.0002 | 0.0003 | 0.0003 | 0.0003 | 0.0004 | 0.0002 | 0.0003 | 0.0003 | 0.0003 | 0.0002 | 0.0002 | 0.0003 |
+
+Even in-sample, the rank that holds 90% of K energy (128) leaves 14–27% error
+in every head's attention output, and 12× compression (rank 256) leaves 8–17%.
+With statistics from step 1 applied to step 5, rank 1024 (3× compression)
+still leaves 16–29%, and the "V only" rows of the full tables show V is what
+fails to transfer (0.16–0.29 at rank 1024 against 0.04–0.10 for K only).
+Step 1 is a pure-noise input and probably the worst possible calibration
+condition; a held-out *prompt* at the same step has not been tested. Layer 15
+is also among the highest-rank layers of the scan. Full tables with the
+K-only and V-only variants: `figures/truncation-L015-*.md`.
+
 ## 4. Reading across weights and activations
 
 What the scan supports so far (weights: all layers and heads; activations:
@@ -312,7 +355,8 @@ one prompt, step 1 only):
    high-frequency pairs are where almost all energy sits in the token mean,
    which RoPE converts into a 2–4-dimensional positional pattern shared by a
    layer's 12 heads.
-3. **The compressible object is the activation, not the weight.** The joint
+3. **The activation is far more compressible than the weight in energy terms,
+   but §3.4 shows that energy is a poor guide.** The joint
    K+V activation of a layer reached 90% of its centered energy with ≤ 177 of
    3072 directions at step 1.
 
@@ -321,6 +365,7 @@ What it does not establish:
 - Anything about steps after the first, other prompts, or the unconditional
   branch (pending / not run).
 - That truncating to r90 or r99 preserves attention outputs or video quality.
+  The one-layer test in §3.4 says it does not for a plain PCA latent.
   Energy fractions of Q/K are not logit or softmax errors; the earlier
   center-replacement benchmark (`handoff.md` §11) showed that an approximation
   which looks good on a concentration metric can still wreck generation.
@@ -336,6 +381,11 @@ the *content* part with the center removed, per band and jointly for K+V,
 across steps; (c) an activation-weighted factorization of `[W_k ; W_v]`
 (SVD of W·Σ_x^{1/2} with Σ_x from `x`) with the attention-output error
 measured directly, since that is the quantity MLA conversion papers optimize.
+
+Prior work on these observations, including a trained MLA for this same model
+(VideoMLA), is summarised in [`RELATED-WORK.md`](RELATED-WORK.md). The ordered
+task list for continuing on the GPU host is
+[`RANK_SCAN_PLAN.md`](../../RANK_SCAN_PLAN.md).
 
 ## 5. Reproduce
 
