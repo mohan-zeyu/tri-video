@@ -6,7 +6,7 @@ of every number are in [`out/rank-scan/README.md`](out/rank-scan/README.md).
 Everything already there was produced on a 4-core CPU container without the
 archive, fp32: weights for all layers; activations for p03 (steps 1, 5, 10,
 15, 20) and p00 (steps 1, 10, 20), every layer; raw tensors for layer 15 on
-p03 and layers 0, 1, 15, 28, 29 on p00.
+p03 (plus layers 0–3 and 26–29 at step 10) and layers 0, 1, 15, 28, 29 on p00.
 
 **Priority order after the CPU results:** task 4b (positional-head census) is
 now the most informative measurement; task 5 (PCA latents) already failed its
@@ -145,7 +145,8 @@ layer 15 at steps 1 and 5 on CPU)?
 
 ## Task 4b — Census of positional and fixed-offset heads (all layers)
 
-CPU finding to extend (README §3.6, p00 only, layers 0, 1, 28, 29 only): heads
+CPU finding to extend (README §3.6; p00 at steps 1, 10, 20 on layers 0, 1,
+28, 29, and p03 at step 10 on layers 0–3 and 26–29, where it reproduced): heads
 whose QK weight form is rank 1–2 behave as content-free operators. Layer 28 H8
 copies the token above, H11 the token below, layer 29 H9 the same site one
 frame earlier: for every query that has that neighbour, a hard gather of V

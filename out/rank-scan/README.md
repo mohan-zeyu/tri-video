@@ -159,9 +159,10 @@ step is reported separately; nothing is pooled across prompts or steps. Step 1
 has a pure-noise latent input. Two other sweep prompts (p01, p02) and the
 unconditional branch are not covered.
 
-Raw tensors (needed by the probes in §3.3–§3.6) were kept for **layer 15 only
-on p03** (all five steps) and for **layers 0, 1, 15, 28, 29 on p00** (steps 1,
-10, 20). Every probe result below is therefore one of those layers.
+Raw tensors (needed by the probes in §3.3–§3.6) were kept for **layer 15 on
+p03** (all five steps), **layers 0–3 and 26–29 on p03 at step 10 only**, and
+**layers 0, 1, 15, 28, 29 on p00** (steps 1, 10, 20). Every probe result
+below is therefore one of those layers.
 
 Captured tensors per layer: residual stream `h`, attention input `x` (after
 norm1 and timestep modulation), `Q`/`K` at the `norm_q`/`norm_k` outputs
@@ -555,8 +556,9 @@ centers taken from p03 step 10 instead, 0.563 – 0.914
 
 ### 3.6 Edge layers: heads with a rank-1–2 QK weight form are fixed neighbour-fetch heads
 
-Same probe as §3.5 on the first two and last two layers, **p00 only**, steps
-1, 10 and 20 each separately (raw tensors exist for these layers on p00 only).
+Same probe as §3.5 on the first two and last two layers. The four tables
+below are **p00 only**, steps 1, 10 and 20 each separately; a p03 check at
+step 10 follows at the end of this section.
 Each cell is one head of one layer at one step: relative error of that head's
 attention output over all 10,800 tokens, every query against every key.
 Centers are from the same forward unless the row says otherwise. The first row
@@ -710,9 +712,114 @@ effectively attended per query, exp(row entropy), min / median / max over the
 0.85–3.13) while position-only logits give 0.046–0.074
 (`figures/kernel-L000-p00-s10.md`).
 
-Scope: p00 only, conditional branch, layers 0, 1, 28, 29 only. The weight scan
-lists further heads with a QK r90 ≤ 8 that were not probed (layer 2 H3,
-layer 27 H11); layers 2–27 other than 15 have no raw tensors.
+**Cross-prompt check (p03, step 10).** The same eight edge layers were
+captured again for p03 at step 10 only (layers 0–3 and 26–29; the re-run
+reproduces the earlier p03 trajectory exactly: layer-0 and layer-29 K spectra
+differ by 0.0). Same probe, one head per row, all 10,800 tokens:
+
+| layer, head | weights QK r90 | strongest key's modal offset (dt, dh, dw) | queries with that neighbour | of those, it is the strongest key | of those, weight ≥ 0.9 | smallest weight on it | hard-gather error | position-only error, same queries |
+|---|---|---|---|---|---|---|---|---|
+| L28 H8 | 1 | (0, -1, 0): token above | 10440 | 10440 | 10440 | 0.995 | 0.0001 | 0.0001 |
+| L28 H11 | 1 | (0, 1, 0): token below | 10440 | 10440 | 10440 | 0.999 | 0.0000 | 0.0000 |
+| L29 H9 | 1 | (-1, 0, 0): previous frame | 9900 | 9900 | 9900 | 0.998 | 0.0000 | 0.0000 |
+| L28 H0 | 1 | (-2, 0, 0): two frames back | 9000 | 9000 | 0 | 0.483 | 0.1881 | 0.0513 |
+| L28 H6 | 29 | (0, 0, -1): left neighbour | 10440 | 10440 | 16 | 0.356 | 0.1280 | 0.1013 |
+| L28 H1 | 28 | (-1, 0, -1): left neighbour, previous frame | 9570 | 5086 | 0 | 0.091 | 0.2493 | 0.1885 |
+| L29 H0 | 2 | (0, 0, 1): right neighbour | 10440 | 10440 | 938 | 0.544 | 0.0605 | 0.0951 |
+| L29 H2 | 3 | (0, 1, 0): token below | 10440 | 10440 | 89 | 0.581 | 0.0812 | 0.0789 |
+| L27 H11 | 1 | (0, 0, -1): left neighbour | 10440 | 8975 | 2116 | 0.174 | 0.0742 | 0.1293 |
+| L27 H9 | 49 | (0, -1, -1): above-left | 10092 | 9852 | 0 | 0.165 | 0.4509 | 0.0875 |
+| L27 H6 | 61 | (0, 0, 0): self | 10800 | 6541 | 0 | 0.089 | 0.6607 | 0.1249 |
+| L27 H7 | 58 | (0, 0, -1): left neighbour | 10440 | 9765 | 0 | 0.142 | 0.1939 | 0.1444 |
+| L2 H3 | 8 | (0, -1, 0): token above | 10440 | 10440 | 144 | 0.384 | 0.2279 | 0.1376 |
+| L2 H4 | 30 | (1, 0, 0): next frame | 9900 | 9900 | 969 | 0.423 | 0.2010 | 0.1295 |
+| L2 H11 | 9 | (0, 0, -1): left neighbour | 10440 | 10439 | 832 | 0.223 | 0.2983 | 0.1939 |
+
+- **The three exact shift heads are the same on p03:** layer 28 H8 (above),
+  H11 (below), layer 29 H9 (previous frame), hard-gather error ≤ 0.0001 for
+  every query that has the neighbour. The softer heads keep their offsets,
+  except layer 28 H1 (left neighbour in the previous frame here, same site in
+  the previous frame on p00 at step 10).
+- **Layers 2 and 27 have soft neighbour heads only.** Layer 27 H11, the one
+  further rank-1 QK head of the weight scan, prefers the left neighbour for
+  8,975 of 10,440 queries (hard-gather error 0.074) — not an exact shift.
+
+Position-only output error with another video's centers (step 10; one head
+per cell; first row from the weights):
+
+| layer 0 | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| weights: r90 of the QK product form | 74 | 2 | 81 | 83 | 2 | 2 | 12 | 36 | 79 | 74 | 67 | 1 |
+| p00, own centers | 0.311 | 0.048 | 0.325 | 0.474 | 0.062 | 0.063 | 0.121 | 0.075 | 0.576 | 0.614 | 0.786 | 0.065 |
+| p00, centers from p03 | 0.312 | 0.050 | 0.324 | 0.476 | 0.064 | 0.065 | 0.122 | 0.078 | 0.578 | 0.613 | 0.789 | 0.068 |
+| p03, own centers | 0.327 | 0.044 | 0.325 | 0.495 | 0.059 | 0.056 | 0.165 | 0.091 | 0.714 | 0.735 | 0.831 | 0.059 |
+
+| layer 28 | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| weights: r90 of the QK product form | 1 | 28 | 68 | 60 | 59 | 73 | 29 | 64 | 1 | 77 | 58 | 1 |
+| p00, own centers | 0.111 | 0.131 | 0.285 | 0.265 | 0.516 | 0.314 | 0.138 | 0.707 | 0.136 | 0.675 | 0.234 | 0.134 |
+| p00, centers from p03 | 0.119 | 0.194 | 0.428 | 0.286 | 0.541 | 0.286 | 0.114 | 0.717 | 0.138 | 0.641 | 0.214 | 0.134 |
+| p03, own centers | 0.087 | 0.183 | 0.424 | 0.397 | 0.480 | 0.377 | 0.122 | 0.680 | 0.075 | 0.569 | 0.389 | 0.108 |
+
+| layer 29 | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| weights: r90 of the QK product form | 2 | 71 | 3 | 80 | 53 | 29 | 62 | 67 | 48 | 1 | 68 | 34 |
+| p00, own centers | 0.214 | 0.230 | 0.163 | 0.555 | 0.180 | 0.211 | 0.129 | 0.317 | 0.425 | 0.001 | 0.170 | 0.148 |
+| p00, centers from p03 | 0.179 | 0.250 | 0.158 | 0.594 | 0.191 | 0.274 | 0.169 | 0.270 | 0.517 | 0.002 | 0.183 | 0.274 |
+| p03, own centers | 0.181 | 0.310 | 0.127 | 0.672 | 0.218 | 0.245 | 0.197 | 0.380 | 0.545 | 0.002 | 0.238 | 0.246 |
+
+| layer 1 | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| weights: r90 of the QK product form | 52 | 49 | 38 | 47 | 33 | 73 | 70 | 59 | 56 | 28 | 63 | 58 |
+| p00, own centers | 0.241 | 0.334 | 0.219 | 0.265 | 0.200 | 0.475 | 0.404 | 0.520 | 0.439 | 0.200 | 0.399 | 0.536 |
+| p00, centers from p03 | 0.364 | 0.369 | 0.341 | 0.317 | 0.242 | 0.472 | 0.387 | 0.591 | 0.492 | 0.212 | 0.503 | 0.614 |
+| p03, own centers | 0.284 | 0.486 | 0.254 | 0.289 | 0.175 | 0.508 | 0.422 | 0.596 | 0.589 | 0.190 | 0.536 | 0.654 |
+
+- **The position-only kernel of the low-rank heads does not depend on the
+  video.** Swapping in p03's centers changes the p00 error of layer 0
+  H1/H4/H5/H11 by ≤ 0.003 (0.050/0.064/0.065/0.068 against
+  0.048/0.062/0.063/0.065) and of layer 28 H0/H8/H11 and layer 29 H9 by
+  ≤ 0.008. Heads with high-rank QK weights move more (up to 0.143, layer 28
+  H2).
+
+Layers 2, 3, 26, 27, p03 step 10, own centers (first probe of these layers;
+p00 has no raw tensors for them):
+
+| layer 2 | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| weights: r90 of the QK product form | 62 | 71 | 51 | 8 | 30 | 60 | 63 | 23 | 30 | 59 | 70 | 9 |
+| position only | 0.708 | 0.726 | 0.414 | 0.156 | 0.188 | 0.640 | 0.785 | 0.235 | 0.227 | 0.485 | 0.421 | 0.209 |
+| all but content×content | 0.806 | 0.729 | 0.350 | 0.228 | 0.126 | 0.466 | 0.844 | 0.247 | 0.186 | 0.240 | 0.505 | 0.222 |
+| uniform attention | 0.898 | 0.854 | 0.901 | 0.935 | 0.952 | 0.590 | 0.906 | 0.936 | 0.905 | 0.652 | 0.859 | 0.932 |
+
+| layer 3 | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| weights: r90 of the QK product form | 30 | 70 | 69 | 68 | 65 | 74 | 76 | 26 | 69 | 77 | 69 | 81 |
+| position only | 0.218 | 0.615 | 0.490 | 0.840 | 0.609 | 0.787 | 0.836 | 0.274 | 0.658 | 0.706 | 0.796 | 0.545 |
+| all but content×content | 0.377 | 0.465 | 0.533 | 0.855 | 0.593 | 0.860 | 0.963 | 0.411 | 0.610 | 0.785 | 0.830 | 0.560 |
+| uniform attention | 0.955 | 0.706 | 0.831 | 0.881 | 0.866 | 0.910 | 0.915 | 0.949 | 0.882 | 0.907 | 0.910 | 0.901 |
+
+| layer 26 | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| weights: r90 of the QK product form | 75 | 75 | 66 | 72 | 81 | 61 | 81 | 65 | 80 | 77 | 44 | 76 |
+| position only | 0.668 | 0.424 | 0.665 | 0.518 | 0.487 | 0.510 | 0.617 | 0.543 | 0.717 | 0.659 | 0.158 | 0.763 |
+| all but content×content | 0.658 | 0.593 | 0.783 | 0.530 | 0.517 | 0.512 | 0.704 | 0.526 | 1.430 | 0.807 | 0.139 | 0.895 |
+| uniform attention | 0.774 | 0.837 | 0.894 | 0.636 | 0.827 | 0.827 | 0.905 | 0.793 | 0.933 | 0.906 | 0.906 | 0.914 |
+
+| layer 27 | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| weights: r90 of the QK product form | 82 | 67 | 58 | 73 | 58 | 70 | 61 | 58 | 61 | 49 | 75 | 1 |
+| position only | 0.593 | 0.255 | 0.494 | 0.396 | 0.513 | 0.554 | 0.125 | 0.151 | 0.709 | 0.096 | 0.548 | 0.198 |
+| all but content×content | 0.582 | 0.205 | 0.708 | 0.309 | 0.462 | 0.519 | 0.246 | 0.171 | 0.832 | 0.083 | 0.690 | 0.367 |
+| uniform attention | 0.785 | 0.790 | 0.909 | 0.816 | 0.606 | 0.728 | 0.904 | 0.910 | 0.911 | 0.909 | 0.830 | 0.935 |
+
+- **The near-positional regime does not extend inward.** In these four
+  layers no head is under 0.09: the three closest are layer 27 H9 (0.096), layer 27 H6 (0.125), layer 27 H7 (0.151);
+  41 of the 48 heads are at 0.2 or above.
+
+Scope: two prompts at step 10 (p00 also at steps 1 and 20), conditional
+branch, layers 0–3 and 26–29 (layers 2, 3, 26, 27 on p03 only). Layers 4–25
+other than 15 have no raw tensors.
 
 ### 3.7 Second prompt: p00 next to p03
 
@@ -769,14 +876,16 @@ probes: the layers listed in §3):
 4. **The low-rank QK heads of the weight scan are real, content-free
    operators.** In the last two layers, heads with a rank-1 QK weight form
    copy one fixed neighbour (the token above, the token below, the same site
-   one frame earlier) at every captured step of p00; layer 0's low-rank heads
-   are fixed local blurs. Mid-network (layer 15) no head is positional
+   one frame earlier) at every captured step of p00 and at step 10 of p03;
+   layer 0's low-rank heads are fixed local blurs whose kernel is the same
+   for both videos. Mid-network (layer 15) no head is positional
    (§3.5–§3.6).
 
 What it does not establish:
 
 - Anything about prompts p01/p02 or the unconditional branch. The edge-layer
-  probes (§3.6) are one prompt (p00); a p03 capture of the same layers is running as a cross-prompt check.
+  probes (§3.6) are two prompts at step 10 and one prompt (p00) at steps 1
+  and 20.
 - That any of this survives in generation. Every test here is one layer's
   attention output with everything else exact; errors compound over 30 layers
   and 20 steps, and the earlier center-replacement benchmark (`handoff.md`
@@ -785,8 +894,9 @@ What it does not establish:
   output-aware or trained latent is untested here; VideoMLA trains one for
   this model.
 - A speed-up from the fixed-offset heads: they are a handful of the 360 heads
-  (three exact, four softer in the two layers probed), well under 2% of
-  self-attention compute. Layers 2–27 other than 15 have not been probed.
+  (three exact, a few softer, in the eight edge layers probed), well under
+  2% of self-attention compute. Layers 4–25 other than 15 have not been
+  probed.
 - A split of the *content* by frequency band: the band result above is mostly
   about the position-only term.
 
