@@ -68,7 +68,7 @@ def main():
                     "model_timestep": info["forwards"][0]["model_timestep"], "layer": layer, "branch": "conditional (embedding verified by full_sweep.py)",
                     "grid": list(raw["metadata"]["grid"]), "tokens": tokens, "token_selection": "all video tokens of this one forward",
                     "dtype": "bfloat16 archive, fp64 statistics", "device": "archive", "validation": None,
-                    "seconds": time.time() - start, "seed": config["seed"], "guidance_scale": config["guidance_scale"], "source": str(path.relative_to(ROOT)),
+                    "seconds": time.time() - start, "seed": config["seed"], "guidance_scale": config["guidance_scale"], "source": str(path),
                 }
                 target.parent.mkdir(parents=True, exist_ok=True)
                 torch.save(result, target)

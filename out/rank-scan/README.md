@@ -1,0 +1,361 @@
+# Rank scan: Wan2.1-T2V-1.3B attention weights and activations
+
+Quick-look scan started 2 December 2026. Question: are `W_q`, `W_k`, `W_v`
+and the activations they produce low-rank anywhere — per layer, per head, per
+RoPE frequency band — in a way that would matter for an MLA-style (shared
+low-rank K/V latent) conversion?
+
+**Nothing in this document is an average.** Every number is one matrix; tables
+give ranges and counts of cells and name the extreme cell. Where a count spans
+several layers/heads it says so.
+
+## 1. Where every number comes from
+
+| Item | Weights (§2) | Activations (§3) |
+|---|---|---|
+| Model | `Wan-AI/Wan2.1-T2V-1.3B-Diffusers`, revision `0fad780a…`, 30 layers × 12 heads × 128 dims (64 RoPE pairs: t 0–21, h 22–42, w 43–63) | same |
+| Data | none — checkpoint only | real prompt, real 20-step trajectory, CFG 5, seed 0, 45 frames 480×480 → 12×30×30 = **10,800 video tokens** (`configs/full_sweep_wan.json`) |
+| Prompt / step | n/a | **p03** (red toy car), steps listed in §3; conditional branch only, verified against the supplied text embedding on every transformer call |
+| One spectrum is | the singular values of one weight matrix | the eigenvalues of (1/N)·XᵀX where the N rows of X are **all 10,800 tokens of one forward** (one prompt, one step, one layer) |
+| Token handling | n/a | tokens are the SVD sample dimension; no token subsampling, no token averaging other than the explicit mean removal in "centered" spectra |
+| Precision | fp32 weights, fp64 linear algebra | fp32 CPU forward (the earlier full sweep was bf16 GPU, and its GPU noise generator differs from the CPU one used here, so latents are not identical to that archive), fp64 statistics |
+| Capture check | n/a | SDPA(rotate(q), rotate(k), v) recomputed from the captured tensors equals the module's own per-head output **exactly (max abs error 0.0)** at layers 0, 15, 29 of every captured step |
+
+Granularities (same names in `scripts/rank_weights.py` and
+`scripts/rank_metrics.py`):
+
+| Level | Matrix |
+|---|---|
+| layer | one layer's whole 1536-wide projection, all 12 heads together |
+| head | one head's 128 coordinates (rows of `to_q`/`to_k`/`to_v`, columns of `to_out`) |
+| pair | one RoPE 2-D pair of one head |
+| third | one head restricted to one axis and one frequency third (pair IDs as in `handoff.md` §4: high = t 0–7, h 22–28, w 43–49) |
+| cross-head | one pair index taken from all 12 heads of one layer (24 coordinates) |
+
+Rank measures, for squared singular values e₁ ≥ e₂ ≥ …: **r90 / r99** =
+smallest r whose leading components hold 90% / 99% of Σe; **PR** =
+(Σe)²/Σe²; **σ₂/σ₁** for 2-D blocks. "Centered" removes the mean over the same
+10,800 tokens first (for Q/K that mean is the TriAttention center).
+
+Wan applies one RMSNorm across all 1536 Q (or K) coordinates with a learned
+per-coordinate gain, so the weight results use `diag(gain)·W_q` and
+`diag(gain)·W_k` ("gain·W"), which is the exact linear map up to one scalar per
+token.
+
+Reference for "full rank": an i.i.d. Gaussian matrix of the same shape (one
+draw, seed 0) has r90 = 783 / r99 = 1184 for 1536×1536, r90 = 107 for a
+128×1536 head slice, r90 = 103 for a head product form, r90 = 22 for a 24×1536
+cross-head stack.
+
+## 2. Weights
+
+### 2.1 Layer and head level: high rank, as the literature says
+
+![layer spectra](figures/weights-attn1-layer-spectra.png)
+
+*One line per layer; each line is one 1536×1536 matrix (3072×1536 for the
+stack).*
+
+Self-attention, each value one layer's matrix, range over the 30 layers:
+
+| Matrix | r90 (of 1536) | r99 | PR |
+|---|---|---|---|
+| gain·W_q | 447 (L28) – 662 (L0) | 942 – 1121 | 13.9 (L28) – 361 (L25) |
+| gain·W_k | 437 (L18) – 656 (L0) | 903 – 1117 | 5.7 (L28) – 258 (L25) |
+| W_v | 565 (L18) – 725 (L0) | 1027 – 1156 | 311 – 597 |
+| W_o | 623 (L18) – 720 (L20) | 1056 – 1135 | 439 – 651 |
+| [gain·W_k ; W_v] stacked (3072×1536) | 699 (L18) – 915 (L0) | 1259 – 1390 | 9.5 (L28) – 422 (L25) |
+
+Compared with the Gaussian r90 of 783 these are only modestly compressed. The
+stacked K+V matrix — what a shared MLA latent would have to factor — needs
+about 700–900 of 1536 directions for 90% and about 1300 for 99%. **The weights
+alone do not offer a low-rank K/V factorization.** The small PR of layers 0,
+28 and 29 comes from a handful of very large directions, not from a short
+spectrum (their r99 is still ≈ 1000).
+
+![head r90](figures/weights-attn1-head-r90.png)
+
+*Each cell is one head of one layer.*
+
+Per head (360 heads, r90 of 128; Gaussian 107 / 103):
+
+| Matrix | Range | Heads with r90 ≤ 64 |
+|---|---|---|
+| gain·W_q rows | 23 (L28 H11) – 102 | 3 |
+| gain·W_k rows | 16 (L28 H11) – 102 | 3 (L28 H8 = 26, L28 H11 = 16, L29 H9 = 26) |
+| W_v rows | 92 – 110 | 0 |
+| W_o columns | 86 – 109 | 0 |
+| **QK form** (gain·W_q)ᵀ(gain·W_k), pre-RoPE | **1** – 91 | **101** (32 with r90 ≤ 32) |
+| OV form W_o·W_v | 46 – 103 | 15 |
+
+The individual projections are near full rank in every head, but the
+**product that actually forms the logit is not**: 12 heads have a QK form with
+r90 ≤ 8 — L0 H1/H4/H5/H11, L2 H3, L27 H11, L28 H0/H8/H11, L29 H0/H2/H9.
+Cross-attention (`attn2`) shows the same picture
+(`figures/weights-attn2-head-r90.png`): slices 71–106, QK form down to 2
+(L17 H8), OV form down to 2 (L18 H5).
+
+The three low-rank K heads in layers 28–29 are single-coordinate spikes: e.g.
+in L28 the gained row for head 8, pair 47 (w axis, 5th-highest frequency),
+component 1 has norm 33.1 against a median row norm of 1.59 in that layer, and
+the leading singular vector of gain·W_k puts 31% of its energy on that one
+coordinate (inspection of the L28 gained matrix; the same coordinate dominates
+gain·W_q). L28 H11 has three such coordinates (pairs 26, 47, 48) and L29 H9
+two (pairs 24, 47) — all high-frequency h/w pairs.
+
+### 2.2 Frequency bands in the weights
+
+![pair maps](figures/weights-attn1-pair-maps.png)
+
+*360 rows (layer × head) × 64 pairs; each cell is one 2×1536 slice.*
+
+Number of (layer, head, pair) cells with σ₂/σ₁ < 0.5, i.e. the pair's two rows
+are close to one direction. Each band has 2520 cells (t-high 2880):
+
+| Band | gain·W_k rows | gain·W_q rows | pair QK form |
+|---|---|---|---|
+| t high / middle / low | 142 / 12 / 12 | 203 / 13 / 6 | 518 / 35 / 37 |
+| h high / middle / low | 170 / 10 / 8 | 231 / 14 / 11 | 625 / 36 / 33 |
+| w high / middle / low | 213 / 10 / 5 | 275 / 13 / 3 | 902 / 31 / 45 |
+
+Degenerate pairs are roughly 12–90× more frequent in the high-frequency third than in
+the other two thirds, on all three axes, and the effect is strongest in the
+product form.
+
+![thirds qk-form](figures/weights-attn1-thirds-qk-form.png)
+
+*Each cell is one head's QK form restricted to one frequency third.*
+
+Heads (of 360) whose band-restricted QK form reaches 90% energy with fewer
+than half of the band's dimensions: **t-high 47, h-high 86, w-high 115**;
+every middle and low band: 2–3. For the K rows alone the counts are 1 / 5 / 5
+against 0, so the band structure lives mostly in how Q and K rows line up, not
+in either matrix alone.
+
+![cross-head](figures/weights-attn1-crosshead-pairs.png)
+
+*Each cell is one 24×1536 matrix: one pair index from all 12 heads of a layer.*
+
+Cross-head stacks never reach the Gaussian r90 of 22. Cells (layer, pair) with
+r90 ≤ 19 of 24, gain·W_k: t 130 / 51 / 48, h 174 / 52 / 51, w 200 / 37 / 51
+(high / middle / low; 210 cells per band, 240 for t-high). The lowest are in
+layers 28–29: r90 = 1 at L28 pairs 47 and 48 and L29 pair 47, r90 = 2 at L28
+pair 26.
+
+The band effect is layer-dependent and not monotone. In the layer-level SVD of
+gain·W_k, the number of heads (of 12) whose most compressible high-third pair
+needs fewer directions than its most compressible low-third pair is 12 / 12 /
+12 (t / h / w) in layer 0 and 11 / 10 / 11 in layer 29, but 2 / 2 / 3 in
+layer 15 and 0 / 7 / 2 in layer 18 (`figures/weights-cells.npz`, key
+`attn1.pair.cap-gk`).
+
+## 3. Activations — prompt p03, real trajectory
+
+Status: **step 1 of 20 analysed** (model timestep 999, pure-noise latent
+input); steps 5, 10, 15 and 20 of the same trajectory are being captured and
+this section will gain one table row per step. Step 1 alone cannot say what
+happens once video content has formed.
+
+Captured tensors per layer: residual stream `h`, attention input `x` (after
+norm1 and timestep modulation), `Q`/`K` at the `norm_q`/`norm_k` outputs
+(pre-RoPE) and after RoPE, `V`, per-head attention output `z` (input of
+`to_out`), attention output `o`.
+
+### 3.1 Activations are far lower-rank than the weights that produce them
+
+![layer spectra](figures/acts-p03-step001-layer-spectra-centered.png)
+
+*p03, step 1. One line per layer; each line is one layer's N×1536 matrix
+(N = 10,800 tokens), token mean removed.*
+
+Layer level, centered, p03 step 1 — each value is one layer; `min (layer) –
+max (layer)` over the 30 layers:
+
+| Tensor | r90 | r99 | Weight counterpart (§2.1) r90 / r99 |
+|---|---|---|---|
+| attention input x (1536) | 53 (L0) – 350 (L18) | 63 – 1016 | — |
+| K pre-RoPE (1536) | 20 (L28) – 160 (L4) | 64 – 580 | gain·W_k 437 – 656 / 903 – 1117 |
+| K post-RoPE (1536) | 6 (L28) – 159 (L15) | 17 – 753 | — |
+| V (1536) | 28 (L0) – 178 (L18) | 57 – 628 | W_v 565 – 725 / 1027 – 1156 |
+| **[K ; V] pre-RoPE (3072)** | **29 (L0) – 177 (L21)** | **57 – 696** | [gain·W_k ; W_v] 699 – 915 / 1259 – 1390 |
+| [K ; V] post-RoPE (3072) | 7 (L28) – 208 (L15) | 23 – 949 | — |
+| head outputs z (1536) | 22 (L27) – 161 (L2) | 171 – 549 | — |
+
+The joint K+V activation of a layer needs at most 177 directions for 90% and
+at most 696 for 99% of its centered energy, against roughly 700–900 and 1300
+for the weight stack. The weights are high-rank; **the inputs they see are
+not**, so a data-aware (activation-weighted) factorization is a very different
+problem from factorizing `W_k`, `W_v` themselves.
+
+Layer 0 is a structural special case that holds at every step: its input is
+the patch embedding of a 16×1×2×2 = 64-number latent patch, so `h`, `x`, `Q`,
+`K`, `V` of layer 0 all have r99 between 57 and 64.
+
+![head r90 centered](figures/acts-p03-step001-head-r90-centered.png)
+
+*p03, step 1. Each cell is one head of one layer (N×128), token mean removed.*
+
+Head level, centered, p03 step 1 — r90 of 128 over the 360 heads:
+
+| Tensor | min – max | heads ≤ 16 / ≤ 32 / ≤ 64 | r99 min – max |
+|---|---|---|---|
+| Q pre-RoPE | 1 (L28 H8) – 66 | 11 / 48 / 356 | 5 – 114 |
+| K pre-RoPE | 3 (L29 H11) – 69 | 11 / 44 / 348 | 41 – 116 |
+| K post-RoPE | 3 (L28 H8) – 77 | 53 / 142 / 337 | 11 – 119 |
+| V | 7 (L28 H3) – 81 | 6 / 49 / 266 | 39 – 121 |
+| head output z | 2 (L0 H10) – 55 | 244 / 335 / 360 | 5 – 112 |
+| post-RoPE logit matrix Q·Kᵀ, K mean removed | 2 – 30 | 337 / 360 / 360 | — |
+
+Two cautions. First, r90 and r99 are far apart (K pre-RoPE: r90 ≤ 69 but r99
+up to 116 of 128), so the spectra are a few strong directions on a long tail,
+not a hard rank cut. Second, the logit-matrix rank counts energy of the logits
+(all 10,800 queries × all 10,800 keys of one head), not of the attention
+weights after softmax.
+
+### 3.2 Frequency bands: RoPE creates low rank in the high-frequency pairs
+
+![cross-head pairs](figures/acts-p03-step001-crosshead-pairs.png)
+
+*p03, step 1. Each cell is one layer and one pair index: that pair's 2
+coordinates from all 12 heads (N×24), token mean removed.*
+
+Number of (layer, pair) cells with r90 ≤ 4 of 24, p03 step 1 (210 cells per
+band, 240 for t-high):
+
+| Tensor | t high / middle / low | h high / middle / low | w high / middle / low |
+|---|---|---|---|
+| K pre-RoPE | 6 / 0 / 0 | 3 / 0 / 0 | 5 / 0 / 0 |
+| **K post-RoPE** | **85 / 0 / 0** | **128 / 0 / 0** | **124 / 0 / 0** |
+| Q pre-RoPE | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
+| Q post-RoPE | 39 / 0 / 0 | 83 / 0 / 0 | 69 / 0 / 0 |
+
+Before RoPE the 12 heads' copies of a pair need 10–18 of 24 directions in 1838
+of the 1920 (layer, pair) cells for K (59 of the 82 exceptions are in layers
+0, 28 and 29). After RoPE the high-frequency
+pairs collapse to 2–4 directions in more than half of the h and w cells, and
+no middle- or low-frequency cell does.
+
+![thirds K post](figures/acts-p03-step001-thirds-kr.png)
+
+*p03, step 1. Each cell is one head restricted to one frequency third.*
+
+Inside one head, heads (of 360) whose band needs ≤ 6 principal components for
+90% (band has 14 dims, 16 for t-high), p03 step 1:
+
+| Tensor | t high / middle / low | h high / middle / low | w high / middle / low |
+|---|---|---|---|
+| K pre-RoPE | 25 / 8 / 8 | 15 / 7 / 10 | 30 / 10 / 12 |
+| K post-RoPE | 144 / 9 / 8 | 79 / 9 / 10 | 85 / 12 / 12 |
+
+![pair capture](figures/acts-p03-step001-pair-capture.png)
+
+*p03, step 1. Each cell is one RoPE pair of one head: how many leading
+principal components of its head (panels 1–3) or its layer (panels 4–5)
+rebuild 90% of that pair's centered variance.*
+
+(layer, head, pair) cells whose variance is 90% rebuilt by ≤ 16 of the head's
+128 principal components, p03 step 1 (2520 cells per band, 2880 for t-high):
+K post-RoPE 635 / 6 / 7 (t), 855 / 10 / 6 (h), 683 / 10 / 4 (w); K pre-RoPE
+226 / 34 / 31, 141 / 34 / 30, 176 / 36 / 33.
+
+### 3.3 Why: the low-rank part after RoPE is position-only
+
+With c = the token mean of a head's pre-RoPE K, post-RoPE K splits exactly as
+`R(p)k = R(p)c + R(p)(k − c)`. The first term depends on token position and c
+only. High-frequency pairs are where the pre-RoPE mean holds most of the
+energy (the pair-MRL result of the earlier sweep): cells whose mean holds
+≥ 90% of the pair's energy, p03 step 1, K pre-RoPE — t 612 / 115 / 131 of
+2880 / 2520 / 2520, h 746 / 128 / 146, w 696 / 95 / 131 (high / middle / low;
+`figures/acts-p03-step001-pair-center-share.png`).
+
+Targeted check on raw tensors, **one layer only** (p03, step 1, layer 15; each
+row is one head; all 10,800 tokens; r90 / r99 of 128;
+`scripts/rank_center_probe.py`):
+
+| K, head | position-only energy share | pre-RoPE centered | post-RoPE centered | rotated content R(p)(k−c) | position-only R(p)c |
+|---|---|---|---|---|---|
+| 0 | 0.431 | 46 / 108 | 61 / 116 | 64 / 117 | 3 / 13 |
+| 1 | 0.556 | 40 / 100 | 49 / 110 | 57 / 114 | 5 / 16 |
+| 2 | 0.450 | 49 / 106 | 63 / 116 | 67 / 117 | 3 / 11 |
+| 3 | 0.513 | 52 / 109 | 65 / 117 | 69 / 118 | 2 / 11 |
+| 4 | 0.534 | 39 / 100 | 48 / 109 | 57 / 113 | 6 / 16 |
+| 5 | 0.527 | 44 / 108 | 52 / 112 | 62 / 116 | 8 / 16 |
+| 6 | 0.360 | 53 / 109 | 69 / 118 | 72 / 119 | 3 / 14 |
+| 7 | 0.482 | 44 / 104 | 55 / 114 | 60 / 116 | 3 / 15 |
+| 8 | 0.706 | 44 / 104 | 52 / 111 | 61 / 115 | 2 / 11 |
+| 9 | 0.463 | 48 / 106 | 60 / 116 | 66 / 118 | 7 / 16 |
+| 10 | 0.473 | 52 / 109 | 68 / 117 | 70 / 118 | 2 / 10 |
+| 11 | 0.483 | 47 / 108 | 58 / 115 | 65 / 117 | 5 / 14 |
+
+In this layer the position-only term carries 36–71% of each head's K energy
+in 2–8 directions (r90), while the content needs 39–53 directions before RoPE
+and 57–72 after it. So in this layer RoPE does two opposite things: it turns
+the concentrated center into a cheap, video-independent positional signal, and
+it makes the token-specific remainder *harder* to compress. Q behaves the same
+(position-only share 0.27–0.61, r90 3–10; content 37–60 → 56–77; full table in
+`figures/center-probe-p03-step001-layer015.json`). The probe's pre/post
+centered r90 equal the values in the main scan for all 12 heads, which also
+confirms the reconstructed RoPE angles.
+
+## 4. Reading across weights and activations
+
+What the scan supports so far (weights: all layers and heads; activations:
+one prompt, step 1 only):
+
+1. **Individual weight matrices are high-rank at every granularity** except a
+   few single-coordinate spike heads in layers 28–29. Stacking K and V does
+   not help. This matches the "ranks are very high" reports.
+2. **The frequency suspicion holds, in a specific form.** In the weights,
+   high-frequency pairs are the ones whose two rows are near-parallel and
+   whose Q/K product is near rank 1, and the high third's QK form is low-rank
+   in 47–115 heads against 2–3 for the other thirds. In the activations, the
+   high-frequency pairs are where almost all energy sits in the token mean,
+   which RoPE converts into a 2–4-dimensional positional pattern shared by a
+   layer's 12 heads.
+3. **The compressible object is the activation, not the weight.** The joint
+   K+V activation of a layer reached 90% of its centered energy with ≤ 177 of
+   3072 directions at step 1.
+
+What it does not establish:
+
+- Anything about steps after the first, other prompts, or the unconditional
+  branch (pending / not run).
+- That truncating to r90 or r99 preserves attention outputs or video quality.
+  Energy fractions of Q/K are not logit or softmax errors; the earlier
+  center-replacement benchmark (`handoff.md` §11) showed that an approximation
+  which looks good on a concentration metric can still wreck generation.
+- A split of the *content* by frequency band: the band result above is mostly
+  about the position-only term. Whether the token-specific remainder is more
+  compressible in some bands needs the centered, band-restricted spectra read
+  for later steps (`figures/acts-*-thirds-k.png` is the pre-RoPE version).
+
+Suggested next measurements, in order of value for the MLA idea: (a) the same
+tables at steps 5–20 and on the four archive prompts via
+`scripts/rank_activations.py` (Q/K only, minutes, no forward); (b) the rank of
+the *content* part with the center removed, per band and jointly for K+V,
+across steps; (c) an activation-weighted factorization of `[W_k ; W_v]`
+(SVD of W·Σ_x^{1/2} with Σ_x from `x`) with the attention-output error
+measured directly, since that is the quantity MLA conversion papers optimize.
+
+## 5. Reproduce
+
+```sh
+# weights (about 6 minutes on 4 CPU cores, no data needed)
+python scripts/rank_weights.py --snapshot "$WAN_SNAPSHOT" --out out/rank-scan/weights-wan.pt
+python scripts/rank_report.py weights
+
+# activations: new capture with x, Q, K, V, head outputs, residual stream
+python scripts/rank_capture.py encode --prompts p03
+python scripts/rank_capture.py run --prompts p03 --steps 1 5 10 15 20   # add --device cuda --dtype bfloat16 on a GPU
+python scripts/rank_report.py acts --prompt p03 --step 20
+python scripts/rank_report.py steps --prompt p03 --steps 1 5 10 15 20
+
+# activations from the existing full-sweep archive (Q/K only, no forward)
+python scripts/rank_activations.py --archive out/full-sweep-wan-20261101 --prompts p00 p01 p02 p03 --steps 1 10 20
+python scripts/rank_report.py acts --acts out/rank-scan/acts-archive --prompt p00 --step 20
+```
+
+Full spectra (`out/rank-scan/weights-wan.pt`, `out/rank-scan/acts/`) are
+regenerable and not tracked. Tracked under `figures/`: every PNG, every plotted
+cell value (`*-cells.npz`) and per-condition `*-summary.json` with ranges,
+extreme cells and the capture validation.

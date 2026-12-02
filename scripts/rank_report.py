@@ -196,7 +196,7 @@ def weights(args):
     fig.suptitle("Wan2.1-1.3B self-attention weights, every RoPE pair of every head: 360 rows (30 layers × 12 heads) × 64 pairs", x=.01, ha="left", fontsize=10)
     footer(fig, "Source: checkpoint weights only. Each cell is ONE 2×1536 slice (one RoPE pair of one head of one layer) with the RMSNorm gain applied. "
                 "Panels 4–5 use the SVD of that layer's whole 1536×1536 matrix and ask how many leading directions rebuild 90% of this one pair's two rows. Nothing averaged.")
-    fig.savefig(out / "weights-attn1-pair-maps.png"); plt.close(fig)
+    fig.savefig(out / "weights-attn1-pair-maps.png", dpi=110); plt.close(fig)
     summary["tables"]["attn1-pair"] = table
 
     # W4 group (axis x frequency third) QK-form r90 per head.
@@ -261,6 +261,7 @@ def load_step(root, prompt, step):
 
 
 def acts(args):
+    core = args.figures == "core"  # cells and summary are always complete; only fewer PNGs are written
     root = ROOT / args.acts
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
@@ -278,7 +279,9 @@ def acts(args):
         return torch.stack([data[L][level][name][key] for L in layers]).double()
 
     # A1 layer-level spectra.
-    names = [("x", "attn input x"), ("q", "Q pre-RoPE"), ("k", "K pre-RoPE"), ("kr", "K post-RoPE"), ("v", "V"), ("z", "head outputs z"), ("k+v", "[K ; V] pre-RoPE")]
+    have = set(data[layers[0]]["layer"])  # the full-sweep archive only holds q/k (and their rotated forms)
+    names = [("h", "residual stream h"), ("x", "attn input x"), ("q", "Q pre-RoPE"), ("k", "K pre-RoPE"), ("kr", "K post-RoPE"), ("v", "V"), ("z", "head outputs z"), ("o", "attn output o"), ("k+v", "[K ; V] pre-RoPE")]
+    names = [n for n in names if n[0] in have]
     for key, word in (("eig_centered", "centered (token mean removed)"), ("eig", "uncentered")):
         fig, axes = plt.subplots(1, len(names), figsize=(3 * len(names), 3.1), sharey=True)
         for ax, (name, title) in zip(axes, names):
@@ -290,12 +293,15 @@ def acts(args):
         axes[0].set_ylabel("share of total energy")
         fig.suptitle(f"Layer-level activation spectra, {word} — one line per layer (light = layer 0, dark = layer 29)", x=.01, ha="left", fontsize=9)
         footer(fig, where + " Each line is ONE layer's N×1536 matrix (N×3072 for [K;V]), all 12 heads together. Nothing averaged.")
-        fig.savefig(out / f"acts-{tag}-layer-spectra-{'centered' if 'centered' in key else 'uncentered'}.png"); plt.close(fig)
+        if not (core and key == "eig"):
+            fig.savefig(out / f"acts-{tag}-layer-spectra-{'centered' if 'centered' in key else 'uncentered'}.png")
+        plt.close(fig)
 
     # A2 head-level r90, layer x head.
     names = [("q", "Q pre-RoPE"), ("qr", "Q post-RoPE"), ("k", "K pre-RoPE"), ("kr", "K post-RoPE"), ("v", "V"), ("z", "head output z")]
+    names = [n for n in names if n[0] in have]
     for key, word in (("eig_centered", "centered"), ("eig", "uncentered")):
-        fig, axes = plt.subplots(1, 6, figsize=(16.5, 6.2), sharey=True)
+        fig, axes = plt.subplots(1, len(names), figsize=(2.75 * len(names), 6.2), sharey=True)
         table = {}
         for ax, (name, title) in zip(axes, names):
             e = stack("head", name, key)
@@ -312,7 +318,9 @@ def acts(args):
         colorbar(fig, image, axes, "r90 (of 128)")
         fig.suptitle(f"Head-level activation rank, {word}: principal components needed for 90% of one head's energy over all tokens", x=.01, ha="left", fontsize=9)
         footer(fig, where + " Each cell is ONE head of ONE layer (N×128). Nothing averaged.")
-        fig.savefig(out / f"acts-{tag}-head-r90-{word}.png"); plt.close(fig)
+        if not (core and word == "uncentered"):
+            fig.savefig(out / f"acts-{tag}-head-r90-{word}.png")
+        plt.close(fig)
         summary["tables"][f"head-{word}"] = table
 
     # A3 logit-matrix rank per head.
@@ -367,7 +375,15 @@ def acts(args):
                          ("K pre-RoPE: LAYER PCs needed for 90% of this\npair's centered variance (layer has 1536)", cap_layer("k", "centered"), 0, 600, "rank (of 1536)", SEQ),
                          ("K post-RoPE: LAYER PCs for 90%", cap_layer("kr", "centered"), 0, 600, "rank (of 1536)", SEQ)],
     }
-    notes = {"pair-shape": "Each cell is ONE RoPE pair of ONE head: the 2×2 covariance of that pair's 2-d coordinates over all N tokens.",
+    def center_share(name):
+        """Share of one pair's second moment held by its token mean: |mean|^2 / E|x|^2 (pre-RoPE)."""
+        return 1 - pair(name, "eig_centered").sum(-1) / pair(name, "energy").clamp_min(1e-300)
+
+    figures["pair-center-share"] = [
+        ("K pre-RoPE: share of the pair's energy in its token mean\n(after RoPE this part depends on position only)", center_share("k"), 0, 1, "|mean|² / E|k_f|²", SEQ),
+        ("Q pre-RoPE: share of the pair's energy in its token mean", center_share("q"), 0, 1, "|mean|² / E|q_f|²", SEQ)]
+    notes = {"pair-center-share": "Each cell is ONE RoPE pair of ONE head: squared norm of the mean over all N tokens of the pair's 2-d pre-RoPE vector, divided by the mean squared norm.",
+             "pair-shape": "Each cell is ONE RoPE pair of ONE head: the 2×2 covariance of that pair's 2-d coordinates over all N tokens.",
              "pair-energy": "Each cell is ONE RoPE pair of ONE head: trace of its 2×2 second moment (or covariance) over all N tokens, divided by the head's total.",
              "pair-capture": "Each cell is ONE RoPE pair of ONE head. PCA of that head's N×128 matrix (panels 1–3) or that layer's N×1536 matrix (panels 4–5), token mean removed; "
                              "the value is how many leading components rebuild 90% of this pair's variance."}
@@ -390,8 +406,30 @@ def acts(args):
             ax.set_ylabel("")
         fig.suptitle(f"Every RoPE pair of every head ({len(layers)} layers × 12 heads rows, 64 pair columns)", x=.01, ha="left", fontsize=10)
         footer(fig, where + " " + notes[key] + " Nothing averaged.")
-        fig.savefig(out / f"acts-{tag}-{key}.png"); plt.close(fig)
+        if not (core and key not in ("pair-capture", "pair-center-share")):
+            fig.savefig(out / f"acts-{tag}-{key}.png", dpi=110)
+        plt.close(fig)
         summary["tables"][key] = table
+
+    # A4b one pair index stacked over the 12 heads of the layer (24 coordinates).
+    xnames = [n for n in (("q", "Q pre-RoPE"), ("qr", "Q post-RoPE"), ("k", "K pre-RoPE"), ("kr", "K post-RoPE")) if n[0] in data[layers[0]]["xhead"]]
+    fig, axes = plt.subplots(1, len(xnames), figsize=(5.2 * len(xnames), 5.2), sharey=True)
+    table = {}
+    for ax, (name, title) in zip(axes, xnames):
+        r90 = energy_rank(stack("xhead", name, "eig_centered"), .9).numpy()
+        image = heat(ax, r90, f"{title}: r90 of the N×24 stack", 0, 24)
+        pair_axis(ax, "layer")
+        cells[f"crosshead.{name}.centered.r90"] = r90
+        table[name] = extremes(torch.tensor(r90), ("layer", "pair")) | {"cells_with_r90_at_most_2": int((r90 <= 2).sum()), "cells_with_r90_at_most_4": int((r90 <= 4).sum()), "cells_total": int(r90.size)}
+    for ax in axes[1:]:
+        ax.set_ylabel("")
+    colorbar(fig, image, axes, "r90 (of 24)")
+    fig.suptitle("One RoPE pair index across the 12 heads of a layer: principal components for 90% of the centered variance of those 24 coordinates", x=.01, ha="left", fontsize=9)
+    footer(fig, where + " Each cell is ONE layer and ONE pair index: the 2 coordinates of that pair taken from all 12 heads (N×24). Nothing averaged.")
+    if not core:
+        fig.savefig(out / f"acts-{tag}-crosshead-pairs.png")
+    plt.close(fig)
+    summary["tables"]["crosshead"] = table
 
     # A5 frequency thirds: head-level r90 within the band (centered), pre and post RoPE.
     thirds = [f"{a}-{b}" for a in "thw" for b in ("high", "middle", "low")]
@@ -410,7 +448,9 @@ def acts(args):
         colorbar(fig, image, axes, "r90 (dims)")
         fig.suptitle(f"{title}: rank inside each frequency band — principal components for 90% of the band's centered variance, every head", x=.01, ha="left", fontsize=9)
         footer(fig, where + " Each cell is ONE head restricted to one RoPE axis and frequency third (14 or 16 coordinates). Nothing averaged.")
-        fig.savefig(out / f"acts-{tag}-thirds-{name}.png"); plt.close(fig)
+        if not (core or name in ("q", "qr")):
+            fig.savefig(out / f"acts-{tag}-thirds-{name}.png")
+        plt.close(fig)
         summary["tables"][f"thirds-{name}"] = table
 
     # Layer-level table.
@@ -430,16 +470,114 @@ def acts(args):
     print("wrote activation figures for", tag)
 
 
+def steps(args):
+    """Layer x head r90 maps side by side for several denoising steps of ONE prompt.
+
+    Reads the per-step cell files written by `acts`; every cell is still one
+    head of one layer at one step (nothing pooled across steps).
+    """
+    out = ROOT / args.out
+    loaded = {step: np.load(out / f"acts-{args.prompt}-step{step:03d}-cells.npz") for step in args.steps}
+    summaries = {step: json.loads((out / f"acts-{args.prompt}-step{step:03d}-summary.json").read_text()) for step in args.steps}
+    panels = [("head.q.centered.r90", "Q pre-RoPE, centered"), ("head.qr.centered.r90", "Q post-RoPE, centered"), ("head.k.centered.r90", "K pre-RoPE, centered"),
+              ("head.kr.centered.r90", "K post-RoPE, centered"), ("head.v.centered.r90", "V, centered"), ("head.z.centered.r90", "head output z, centered"),
+              ("head.logit-post-rope.sv2_k_centered.r90", "post-RoPE logit matrix, K mean removed")]
+    for key, title in panels:
+        if key not in loaded[args.steps[0]]:
+            continue
+        fig, axes = plt.subplots(1, len(args.steps), figsize=(2.75 * len(args.steps), 6.2), sharey=True)
+        for ax, step in zip(np.atleast_1d(axes), args.steps):
+            image = heat(ax, loaded[step][key], f"step {step} (t={summaries[step]['model_timestep']:.0f})", 0, 128, annotate=True)
+            ax.set_xticks(range(0, 12, 2))
+        for ax in np.atleast_1d(axes)[1:]:
+            ax.set_ylabel("")
+        colorbar(fig, image, axes, "r90 (of 128)")
+        fig.suptitle(f"{title}: r90 of every head at each captured denoising step, prompt {args.prompt}", x=.01, ha="left", fontsize=9)
+        footer(fig, f"Source: prompt {args.prompt}, conditional CFG branch, one panel per denoising step. Each cell is ONE head of ONE layer at ONE step; SVD rows = all "
+                    f"{summaries[args.steps[0]]['tokens']} video tokens of that forward. Nothing averaged across steps, layers or heads.")
+        fig.savefig(out / f"acts-{args.prompt}-steps-{key.split('.')[1]}{'-kcentered' if 'sv2' in key else ''}.png"); plt.close(fig)
+    print("wrote step comparison for", args.prompt, args.steps)
+
+
+BANDS = {"t-high": range(0, 8), "t-middle": range(8, 15), "t-low": range(15, 22), "h-high": range(22, 29), "h-middle": range(29, 36),
+         "h-low": range(36, 43), "w-high": range(43, 50), "w-middle": range(50, 57), "w-low": range(57, 64)}
+
+
+def tables(args):
+    """Markdown tables across denoising steps of ONE prompt: ranges and counts of cells, never means."""
+    out = ROOT / args.out
+    cells = {step: np.load(out / f"acts-{args.prompt}-step{step:03d}-cells.npz") for step in args.steps}
+    info = {step: json.loads((out / f"acts-{args.prompt}-step{step:03d}-summary.json").read_text()) for step in args.steps}
+    lines = []
+
+    def span(rows, key):
+        best = sorted((row[key]["r90"], row["layer"]) for row in rows)
+        r99 = sorted(row[key]["r99"] for row in rows)
+        return f"{best[0][0]} (L{best[0][1]}) – {best[-1][0]} (L{best[-1][1]}) / {r99[0]} – {r99[-1]}"
+
+    names = [("x", "attn input x"), ("k", "K pre-RoPE"), ("kr", "K post-RoPE"), ("v", "V"), ("k+v", "[K;V] pre-RoPE (3072)"), ("kr+v", "[K;V] post-RoPE (3072)"), ("z", "head outputs z")]
+    names = [n for n in names if f"{n[0]}.centered" in info[args.steps[0]]["tables"]["layer"][0]]
+    lines += ["**Layer level, centered** — each value is one layer's N×1536 (or N×3072) matrix; cell = `min r90 (layer) – max r90 (layer) / min r99 – max r99` over the 30 layers of that step.", "",
+              "| step (timestep) | " + " | ".join(t for _, t in names) + " |", "|---|" + "---|" * len(names)]
+    for step in args.steps:
+        rows = info[step]["tables"]["layer"]
+        lines.append(f"| {step} ({info[step]['model_timestep']:.0f}) | " + " | ".join(span(rows, f"{n}.centered") for n, _ in names) + " |")
+    heads = [("head.q.centered", "Q pre"), ("head.k.centered", "K pre"), ("head.kr.centered", "K post"), ("head.v.centered", "V"), ("head.z.centered", "head output z"),
+             ("head.logit-post-rope.sv2_k_centered", "post-RoPE logits, K mean removed")]
+    heads = [h for h in heads if h[0] + ".r90" in cells[args.steps[0]]]
+    lines += ["", "**Head level, centered** — each cell of the source map is one head of one layer (N×128); table cell = `min – max r90 of 128 over the 360 heads; heads with r90 ≤ 16 / ≤ 32 / ≤ 64`.", "",
+              "| step | " + " | ".join(t for _, t in heads) + " |", "|---|" + "---|" * len(heads)]
+    for step in args.steps:
+        row = []
+        for key, _ in heads:
+            v = cells[step][key + ".r90"]
+            row.append(f"{int(v.min())} – {int(v.max())}; {int((v <= 16).sum())} / {int((v <= 32).sum())} / {int((v <= 64).sum())}")
+        lines.append(f"| {step} | " + " | ".join(row) + " |")
+    order = ["t-high", "t-middle", "t-low", "h-high", "h-middle", "h-low", "w-high", "w-middle", "w-low"]
+    for name, title in (("kr", "K post-RoPE"), ("k", "K pre-RoPE"), ("qr", "Q post-RoPE"), ("q", "Q pre-RoPE")):
+        if f"crosshead.{name}.centered.r90" not in cells[args.steps[0]]:
+            continue
+        lines += ["", f"**{title}, one pair index across the 12 heads of a layer (N×24), centered** — number of (layer, pair) cells with r90 ≤ 4 of 24; 210 cells per band (240 for t-high).", "",
+                  "| step | " + " | ".join(order) + " |", "|---|" + "---|" * 9]
+        for step in args.steps:
+            v = cells[step][f"crosshead.{name}.centered.r90"]
+            lines.append(f"| {step} | " + " | ".join(str(int((v[:, list(BANDS[b])] <= 4).sum())) for b in order) + " |")
+    for name, title in (("kr", "K post-RoPE"), ("k", "K pre-RoPE")):
+        if f"third.{name}.t-high.centered.r90" not in cells[args.steps[0]]:
+            continue
+        lines += ["", f"**{title}, inside one frequency third of one head (N×14, N×16 for t-high), centered** — number of heads (of 360) with r90 ≤ 6 dims, then the min – max r90.", "",
+                  "| step | " + " | ".join(order) + " |", "|---|" + "---|" * 9]
+        for step in args.steps:
+            row = []
+            for b in order:
+                v = cells[step][f"third.{name}.{b}.centered.r90"]
+                row.append(f"{int((v <= 6).sum())}; {int(v.min())} – {int(v.max())}")
+            lines.append(f"| {step} | " + " | ".join(row) + " |")
+    key = "pair.pair-capture.K post-RoPE: head PCs for 90%"
+    if key in cells[args.steps[0]]:
+        for key, title in ((key, "K post-RoPE"), ("pair.pair-capture.K pre-RoPE: head PCs needed for 90% of this", "K pre-RoPE")):
+            lines += ["", f"**{title}: leading head principal components (of 128) needed for 90% of one pair's centered variance** — number of (layer, head, pair) cells needing ≤ 16; 2520 cells per band (2880 for t-high).", "",
+                      "| step | " + " | ".join(order) + " |", "|---|" + "---|" * 9]
+            for step in args.steps:
+                v = cells[step][key]
+                lines.append(f"| {step} | " + " | ".join(str(int((v[:, :, list(BANDS[b])] <= 16).sum())) for b in order) + " |")
+    text = "\n".join(lines) + "\n"
+    (out / f"acts-{args.prompt}-tables.md").write_text(text)
+    print(text)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=("weights", "acts"))
+    ap.add_argument("what", choices=("weights", "acts", "steps", "tables"))
     ap.add_argument("--weights", default="out/rank-scan/weights-wan.pt")
     ap.add_argument("--acts", default="out/rank-scan/acts")
     ap.add_argument("--out", default="out/rank-scan/figures")
     ap.add_argument("--prompt", default="p03")
     ap.add_argument("--step", type=int, default=20)
+    ap.add_argument("--steps", type=int, nargs="+", default=[1, 5, 10, 15, 20], help="for `steps`: denoising steps already rendered with `acts`")
+    ap.add_argument("--figures", choices=("all", "core"), default="all", help="for `acts`: core = head and pair-capture maps only")
     args = ap.parse_args()
-    {"weights": weights, "acts": acts}[args.what](args)
+    {"weights": weights, "acts": acts, "steps": steps, "tables": tables}[args.what](args)
 
 
 if __name__ == "__main__":

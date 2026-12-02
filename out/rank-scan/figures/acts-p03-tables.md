@@ -1,0 +1,59 @@
+**Layer level, centered** — each value is one layer's N×1536 (or N×3072) matrix; cell = `min r90 (layer) – max r90 (layer) / min r99 – max r99` over the 30 layers of that step.
+
+| step (timestep) | attn input x | K pre-RoPE | K post-RoPE | V | [K;V] pre-RoPE (3072) | [K;V] post-RoPE (3072) | head outputs z |
+|---|---|---|---|---|---|---|---|
+| 1 (999) | 53 (L0) – 350 (L18) / 63 – 1016 | 20 (L28) – 160 (L4) / 64 – 580 | 6 (L28) – 159 (L15) / 17 – 753 | 28 (L0) – 178 (L18) / 57 – 628 | 29 (L0) – 177 (L21) / 57 – 696 | 7 (L28) – 208 (L15) / 23 – 949 | 22 (L27) – 161 (L2) / 171 – 549 |
+
+**Head level, centered** — each cell of the source map is one head of one layer (N×128); table cell = `min – max r90 of 128 over the 360 heads; heads with r90 ≤ 16 / ≤ 32 / ≤ 64`.
+
+| step | Q pre | K pre | K post | V | head output z | post-RoPE logits, K mean removed |
+|---|---|---|---|---|---|---|
+| 1 | 1 – 66; 11 / 48 / 356 | 3 – 69; 11 / 44 / 348 | 3 – 77; 53 / 142 / 337 | 7 – 81; 6 / 49 / 266 | 2 – 55; 244 / 335 / 360 | 2 – 30; 337 / 360 / 360 |
+
+**K post-RoPE, one pair index across the 12 heads of a layer (N×24), centered** — number of (layer, pair) cells with r90 ≤ 4 of 24; 210 cells per band (240 for t-high).
+
+| step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 85 | 0 | 0 | 128 | 0 | 0 | 124 | 0 | 0 |
+
+**K pre-RoPE, one pair index across the 12 heads of a layer (N×24), centered** — number of (layer, pair) cells with r90 ≤ 4 of 24; 210 cells per band (240 for t-high).
+
+| step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 6 | 0 | 0 | 3 | 0 | 0 | 5 | 0 | 0 |
+
+**Q post-RoPE, one pair index across the 12 heads of a layer (N×24), centered** — number of (layer, pair) cells with r90 ≤ 4 of 24; 210 cells per band (240 for t-high).
+
+| step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 39 | 0 | 0 | 83 | 0 | 0 | 69 | 0 | 0 |
+
+**Q pre-RoPE, one pair index across the 12 heads of a layer (N×24), centered** — number of (layer, pair) cells with r90 ≤ 4 of 24; 210 cells per band (240 for t-high).
+
+| step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 6 | 0 | 0 | 6 | 0 | 0 | 6 | 0 | 0 |
+
+**K post-RoPE, inside one frequency third of one head (N×14, N×16 for t-high), centered** — number of heads (of 360) with r90 ≤ 6 dims, then the min – max r90.
+
+| step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 144; 3 – 13 | 9; 4 – 12 | 8; 1 – 12 | 79; 2 – 12 | 9; 3 – 12 | 10; 4 – 12 | 85; 2 – 12 | 12; 1 – 12 | 12; 1 – 12 |
+
+**K pre-RoPE, inside one frequency third of one head (N×14, N×16 for t-high), centered** — number of heads (of 360) with r90 ≤ 6 dims, then the min – max r90.
+
+| step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 25; 1 – 13 | 8; 4 – 12 | 8; 1 – 12 | 15; 1 – 11 | 7; 2 – 12 | 10; 4 – 12 | 30; 2 – 11 | 10; 2 – 12 | 12; 1 – 12 |
+
+**K post-RoPE: leading head principal components (of 128) needed for 90% of one pair's centered variance** — number of (layer, head, pair) cells needing ≤ 16; 2520 cells per band (2880 for t-high).
+
+| step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 635 | 6 | 7 | 855 | 10 | 6 | 683 | 10 | 4 |
+
+**K pre-RoPE: leading head principal components (of 128) needed for 90% of one pair's centered variance** — number of (layer, head, pair) cells needing ≤ 16; 2520 cells per band (2880 for t-high).
+
+| step | t-high | t-middle | t-low | h-high | h-middle | h-low | w-high | w-middle | w-low |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 226 | 34 | 31 | 141 | 34 | 30 | 176 | 36 | 33 |
