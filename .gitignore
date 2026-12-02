@@ -32,3 +32,4 @@ output/
 # figures, cell values (*.npz) and summaries under out/rank-scan/figures are tracked.
 out/rank-scan/*.pt
 out/rank-scan/acts/
+out/rank-scan/acts-*/

@@ -15,7 +15,7 @@ several layers/heads it says so.
 |---|---|---|
 | Model | `Wan-AI/Wan2.1-T2V-1.3B-Diffusers`, revision `0fad780a…`, 30 layers × 12 heads × 128 dims (64 RoPE pairs: t 0–21, h 22–42, w 43–63) | same |
 | Data | none — checkpoint only | real prompt, real 20-step trajectory, CFG 5, seed 0, 45 frames 480×480 → 12×30×30 = **10,800 video tokens** (`configs/full_sweep_wan.json`) |
-| Prompt / step | n/a | **p03** (red toy car), steps listed in §3; conditional branch only, verified against the supplied text embedding on every transformer call |
+| Prompt / step | n/a | **p03** (red toy car) at steps 1, 5, 10, 15, 20 and **p00** (woman walking in Tokyo) at steps 1, 10, 20, each reported separately; conditional branch only, verified against the supplied text embedding on every transformer call |
 | One spectrum is | the singular values of one weight matrix | the eigenvalues of (1/N)·XᵀX where the N rows of X are **all 10,800 tokens of one forward** (one prompt, one step, one layer) |
 | Token handling | n/a | tokens are the SVD sample dimension; no token subsampling, no token averaging other than the explicit mean removal in "centered" spectra |
 | Precision | fp32 weights, fp64 linear algebra | fp32 CPU forward (the earlier full sweep was bf16 GPU, and its GPU noise generator differs from the CPU one used here, so latents are not identical to that archive), fp64 statistics |
@@ -149,12 +149,19 @@ needs fewer directions than its most compressible low-third pair is 12 / 12 /
 layer 15 and 0 / 7 / 2 in layer 18 (`figures/weights-cells.npz`, key
 `attn1.pair.cap-gk`).
 
-## 3. Activations — prompt p03, real trajectory
+## 3. Activations — real trajectories (p03, then p00)
 
-Status: **one prompt (p03), five denoising steps analysed** — steps 1, 5, 10,
-15, 20 of 20 (model timesteps 999, 923, 786, 563, 138), every layer. Each step
-is reported separately; nothing is pooled across steps. Step 1 has a pure-noise
-latent input. Other prompts and the unconditional branch are not covered.
+Status: **two prompts.** p03: steps 1, 5, 10, 15, 20 of 20 (model timesteps
+999, 923, 786, 563, 138), every layer. p00: steps 1, 10, 20, every layer.
+§3.1–§3.5 are p03 unless a table says otherwise; §3.6 is the edge layers
+(p00 raw tensors); §3.7 puts the two prompts side by side. Every prompt and
+step is reported separately; nothing is pooled across prompts or steps. Step 1
+has a pure-noise latent input. Two other sweep prompts (p01, p02) and the
+unconditional branch are not covered.
+
+Raw tensors (needed by the probes in §3.3–§3.6) were kept for **layer 15 only
+on p03** (all five steps) and for **layers 0, 1, 15, 28, 29 on p00** (steps 1,
+10, 20). Every probe result below is therefore one of those layers.
 
 Captured tensors per layer: residual stream `h`, attention input `x` (after
 norm1 and timestep modulation), `Q`/`K` at the `norm_q`/`norm_k` outputs
@@ -386,6 +393,34 @@ The position-only share is largest at step 1 and the content of two heads
 (H6, H9) becomes low-rank late in the trajectory; otherwise the split is
 stable.
 
+Second prompt, five layers (p00; K only; range over the 12 heads of that one
+layer and step; r90 of 128; `figures/center-probe-p00-step*-layer*.json`):
+
+| layer | step | position-only share of K energy | position-only r90 | content r90 pre-RoPE | content r90 post-RoPE | heads where rotation raised the content r90 |
+|---|---|---|---|---|---|---|
+| 0 | 1 | 0.552 – 0.994 | 1 – 17 | 23 – 41 | 37 – 61 | 12 of 12 |
+| 0 | 10 | 0.591 – 0.996 | 1 – 17 | 22 – 41 | 37 – 62 | 12 of 12 |
+| 0 | 20 | 0.379 – 0.993 | 2 – 17 | 5 – 11 | 21 – 28 | 12 of 12 |
+| 1 | 1 | 0.601 – 0.966 | 4 – 17 | 16 – 52 | 36 – 73 | 12 of 12 |
+| 1 | 10 | 0.581 – 0.955 | 5 – 17 | 11 – 44 | 28 – 63 | 12 of 12 |
+| 1 | 20 | 0.542 – 0.956 | 5 – 17 | 6 – 30 | 19 – 49 | 12 of 12 |
+| 15 | 1 | 0.442 – 0.732 | 1 – 7 | 35 – 53 | 53 – 71 | 12 of 12 |
+| 15 | 10 | 0.254 – 0.605 | 4 – 11 | 38 – 62 | 51 – 78 | 12 of 12 |
+| 15 | 20 | 0.228 – 0.675 | 5 – 12 | 35 – 61 | 46 – 77 | 12 of 12 |
+| 28 | 1 | 0.783 – 0.998 | 3 – 15 | 4 – 33 | 12 – 53 | 12 of 12 |
+| 28 | 10 | 0.479 – 0.995 | 2 – 17 | 13 – 53 | 32 – 66 | 12 of 12 |
+| 28 | 20 | 0.659 – 0.996 | 3 – 16 | 17 – 56 | 33 – 73 | 12 of 12 |
+| 29 | 1 | 0.782 – 0.997 | 3 – 16 | 2 – 35 | 17 – 53 | 12 of 12 |
+| 29 | 10 | 0.524 – 0.993 | 4 – 17 | 16 – 66 | 35 – 79 | 12 of 12 |
+| 29 | 20 | 0.571 – 0.993 | 4 – 17 | 22 – 66 | 40 – 79 | 12 of 12 |
+
+Layer 15 behaves on p00 as on p03. In the first two and last two layers the
+position-only term is a much larger part of K: the largest head share is
+0.955–0.998 in each of those 12 layer-step rows (0.993–0.998 in layers 0, 28
+and 29). The token-specific remainder can be small before rotation (smallest
+head r90 of a row as low as 2–6) and is always larger after it: rotation
+raised the content r90 in all 180 head-step cases of this table.
+
 ### 3.4 Energy rank is not approximation quality: one-layer truncation test
 
 `scripts/rank_truncation_probe.py`, **layer 15 only**, raw fp16 tensors. The
@@ -438,9 +473,47 @@ still leaves 16–29%, and the "V only" rows of the full tables show V is what
 fails to transfer (0.16–0.29 at rank 1024 against 0.04–0.10 for K only).
 Step 1 is a pure-noise input and the worst calibration condition tried: with
 statistics from step 5 tested on step 10, rank 1024 leaves 7–12% and rank 512
-leaves 16–24%. A held-out *prompt* at the same step has not been tested. Layer 15
-is also among the highest-rank layers of the scan. Full tables with the
-K-only and V-only variants: `figures/truncation-L015-*.md`.
+leaves 16–24%. Full tables with the K-only and V-only variants:
+`figures/truncation-L015-*.md`.
+
+**Held-out prompt and edge layers.** Every run of the probe, one row per run;
+each cell is the smallest and largest of the 12 per-head errors of that run,
+with the head named (all 10,800 tokens, every query against every key; ranks
+are of 3072; `figures/truncation-L*.md` have all 12 heads and all variants):
+
+| layer | latent from → tested on | K+V, rank 256 | K+V, rank 512 | K+V, rank 1024 | K only, rank 1024 | V only, rank 1024 |
+|---|---|---|---|---|---|---|
+| 15 | p03 step 5 → p03 step 5 | 0.078 (H0) – 0.166 (H4) | 0.037 (H0) – 0.076 (H2) | 0.011 (H0) – 0.029 (H11) | 0.009 (H0) – 0.029 (H11) | 0.007 (H10) – 0.018 (H2) |
+| 15 | p03 step 5 → p03 step 10 | 0.225 (H5) – 0.350 (H6) | 0.157 (H5) – 0.242 (H11) | 0.067 (H1) – 0.121 (H11) | 0.020 (H1) – 0.047 (H8) | 0.064 (H1) – 0.112 (H11) |
+| 15 | p00 step 10 → p00 step 10 | 0.109 (H8) – 0.206 (H4) | 0.056 (H10) – 0.093 (H4) | 0.016 (H10) – 0.030 (H2) | 0.014 (H0) – 0.025 (H2) | 0.008 (H10) – 0.020 (H2) |
+| 15 | **p03 step 10 → p00 step 10** | 0.518 (H5) – 0.805 (H11) | 0.346 (H5) – 0.572 (H11) | 0.148 (H1) – 0.249 (H8) | 0.038 (H5) – 0.083 (H8) | 0.142 (H1) – 0.239 (H8) |
+| 0 | p00 step 10 → p00 step 10 | < 0.0005, all heads | < 0.0005, all heads | < 0.0005, all heads | < 0.0005, all heads | < 0.0005, all heads |
+| 0 | p00 step 10 → p00 step 20 | 0.272 (H6) – 0.686 (H10) | 0.231 (H6) – 0.673 (H10) | 0.149 (H6) – 0.581 (H10) | 0.006 (H11) – 0.110 (H10) | 0.141 (H6) – 0.575 (H10) |
+| 1 | p00 step 10 → p00 step 10 | 0.004 (H6) – 0.042 (H9) | 0.001 (H6) – 0.016 (H9) | 0.000 (H6) – 0.004 (H9) | 0.000 (H6) – 0.002 (H9) | 0.000 (H6) – 0.004 (H9) |
+| 1 | p00 step 10 → p00 step 20 | 0.434 (H4) – 0.922 (H6) | 0.331 (H4) – 0.809 (H6) | 0.175 (H4) – 0.556 (H6) | 0.016 (H7) – 0.041 (H6) | 0.173 (H4) – 0.557 (H6) |
+| 28 | p00 step 10 → p00 step 10 | 0.019 (H3) – 0.161 (H9) | 0.009 (H3) – 0.078 (H9) | 0.002 (H3) – 0.024 (H9) | 0.001 (H8) – 0.018 (H9) | 0.001 (H3) – 0.020 (H6) |
+| 28 | p00 step 10 → p00 step 20 | 0.221 (H0) – 1.194 (H3) | 0.157 (H0) – 1.033 (H3) | 0.075 (H8) – 0.688 (H3) | 0.004 (H11) – 0.067 (H3) | 0.074 (H8) – 0.685 (H3) |
+| 29 | p00 step 10 → p00 step 10 | 0.011 (H6) – 0.213 (H2) | 0.004 (H6) – 0.096 (H2) | 0.001 (H6) – 0.023 (H2) | 0.000 (H9) – 0.015 (H3) | 0.001 (H6) – 0.023 (H2) |
+| 29 | p00 step 10 → p00 step 20 | 0.307 (H9) – 1.577 (H6) | 0.204 (H9) – 1.506 (H10) | 0.109 (H9) – 0.885 (H6) | 0.000 (H9) – 0.142 (H6) | 0.109 (H9) – 0.875 (H6) |
+
+(Rows 5–12 were run at ranks 256, 512, 1024 only.)
+
+- **Held-out prompt, layer 15:** a latent fitted on p03 step 10 and applied to
+  p00 step 10 leaves 15–25% error in every head at rank 1024 (3× compression)
+  and 35–57% at rank 512. Fitted on p00 itself the same layer and step gives
+  1.6–3.0% and 5.6–9.3%. The latent does not carry over between two videos.
+- **It is V that fails, in every held-out row.** "K only" at rank 1024 is
+  0.000–0.142 across all held-out rows; "V only" is 0.064–0.875.
+- **Layers 0 and 1 are low-rank in-sample for a structural reason.** Layer 0's
+  attention input is a normalised linear image of one 64-number latent patch,
+  so its K and V lie in a subspace of about that size (in-sample error is at
+  the fp16 floor from rank 256 down — rank 64 was not run). That subspace
+  moves with the denoising step, though: the step-10 latent applied to step 20
+  leaves 15–58% at rank 1024 in layer 0.
+- By the decision rule in `RANK_SCAN_PLAN.md` task 5 (worst head under 5% on
+  a held-out prompt at ≤ 1024 of 3072), plain joint-PCA K/V latents fail at
+  the one layer where a held-out prompt could be tested, and fail the weaker
+  held-out-step test at all five probed layers.
 
 ### 3.5 Position-only logits do not reproduce attention: one-layer test
 
@@ -475,50 +548,257 @@ content×content term holds 22–66% of the logit variance and decides which
 keys win. With centers from step 5 tested on step 10 the position-only error
 is 0.729–0.886 (`figures/position-L015-calib-p03-s5-test-p03-s10.md`). So the
 large position-only share of K *energy* in §3.3 does not make these heads
-positional. Layers 0–1 and 27–29, where the weights have rank-1–2 QK forms,
-have not been tested (raw tensors were saved for layer 15 only).
+positional. The second prompt agrees: layer 15, p00 step 10, position-only
+error 0.529 (H8) – 0.899 (H2) against uniform attention 0.792 – 0.970; with the
+centers taken from p03 step 10 instead, 0.563 – 0.914
+(`figures/position-L015-calib-p0*-s10-test-p00-s10.md`).
+
+### 3.6 Edge layers: heads with a rank-1–2 QK weight form are fixed neighbour-fetch heads
+
+Same probe as §3.5 on the first two and last two layers, **p00 only**, steps
+1, 10 and 20 each separately (raw tensors exist for these layers on p00 only).
+Each cell is one head of one layer at one step: relative error of that head's
+attention output over all 10,800 tokens, every query against every key.
+Centers are from the same forward unless the row says otherwise. The first row
+of each table is from the **weights alone** (§2.1): r90 of the 128 singular
+values of that head's `(g·W_q)ᵀ(g·W_k)`.
+
+**Layer 0**
+
+| row | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| weights: r90 of the QK product form (of 128) | 74 | 2 | 81 | 83 | 2 | 2 | 12 | 36 | 79 | 74 | 67 | 1 |
+| position only, step 1 | 0.614 | 0.082 | 0.499 | 0.668 | 0.118 | 0.144 | 0.298 | 0.240 | 0.888 | 1.232 | 0.886 | 0.100 |
+| position only, step 10 | 0.311 | 0.048 | 0.325 | 0.474 | 0.062 | 0.063 | 0.121 | 0.075 | 0.576 | 0.614 | 0.786 | 0.065 |
+| position only, step 20 | 0.143 | 0.041 | 0.228 | 0.225 | 0.041 | 0.049 | 0.187 | 0.126 | 0.340 | 0.240 | 0.623 | 0.036 |
+| position only, step 20, centers from step 10 | 0.149 | 0.208 | 0.222 | 0.241 | 0.143 | 0.193 | 0.323 | 0.167 | 0.343 | 0.241 | 0.576 | 0.138 |
+| all but content×content, step 1 | 0.109 | 0.042 | 0.051 | 0.046 | 0.029 | 0.051 | 0.290 | 0.164 | 0.094 | 0.102 | 0.083 | 0.036 |
+| all but content×content, step 10 | 0.045 | 0.024 | 0.022 | 0.022 | 0.013 | 0.032 | 0.112 | 0.045 | 0.033 | 0.034 | 0.045 | 0.015 |
+| all but content×content, step 20 | 0.021 | 0.012 | 0.015 | 0.009 | 0.018 | 0.021 | 0.198 | 0.112 | 0.013 | 0.022 | 0.048 | 0.009 |
+| uniform attention, step 1 | 0.616 | 0.338 | 0.501 | 0.668 | 0.791 | 0.582 | 0.363 | 0.426 | 0.888 | 1.223 | 0.921 | 0.805 |
+| uniform attention, step 10 | 0.352 | 0.597 | 0.325 | 0.474 | 0.754 | 0.656 | 0.473 | 0.552 | 0.581 | 0.611 | 1.005 | 0.764 |
+| uniform attention, step 20 | 0.309 | 0.759 | 0.220 | 0.241 | 0.707 | 0.742 | 0.709 | 0.623 | 0.348 | 0.254 | 1.384 | 0.723 |
+| share of logit variance in content×content, step 10 | 0.002 | 0.000 | 0.007 | 0.006 | 0.000 | 0.000 | 0.001 | 0.001 | 0.007 | 0.002 | 0.000 | 0.000 |
+
+**Layer 1**
+
+| row | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| weights: r90 of the QK product form (of 128) | 52 | 49 | 38 | 47 | 33 | 73 | 70 | 59 | 56 | 28 | 63 | 58 |
+| position only, step 1 | 0.324 | 0.223 | 0.265 | 0.367 | 0.378 | 0.481 | 0.328 | 0.447 | 0.288 | 0.264 | 0.398 | 0.357 |
+| position only, step 10 | 0.241 | 0.334 | 0.219 | 0.265 | 0.200 | 0.475 | 0.404 | 0.520 | 0.439 | 0.200 | 0.399 | 0.536 |
+| position only, step 20 | 0.160 | 0.267 | 0.105 | 0.159 | 0.039 | 0.493 | 0.288 | 0.530 | 0.417 | 0.137 | 0.375 | 0.487 |
+| position only, step 20, centers from step 10 | 0.301 | 0.361 | 0.188 | 0.262 | 0.167 | 0.533 | 0.254 | 0.605 | 0.495 | 0.101 | 0.497 | 0.546 |
+| all but content×content, step 1 | 0.213 | 0.163 | 0.240 | 0.330 | 0.172 | 0.220 | 0.207 | 0.418 | 0.249 | 0.094 | 0.350 | 0.290 |
+| all but content×content, step 10 | 0.197 | 0.325 | 0.213 | 0.301 | 0.125 | 0.265 | 0.141 | 0.674 | 0.483 | 0.101 | 0.413 | 0.513 |
+| all but content×content, step 20 | 0.103 | 0.294 | 0.119 | 0.204 | 0.025 | 0.325 | 0.110 | 0.681 | 0.503 | 0.088 | 0.408 | 0.492 |
+| uniform attention, step 1 | 0.861 | 0.635 | 0.923 | 0.954 | 0.963 | 0.706 | 0.416 | 0.701 | 0.820 | 0.991 | 0.472 | 0.518 |
+| uniform attention, step 10 | 0.877 | 0.747 | 0.871 | 0.913 | 0.890 | 0.729 | 0.380 | 0.893 | 0.798 | 0.947 | 0.822 | 0.778 |
+| uniform attention, step 20 | 0.794 | 0.644 | 0.802 | 0.826 | 0.828 | 0.782 | 0.258 | 0.836 | 0.734 | 0.825 | 0.727 | 0.734 |
+| share of logit variance in content×content, step 10 | 0.008 | 0.005 | 0.005 | 0.006 | 0.004 | 0.043 | 0.049 | 0.430 | 0.024 | 0.002 | 0.139 | 0.207 |
+
+**Layer 28**
+
+| row | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| weights: r90 of the QK product form (of 128) | 1 | 28 | 68 | 60 | 59 | 73 | 29 | 64 | 1 | 77 | 58 | 1 |
+| position only, step 1 | 0.126 | 0.069 | 0.083 | 0.085 | 0.207 | 0.254 | 0.088 | 0.398 | 0.079 | 0.147 | 0.092 | 0.138 |
+| position only, step 10 | 0.111 | 0.131 | 0.285 | 0.265 | 0.516 | 0.314 | 0.138 | 0.707 | 0.136 | 0.675 | 0.234 | 0.134 |
+| position only, step 20 | 0.135 | 0.140 | 0.277 | 0.377 | 0.488 | 0.361 | 0.114 | 0.643 | 0.128 | 0.682 | 0.271 | 0.148 |
+| position only, step 20, centers from step 10 | 0.139 | 0.167 | 0.376 | 0.480 | 0.530 | 0.416 | 0.203 | 0.682 | 0.145 | 0.746 | 0.361 | 0.148 |
+| all but content×content, step 1 | 0.045 | 0.067 | 0.030 | 0.033 | 0.091 | 0.174 | 0.108 | 0.114 | 0.057 | 0.140 | 0.394 | 0.113 |
+| all but content×content, step 10 | 0.082 | 0.088 | 0.285 | 0.238 | 0.368 | 0.356 | 0.148 | 0.373 | 0.109 | 0.912 | 0.518 | 0.144 |
+| all but content×content, step 20 | 0.120 | 0.096 | 0.259 | 0.375 | 0.403 | 0.411 | 0.147 | 0.401 | 0.117 | 0.875 | 0.511 | 0.123 |
+| uniform attention, step 1 | 0.650 | 0.491 | 0.297 | 0.082 | 0.197 | 0.375 | 0.498 | 0.390 | 0.398 | 0.275 | 0.456 | 0.509 |
+| uniform attention, step 10 | 0.844 | 0.797 | 0.757 | 0.316 | 0.600 | 0.686 | 0.792 | 0.764 | 0.858 | 0.935 | 0.763 | 0.885 |
+| uniform attention, step 20 | 0.875 | 0.807 | 0.768 | 0.537 | 0.590 | 0.739 | 0.827 | 0.729 | 0.892 | 0.952 | 0.810 | 0.911 |
+| share of logit variance in content×content, step 10 | 0.001 | 0.002 | 0.037 | 0.376 | 0.124 | 0.046 | 0.003 | 0.057 | 0.000 | 0.079 | 0.028 | 0.000 |
+
+**Layer 29**
+
+| row | H0 | H1 | H2 | H3 | H4 | H5 | H6 | H7 | H8 | H9 | H10 | H11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| weights: r90 of the QK product form (of 128) | 2 | 71 | 3 | 80 | 53 | 29 | 62 | 67 | 48 | 1 | 68 | 34 |
+| position only, step 1 | 0.167 | 0.082 | 0.116 | 0.095 | 0.274 | 0.093 | 0.135 | 0.122 | 0.045 | 0.033 | 0.509 | 0.079 |
+| position only, step 10 | 0.214 | 0.230 | 0.163 | 0.555 | 0.180 | 0.211 | 0.129 | 0.317 | 0.425 | 0.001 | 0.170 | 0.148 |
+| position only, step 20 | 0.203 | 0.472 | 0.166 | 0.860 | 0.251 | 0.215 | 0.340 | 0.572 | 0.441 | 0.008 | 0.320 | 0.184 |
+| position only, step 20, centers from step 10 | 0.281 | 0.595 | 0.234 | 0.908 | 0.360 | 0.526 | 0.547 | 0.740 | 0.627 | 0.001 | 0.443 | 0.200 |
+| all but content×content, step 1 | 0.177 | 0.080 | 0.174 | 0.040 | 0.110 | 0.032 | 0.039 | 0.099 | 0.029 | 0.412 | 0.025 | 0.132 |
+| all but content×content, step 10 | 0.191 | 0.216 | 0.200 | 0.528 | 0.163 | 0.127 | 0.086 | 0.331 | 0.411 | 0.143 | 0.133 | 0.294 |
+| all but content×content, step 20 | 0.204 | 0.442 | 0.197 | 0.847 | 0.191 | 0.142 | 0.308 | 0.611 | 0.424 | 0.094 | 0.294 | 0.313 |
+| uniform attention, step 1 | 0.411 | 0.122 | 0.447 | 0.181 | 0.429 | 0.327 | 0.135 | 0.159 | 0.094 | 0.513 | 0.513 | 0.314 |
+| uniform attention, step 10 | 0.882 | 0.377 | 0.886 | 0.649 | 0.771 | 0.826 | 0.308 | 0.384 | 0.669 | 0.889 | 0.251 | 0.871 |
+| uniform attention, step 20 | 0.944 | 0.731 | 0.945 | 0.936 | 0.831 | 0.911 | 0.639 | 0.800 | 0.796 | 0.939 | 0.537 | 0.929 |
+| share of logit variance in content×content, step 10 | 0.002 | 0.137 | 0.004 | 0.265 | 0.005 | 0.005 | 0.051 | 0.340 | 0.141 | 0.000 | 0.123 | 0.005 |
+
+Reading the four tables (p00, each step separately):
+
+- **The weights predict it.** Heads whose QK product form has r90 ≤ 3 in the
+  weights are where position-only logits come closest to the real output:
+  layer 0 H1/H4/H5/H11 (0.036–0.065 at steps 10 and 20, 0.082–0.144 at step
+  1), layer 28 H0/H8/H11 (0.079–0.148 over the three steps), layer 29 H9
+  (0.001–0.033) and H0/H2 (0.116–0.214). The converse does not hold: layer 28
+  H1 and H6 (weights r90 28 and 29) are as close (0.069–0.140).
+- **Layer 0 has no query×key content interaction.** The content×content term
+  holds ≤ 0.7% of the logit variance in every layer-0 head at step 10, and
+  dropping it leaves 0.013–0.112 output error (0.009–0.198 at step 20,
+  0.029–0.290 at step 1). In H2, H3, H8, H9 position-only is no better than
+  uniform attention, but position + key content gives 0.022–0.035
+  (`figures/position-L000-*.md`): those heads pick keys by key content alone.
+- **Layer 1 is not positional:** 0.200–0.536 at steps 1 and 10; one
+  head-step under 0.10 (H4 at step 20, 0.039).
+- **The kernels carry across steps in layers 28–29, not in layer 0.** With
+  step-10 centers used at step 20: layer 28 H0/H8/H11 0.139/0.145/0.148
+  (own centers 0.135/0.128/0.148), layer 29 H9 0.001 (0.008); layer 0
+  H1/H4/H5/H11 0.208/0.143/0.193/0.138 against 0.041/0.041/0.049/0.036.
+
+**What these heads do** (`scripts/rank_kernel_probe.py`; p00; one head, one
+step per row; the full 10,800 × 10,800 attention matrix of that head; counts
+are query tokens, nothing is averaged over queries; errors are
+‖ẑ − z‖_F / ‖z‖_F over the stated set of queries):
+
+Three heads are exact one-token shifts:
+
+| layer, head | step | strongest key's modal offset (dt, dh, dw) | queries with that neighbour | of those, it is the strongest key | of those, weight ≥ 0.9 | smallest weight on it | error of a hard gather of V at that offset | position-only error, same queries | position-only error, queries without the neighbour |
+|---|---|---|---|---|---|---|---|---|---|
+| L28 H8 | 1 | (0, -1, 0): token above, same frame | 10440 | 10440 | 10440 | 1.000 | 0.0000 | 0.0000 | 0.5525 |
+| L28 H8 | 10 | (0, -1, 0): token above, same frame | 10440 | 10440 | 10440 | 0.997 | 0.0000 | 0.0000 | 1.5110 |
+| L28 H8 | 20 | (0, -1, 0): token above, same frame | 10440 | 10440 | 10440 | 0.989 | 0.0003 | 0.0003 | 1.6453 |
+| L28 H11 | 1 | (0, 1, 0): token below, same frame | 10440 | 10440 | 10440 | 0.933 | 0.0006 | 0.0006 | 0.9848 |
+| L28 H11 | 10 | (0, 1, 0): token below, same frame | 10440 | 10440 | 10440 | 0.997 | 0.0000 | 0.0000 | 1.7305 |
+| L28 H11 | 20 | (0, 1, 0): token below, same frame | 10440 | 10440 | 10440 | 1.000 | 0.0000 | 0.0000 | 2.1294 |
+| L29 H9 | 1 | (-1, 0, 0): same site, previous frame | 9900 | 9862 | 9776 | 0.501 | 0.0336 | 0.0336 | 0.0228 |
+| L29 H9 | 10 | (-1, 0, 0): same site, previous frame | 9900 | 9900 | 9900 | 0.999 | 0.0000 | 0.0000 | 0.0035 |
+| L29 H9 | 20 | (-1, 0, 0): same site, previous frame | 9900 | 9900 | 9900 | 0.992 | 0.0002 | 0.0003 | 0.0349 |
+
+- **Layer 28 H8 copies the token directly above; H11 the token directly
+  below; layer 29 H9 the same site one frame earlier.** For every query that
+  has such a neighbour it is the strongest key, with weight ≥ 0.989 at steps
+  10 and 20, and replacing the whole head by a gather of V at that offset
+  changes its output by ≤ 0.0003 (≤ 0.034 at step 1, where H9 is softer).
+- The 0.08–0.15 position-only error of H8 and H11 in the tables above comes
+  entirely from the 360 edge-row queries that have no such neighbour
+  (0.55–2.13 there, ≤ 0.0006 elsewhere). What those queries attend to is
+  content-dependent and not explained here.
+
+Softer heads of the same kind: the strongest key is one fixed neighbour for
+most or all queries, but with weight well below 1 in most cells, so neither a
+hard gather nor the position-only kernel is exact (errors 0.04–0.55; compare
+the two error columns per row):
+
+| layer, head | step | strongest key's modal offset (dt, dh, dw) | queries with that neighbour | of those, it is the strongest key | of those, weight ≥ 0.9 | smallest weight on it | error of a hard gather of V at that offset | position-only error, same queries | position-only error, queries without the neighbour |
+|---|---|---|---|---|---|---|---|---|---|
+| L28 H0 | 1 | (-2, 0, 0): same site, two frames back | 9000 | 9000 | 0 | 0.180 | 0.2412 | 0.0495 | 0.2585 |
+| L28 H0 | 10 | (-2, 0, 0): same site, two frames back | 9000 | 9000 | 0 | 0.493 | 0.2221 | 0.0512 | 0.3168 |
+| L28 H0 | 20 | (-2, 0, 0): same site, two frames back | 9000 | 9000 | 0 | 0.542 | 0.2335 | 0.0385 | 0.4239 |
+| L28 H6 | 1 | (0, 0, -1): left neighbour, same frame | 10440 | 10439 | 0 | 0.131 | 0.5520 | 0.0713 | 0.3235 |
+| L28 H6 | 10 | (0, 0, -1): left neighbour, same frame | 10440 | 10440 | 1 | 0.436 | 0.1816 | 0.1177 | 0.5628 |
+| L28 H6 | 20 | (0, 0, -1): left neighbour, same frame | 10440 | 10440 | 143 | 0.594 | 0.1760 | 0.0905 | 0.5578 |
+| L28 H1 | 1 | (-1, 0, -1): left neighbour, previous frame | 9570 | 9189 | 0 | 0.088 | 0.4061 | 0.0652 | 0.0949 |
+| L28 H1 | 10 | (-1, 0, 0): same site, previous frame | 9900 | 8679 | 0 | 0.227 | 0.4544 | 0.1299 | 0.1399 |
+| L28 H1 | 20 | (-1, 0, 0): same site, previous frame | 9900 | 8696 | 0 | 0.169 | 0.5412 | 0.1391 | 0.1521 |
+| L29 H0 | 1 | (0, 0, 1): right neighbour, same frame | 10440 | 10440 | 0 | 0.206 | 0.2081 | 0.0595 | 1.4538 |
+| L29 H0 | 10 | (0, 0, 1): right neighbour, same frame | 10440 | 10440 | 162 | 0.580 | 0.0863 | 0.1237 | 3.8889 |
+| L29 H0 | 20 | (0, 0, 1): right neighbour, same frame | 10440 | 10440 | 9654 | 0.831 | 0.0494 | 0.1160 | 4.1620 |
+| L29 H2 | 1 | (0, 1, 0): token below, same frame | 10440 | 10440 | 0 | 0.263 | 0.2554 | 0.0571 | 0.8377 |
+| L29 H2 | 10 | (0, 1, 0): token below, same frame | 10440 | 10440 | 27 | 0.639 | 0.1175 | 0.1050 | 1.8547 |
+| L29 H2 | 20 | (0, 1, 0): token below, same frame | 10440 | 10440 | 3332 | 0.734 | 0.0964 | 0.0973 | 2.2673 |
+
+Layer 0's low-rank heads are fixed local blurs rather than shifts. Keys
+effectively attended per query, exp(row entropy), min / median / max over the
+10,800 queries at step 10: H1 21 / 88 / 144, H4 4 / 15 / 24, H5 12 / 45 / 70, H11 4 / 11 / 21, H7 235 / 667 / 1118. A hard gather fails there (error
+0.85–3.13) while position-only logits give 0.046–0.074
+(`figures/kernel-L000-p00-s10.md`).
+
+Scope: p00 only, conditional branch, layers 0, 1, 28, 29 only. The weight scan
+lists further heads with a QK r90 ≤ 8 that were not probed (layer 2 H3,
+layer 27 H11); layers 2–27 other than 15 have no raw tensors.
+
+### 3.7 Second prompt: p00 next to p03
+
+Whole-scan numbers for the two prompts at the three steps both have. Each
+column is one prompt at one step, all 30 layers / 360 heads of that forward;
+nothing is pooled across the two prompts. Full tables:
+`figures/acts-p00-tables.md`, `figures/acts-p03-tables.md`.
+
+| measure (centered, all 10,800 tokens) | p03 step 1 | p00 step 1 | p03 step 10 | p00 step 10 | p03 step 20 | p00 step 20 |
+|---|---|---|---|---|---|---|
+| attention input x: largest layer r90 (of 1536) | 350 (L18) | 342 (L7) | 433 (L22) | 526 (L22) | 438 (L24) | 412 (L23) |
+| joint [K ; V] pre-RoPE: largest layer r90 (of 3072) | 177 (L21) | 170 (L5) | 210 (L21) | 285 (L21) | 213 (L24) | 223 (L21) |
+| same, largest layer r99 | 696 | 694 | 745 | 850 | 732 | 765 |
+| head outputs z: largest layer r90 (of 1536) | 161 (L2) | 156 (L2) | 203 (L24) | 375 (L24) | 244 (L24) | 315 (L24) |
+| heads (of 360) with V r90 ≤ 64 of 128 | 266 | 277 | 137 | 86 | 136 | 97 |
+| heads with K pre-RoPE r90 ≤ 64 | 348 | 349 | 359 | 345 | 354 | 350 |
+| heads with output z r90 ≤ 64 | 360 | 360 | 352 | 313 | 331 | 310 |
+| K post-RoPE across heads, cells with r90 ≤ 4 of 24, high third (t / h / w; of 240 / 210 / 210) | 85 / 128 / 124 | 95 / 131 / 137 | 79 / 120 / 99 | 69 / 126 / 128 | 89 / 152 / 126 | 82 / 153 / 153 |
+| same, all middle and low thirds together (of 1260) | 0 | 0 | 0 | 0 | 34 | 6 |
+
+- **The frequency-band result reproduces.** On p00 the post-RoPE cross-head
+  collapse is again confined to the high-frequency third at steps 1 and 10 (0
+  of 1260 middle/low cells) and almost confined at step 20 (6).
+- **Step 1 is nearly prompt-independent** (pure-noise latent; only the text
+  differs): 177 vs 170, 266 vs 277, 348 vs 349.
+- **Mid-trajectory rank depends on the video.** At step 10, p00 needs up to
+  285 directions for a layer's joint [K ; V] against 210 for p03, its head
+  outputs up to 375 against 203, and only 86 heads keep V within 64 dims
+  against 137. K is the stable part (345 vs 359 heads); V and the outputs are
+  what move. This matches §3.4, where V is what fails to transfer.
 
 ## 4. Reading across weights and activations
 
 What the scan supports so far (weights: all layers and heads; activations:
-one prompt, five steps of its trajectory, conditional branch):
+two prompts, five and three steps of their trajectories, conditional branch;
+probes: the layers listed in §3):
 
 1. **Individual weight matrices are high-rank at every granularity** except a
    few single-coordinate spike heads in layers 28–29. Stacking K and V does
    not help. This matches the "ranks are very high" reports.
-2. **The frequency suspicion holds, in a specific form.** In the weights,
-   high-frequency pairs are the ones whose two rows are near-parallel and
-   whose Q/K product is near rank 1, and the high third's QK form is low-rank
-   in 47–115 heads against 2–3 for the other thirds. In the activations, the
-   high-frequency pairs are where almost all energy sits in the token mean,
-   which RoPE converts into a 2–4-dimensional positional pattern shared by a
-   layer's 12 heads.
+2. **The frequency suspicion holds, in a specific form, on both prompts.** In
+   the weights, high-frequency pairs are the ones whose two rows are
+   near-parallel and whose Q/K product is near rank 1, and the high third's QK
+   form is low-rank in 47–115 heads against 2–3 for the other thirds. In the
+   activations, the high-frequency pairs are where almost all energy sits in
+   the token mean, which RoPE converts into a 2–4-dimensional positional
+   pattern shared by a layer's 12 heads.
 3. **The activation is far more compressible than the weight in energy terms,
-   but §3.4 shows that energy is a poor guide.** The joint
-   K+V activation of a layer reached 90% of its centered energy with ≤ 177 of
-   3072 directions at step 1 and ≤ 213 at every later captured step.
+   but that does not make a usable K/V latent.** A layer's joint K+V reached
+   90% of its centered energy with ≤ 213 (p03) or ≤ 285 (p00) of 3072
+   directions at every captured step, yet a PCA latent fitted on one video
+   leaves 15–25% attention-output error on another at 3× compression
+   (layer 15, §3.4), and V is the part that does not transfer.
+4. **The low-rank QK heads of the weight scan are real, content-free
+   operators.** In the last two layers, heads with a rank-1 QK weight form
+   copy one fixed neighbour (the token above, the token below, the same site
+   one frame earlier) at every captured step of p00; layer 0's low-rank heads
+   are fixed local blurs. Mid-network (layer 15) no head is positional
+   (§3.5–§3.6).
 
 What it does not establish:
 
-- Anything about other prompts or the unconditional branch (a second prompt,
-  p00, is being captured).
-- That truncating to r90 or r99 preserves attention outputs or video quality.
-  The one-layer test in §3.4 says it does not for a plain PCA latent.
-  Energy fractions of Q/K are not logit or softmax errors; the earlier
-  center-replacement benchmark (`handoff.md` §11) showed that an approximation
-  which looks good on a concentration metric can still wreck generation.
+- Anything about prompts p01/p02 or the unconditional branch. The edge-layer
+  probes (§3.6) are one prompt (p00); a p03 capture of the same layers is running as a cross-prompt check.
+- That any of this survives in generation. Every test here is one layer's
+  attention output with everything else exact; errors compound over 30 layers
+  and 20 steps, and the earlier center-replacement benchmark (`handoff.md`
+  §11) showed that a good-looking one-layer metric can still wreck a video.
+- A usable compression. Plain PCA latents fail the held-out tests (§3.4). An
+  output-aware or trained latent is untested here; VideoMLA trains one for
+  this model.
+- A speed-up from the fixed-offset heads: they are a handful of the 360 heads
+  (three exact, four softer in the two layers probed), well under 2% of
+  self-attention compute. Layers 2–27 other than 15 have not been probed.
 - A split of the *content* by frequency band: the band result above is mostly
-  about the position-only term. Whether the token-specific remainder is more
-  compressible in some bands needs the centered, band-restricted spectra read
-  for later steps (`figures/acts-*-thirds-k.png` is the pre-RoPE version).
+  about the position-only term.
 
-Suggested next measurements, in order of value for the MLA idea: (a) the same
-tables on the four archive prompts via
-`scripts/rank_activations.py` (Q/K only, minutes, no forward); (b) the rank of
-the *content* part with the center removed, per band and jointly for K+V,
-across steps; (c) an activation-weighted factorization of `[W_k ; W_v]`
-(SVD of W·Σ_x^{1/2} with Σ_x from `x`) with the attention-output error
-measured directly, since that is the quantity MLA conversion papers optimize.
+Suggested next measurements, in order of value: (a) run `rank_position_probe`
+and `rank_kernel_probe` on every layer (needs raw tensors for all 30 layers;
+one GPU capture) to count positional heads across the whole network and on
+all four prompts; (b) only if (a) finds many: replace them by a gather /
+separable kernel in a real generation run and compare videos; (c) for
+compression, fit the latent to the attention output rather than to K/V energy
+(or read VideoMLA's trained result first) — the plain-PCA route is closed by
+§3.4; (d) the same tables on the four archive prompts via
+`scripts/rank_activations.py` (Q/K only, minutes, no forward).
 
 Prior work on these observations, including a trained MLA for this same model
 (VideoMLA), is summarised in [`RELATED-WORK.md`](RELATED-WORK.md). The ordered
@@ -537,6 +817,14 @@ python scripts/rank_capture.py encode --prompts p03
 python scripts/rank_capture.py run --prompts p03 --steps 1 5 10 15 20   # add --device cuda --dtype bfloat16 on a GPU
 python scripts/rank_report.py acts --prompt p03 --step 20
 python scripts/rank_report.py steps --prompt p03 --steps 1 5 10 15 20
+python scripts/rank_report.py tables --prompt p03 --steps 1 5 10 15 20
+
+# probes on raw tensors (capture with --save-raw <layers> first); one layer per call
+python scripts/rank_capture.py run --prompts p00 --steps 1 10 20 --save-raw 0 1 15 28 29
+python scripts/rank_center_probe.py --prompt p00 --step 10 --layer 28
+python scripts/rank_truncation_probe.py --calib p03:10 --test p00:10 --layer 15
+python scripts/rank_position_probe.py --calib p00:10 --test p00:10 --layer 28
+python scripts/rank_kernel_probe.py --spec p00:10 --layer 28 --heads 0 8 11
 
 # activations from the existing full-sweep archive (Q/K only, no forward)
 python scripts/rank_activations.py --archive out/full-sweep-wan-20261101 --prompts p00 p01 p02 p03 --steps 1 10 20
