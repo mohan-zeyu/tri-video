@@ -91,6 +91,7 @@ def main():
     parser.add_argument("--means-pairs", type=int, default=42, help="'split' variant: pairs replaced by constants per cell; the other 64-N pairs become NoPE")
     parser.add_argument("--content-pairs", type=int, default=32, help="'wide' variant: highest-damage pairs kept as the unrotated content channel")
     parser.add_argument("--spec", help="selection spec (JSON file or inline JSON) written as variant 'policy'")
+    parser.add_argument("--score-shares", help="per-cell teacher attention-score shares (own_share [L,S,B,H,64]) for criterion attn_own_share")
     parser.add_argument("--bypass", help="bypass rules (JSON file or inline JSON) for the static exports, e.g. '{\"layers\": [0], \"steps\": [0]}'")
     parser.add_argument("--exempt-layer0", action="store_true", default=True)
     parser.add_argument("--include-layer0", action="store_true")
@@ -107,6 +108,8 @@ def main():
     means = {s: torch.stack([r[f"mean_{s}"] for r in records]).double() for s in ("q", "k")}      # [P, L, S, B, H, 128]
     energy = {s: torch.stack([r[f"energy_{s}"] for r in records]).double() for s in ("q", "k")}   # [P, L, S, B, H, 64]
     stats = PooledStatistics(means, energy)
+    if args.score_shares:
+        stats.attn_own_share = torch.load(args.score_shares, map_location="cpu")["own_share"].double()
     P, (L, S, B, H) = stats.P, stats.shape
     damage_pooled = {s: stats.side_score(s, "damage") for s in ("q", "k")}
     k = args.pairs
@@ -124,7 +127,7 @@ def main():
     if args.spec:
         specs["policy"] = normalize_spec(json.loads(Path(args.spec).read_text()) if Path(args.spec).exists() else json.loads(args.spec))
     built = {name: build_selection(stats, spec) for name, spec in specs.items()}
-    variants = {name: {"mask_q": b["mask_q"], "mask_k": b["mask_k"], "mask_nope": b["mask_nope"], "wide": b["wide"],
+    variants = {name: {"mask_q": b["mask_q"], "mask_k": b["mask_k"], "mask_nope": b["mask_nope"], "mask_zero": b["mask_zero"], "wide": b["wide"],
                        "spec": b["spec"], "spec_hash": spec_hash(b["spec"]), "description": describe(b["spec"])}
                 for name, b in built.items()}
     shared = variants["shared"]["mask_q"]
@@ -135,6 +138,7 @@ def main():
               "variants": {n: {"description": v["description"], "spec_hash": v["spec_hash"], "spec": v["spec"],
                                "mean_pairs_per_cell_q": float(v["mask_q"].sum(-1).double().mean()), "mean_pairs_per_cell_k": float(v["mask_k"].sum(-1).double().mean()),
                                "nope_pairs_per_cell": float(v["mask_nope"].sum(-1).double().mean()), "wide": v["wide"],
+                               "zero_pairs_per_cell": float(v["mask_zero"].sum(-1).double().mean()),
                                "composition_mean_q": composition(v["mask_q"]), "composition_nope": composition(v["mask_nope"]),
                                "shared_pairs_in_mean_q": float((v["mask_q"] & shared).sum(-1).double().mean()),
                                "fixed_high_in_mean_q_fraction": float((v["mask_q"] & fixed).sum() / fixed.sum()),

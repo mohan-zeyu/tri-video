@@ -87,6 +87,7 @@ class LearnedCenter(nn.Module):
         default = pair_mask_to_dims(high_pair_mask()).expand(shape).clone()
         mask_q, mask_k = default, default.clone()
         mask_nope = torch.zeros(shape, dtype=torch.bool)
+        mask_zero = torch.zeros(shape, dtype=torch.bool)
         if wide is None:
             wide = bool(selection.get("wide", False)) if selection is not None else False
         if selection is not None:
@@ -95,9 +96,13 @@ class LearnedCenter(nn.Module):
                 mask_nope = self._coerce_mask(selection["mask_nope"], shape)
                 if not wide and bool((mask_nope & (mask_q | mask_k)).any()):
                     raise ValueError("a NoPE pair cannot also be a replaced pair")
+            if selection.get("mask_zero") is not None:      # zero pairs: replaced on both sides, constant fixed at 0
+                mask_zero = self._coerce_mask(selection["mask_zero"], shape)
+                mask_q, mask_k = mask_q | mask_zero, mask_k | mask_zero
         self.register_buffer("mask_q", mask_q)
         self.register_buffer("mask_k", mask_k)
         self.register_buffer("mask_nope", mask_nope)
+        self.register_buffer("mask_zero", mask_zero)
         self.register_buffer("wide", torch.tensor(bool(wide)))
         if wide:
             counts = mask_nope[..., 0::2].sum(-1)
@@ -273,6 +278,8 @@ class LearnedCenter(nn.Module):
         if self.mode == "mean":
             mu = self.mu_q if side == "q" else self.mu_k
             values = mu[layer][step, branch].to(x.dtype)                 # [B, heads, 128]
+            if self.has_zero:
+                values = values.masked_fill(self.mask_zero[layer][step, branch], 0)
         elif self.mode in ("delete", "narrow"):
             values = torch.zeros(batch, self.heads, self.head_dim, dtype=x.dtype, device=x.device)
         else:
@@ -319,6 +326,10 @@ class LearnedCenter(nn.Module):
                 self.wrapped.append((attn, original))
         self.handles.append(transformer.register_forward_pre_hook(self._transformer_pre_hook, with_kwargs=True))
         return self
+
+    @property
+    def has_zero(self):
+        return bool(self.mask_zero.any())
 
     @property
     def uses_nope(self):
@@ -382,6 +393,7 @@ class LearnedCenter(nn.Module):
                 param[..., self.high_dims] = value
             else:
                 raise ValueError(f"{name} shape {tuple(value.shape)} incompatible with {tuple(param.shape)}")
+            param.masked_fill_(self.mask_zero, 0)
 
     def load_state_dict(self, *args, **kwargs):
         result = super().load_state_dict(*args, **kwargs)
@@ -404,6 +416,8 @@ class LearnedCenter(nn.Module):
                 state_dict[key] = pair_mask_to_dims(high_pair_mask()).expand(self.mu_q.shape).clone()
         if prefix + "mask_nope" not in state_dict:
             state_dict[prefix + "mask_nope"] = torch.zeros(self.mu_q.shape, dtype=torch.bool)
+        if prefix + "mask_zero" not in state_dict:
+            state_dict[prefix + "mask_zero"] = torch.zeros(self.mu_q.shape, dtype=torch.bool)
         if prefix + "wide" not in state_dict:
             state_dict[prefix + "wide"] = torch.tensor(False)
         if prefix + "content_index" not in state_dict:
