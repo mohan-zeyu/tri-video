@@ -11,6 +11,7 @@ criterion  per-side score of a pair (lower = safer to replace by its mean):
     error_normalized  mean_p err_pool_x,f / mean_p E_p||x_f||^2               (= 1 - RMS-MRL^2: pure concentration, energy ignored)
     energy            mean_p E_p||x_f||^2  x  mean_p E_p||partner_f||^2       (zero-replacement damage)
     fixed_high        0 on the 22 high-frequency pairs (t 0-7, h 22-28, w 43-49), 1 elsewhere (the original fixed third)
+    fixed_low         0 on the 22 low-frequency pairs (t 14-21, h 36-42, w 57-63), 1 elsewhere (the last third of each axis)
     all               0 everywhere (used with "pairs": 64)
 combine    shared   one set for Q and K from score_q + score_k        separate  each side ranks its own score
 pool       axes summed before ranking: any of "steps", "branches", "heads" (the chosen set is then the same across them)
@@ -36,7 +37,9 @@ from center_replacement import HIGH_PAIRS
 
 PAIRS = 64
 AXES = {"steps": 1, "branches": 2, "heads": 3}
-CRITERIA = ("damage", "error", "error_normalized", "energy", "fixed_high", "all")
+CRITERIA = ("damage", "error", "error_normalized", "energy", "fixed_high", "fixed_low", "all")
+# Within each rotary axis (t 0-21, h 22-42, w 43-63) the pair index runs from high to low frequency.
+LOW_PAIRS = tuple(range(14, 22)) + tuple(range(36, 43)) + tuple(range(57, 64))
 ROLES = ("mean", "content_nope")
 
 PRESETS = {
@@ -66,6 +69,12 @@ def lowest_k_mask(score, k, largest=False):
 def high_pair_mask():
     mask = torch.zeros(PAIRS, dtype=torch.bool)
     mask[list(HIGH_PAIRS)] = True
+    return mask
+
+
+def low_pair_mask():
+    mask = torch.zeros(PAIRS, dtype=torch.bool)
+    mask[list(LOW_PAIRS)] = True
     return mask
 
 
@@ -102,6 +111,9 @@ class PooledStatistics:
             return self.pooled_energy[side] * self.pooled_energy[partner]
         if criterion == "fixed_high":
             base = (~high_pair_mask()).double() + torch.arange(PAIRS, dtype=torch.float64) * 1e-6     # HIGH first, then by index
+            return base.expand(*self.shape, PAIRS).clone()
+        if criterion == "fixed_low":
+            base = (~low_pair_mask()).double() + torch.arange(PAIRS, dtype=torch.float64) * 1e-6      # LOW first, then by index
             return base.expand(*self.shape, PAIRS).clone()
         if criterion == "all":
             return torch.zeros(*self.shape, PAIRS, dtype=torch.float64)
