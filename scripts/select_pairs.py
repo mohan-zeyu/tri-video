@@ -187,7 +187,9 @@ def main():
                       "scope": "per cell; content = the highest-damage pairs by damage_q + damage_k; means cover all 64 pairs"}
     if "policy" in variants:
         pol = variants["policy"]
+        # cross-prompt stability is defined for a fixed-count first policy only (not for threshold policies)
         first = next((p for p in pol["spec"]["policies"] if "complement_of" not in p), None)
+        first = first if first is not None and "pairs" in first else None
         report["policy"] = {"description": pol["description"], "spec": pol["spec"], "spec_hash": pol["spec_hash"],
                             "mean_pairs_in_common_with_shared_per_cell": float((pol["mask_q"] & shared).sum(-1).double().mean()),
                             "mean_pairs_in_common_with_fixed_high_per_cell": float((pol["mask_q"] & fixed).sum(-1).double().mean()),
