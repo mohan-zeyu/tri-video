@@ -266,7 +266,10 @@ def describe(spec):
             parts.append(f"complement of {p['complement_of']} -> {p['role']}")
         else:
             pool = f", pooled over {'/'.join(p['pool'])}" if p["pool"] else ""
-            parts.append(f"{p['pairs']} {p['rank']} by {p['criterion']} ({p['combine']}{pool}) -> {p['role']}")
+            size = (f"{'>=' if p['rank'] == 'highest' else '<='} {p['threshold']:g}" if "threshold" in p
+                    else f"{p['pairs']} {p['rank']}")
+            among = " among unassigned" if p.get("among") == "unassigned" else ""
+            parts.append(f"{size} by {p['criterion']} ({p['combine']}{pool}{among}) -> {p['role']}")
     return ("widened head; " if spec["wide"] else "") + "; ".join(parts)
 
 
