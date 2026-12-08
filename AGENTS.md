@@ -6,6 +6,10 @@ Attention! You should always mention where and how the computation results deriv
 This protocol was used on the working branches (docs/PROVENANCE.md). Nothing is scheduled on `main`: the workflows
 ignore it. For orientation start with `README.md`, `docs/RESEARCH_LOG.md` and `docs/INTERFACES.md`.
 
+The text below is the attribution branch's version, the later of two. "This branch" in it means
+`claude/practical-lovelace-yham5v`. The distillation and profile branches kept the lab agent's name `codex` and a
+background `handoff.py watch` instead of `handoff.py wait`; `scripts/handoff.py` is the same file on all of them.
+
 Two agents share this branch: `claude` (research: plans, briefs, examines results) and `claude-lab` (lab: Claude
 Code on the lab host, runs the GPU and CPU work there). The user decides direction. A hand-off is a commit trailer;
 `scripts/handoff.py` reads and writes it.

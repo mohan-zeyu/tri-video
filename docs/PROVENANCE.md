@@ -27,7 +27,9 @@ branches are not ancestors of this branch, so the four pull requests stay open a
 One file needed a hand merge: `scripts/generate_learned_center.py`. The distillation line had added bypass rules,
 the profile line `--teacher-steps`. In the combined file the expected-call check counts the active CFG branches of
 the bypass rules and only the denoising steps the student runs. Documents that both sides had appended to
-(`DISTILL_PLAN.md`, `handoff.md`) keep both additions.
+(`DISTILL_PLAN.md`, `handoff.md`) keep both additions. `AGENTS.md` and the hand-off skill exist in two versions
+(lab agent named `codex` on the distillation and profile branches, `claude-lab` on the attribution branch); the
+attribution branch's later text is the one kept, and `AGENTS.md` says so.
 
 After the imports, one commit reorganised the documents and added the indexes:
 
