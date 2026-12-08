@@ -1,0 +1,45 @@
+{
+  "variant": "policy",
+  "selection_spec": {
+    "policies": [
+      {
+        "criterion": "damage",
+        "combine": "shared",
+        "pairs": 16,
+        "rank": "lowest",
+        "role": "mean",
+        "pool": []
+      }
+    ],
+    "wide": false
+  },
+  "selection_hash": "88420eb303bd0b6d",
+  "bypass": {
+    "layers": [],
+    "steps": [],
+    "branches": [],
+    "heads": [],
+    "tokens": null
+  },
+  "center_sha256": "3f95bf0fbfa81dc01bf3d4ba97a81e4b4dbb8513e4f53a2d7b7b28fa7b773b1a",
+  "exempt": {
+    "layers": [],
+    "steps": []
+  },
+  "selection": {
+    "pairs_per_cell_q": 16.0,
+    "pairs_per_cell_k": 16.0,
+    "q_k_intersection_mean": 16.0,
+    "nope_pairs_per_cell": 0.0,
+    "wide_head": false
+  },
+  "calls": {
+    "intervention_calls": 2400,
+    "nope_calls": 0
+  },
+  "layers_active": 30,
+  "steps_active": 20,
+  "branches_active": 2,
+  "complete_resume_step": 2500,
+  "scope": "Final EMA learned_center.pt, all layer-step-branch-head cells; masks over the 64 rotary pairs per head."
+}

@@ -1,0 +1,1 @@
+{"policies": [{"criterion": "attn_own_share", "combine": "shared", "threshold": 0.0001, "role": "zero"}, {"criterion": "fixed_low", "combine": "shared", "threshold": 0.5, "role": "content_nope", "among": "unassigned"}, {"criterion": "damage_rel", "combine": "shared", "threshold": 0.001, "role": "mean", "among": "unassigned"}], "wide": false}
