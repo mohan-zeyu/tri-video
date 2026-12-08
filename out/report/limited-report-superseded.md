@@ -3,7 +3,7 @@
 > **Correction:** the older Wan trajectory measurements below came from the
 > unconditional CFG pass, despite their conditional-branch label. Their
 > prompt-conditioned interpretation is superseded by the complete verified
-> sweep described in [FULL_SWEEP_PLAN.md](FULL_SWEEP_PLAN.md). This correction
+> sweep described in [FULL_SWEEP_PLAN.md](../../docs/plans/FULL_SWEEP_PLAN.md). This correction
 > does not change the separate synthetic-input geometry captures.
 
 *A focused reproduction of TriAttention's geometric observations · 1 November 2026*
@@ -18,7 +18,7 @@ For each 2D pair f, R_f = ||E[x_f]|| / E[||x_f||], computed across tokens. We se
 
 ## 2. Q/K concentration
 
-![Wan geometry](out/report/figure-1-wan-geometry.png)
+![Wan geometry](figure-1-wan-geometry.png)
 
 Figure 1. Wan Q/K geometry, following the subjects of TriAttention Figure 2. (A-B) Fresh, position-matched samples at layer 0, head 0, band 4; the same 512 tokens and common norm scale are used before/after rotation. One zero-text input, not multiple contexts. (C) Dominant-band MRL across all 360 heads from stored subsamples. (D) Mean measured and center-predicted logits along the t axis, holding other coordinates fixed; 16 deterministic query lines, including self. Shading is +/-1 standard deviation of measured logits across lines; r is the mean per-line Pearson correlation.
 
@@ -32,7 +32,7 @@ Figure 1. Wan Q/K geometry, following the subjects of TriAttention Figure 2. (A-
 
 Both Q and K concentrate strongly in dominant bands, while all-pair averages are lower. This is a band-selective property, not uniform concentration in every 2D subspace. RoPE reduces whole-vector query MRL from 0.857 to 0.631 in Wan and from 0.810 to 0.204 in LTX. Cog also concentrates without RoPE, so these observations do not show that RoPE causes concentration.
 
-![LTX geometry](out/report/figure-2-ltx-geometry.png)
+![LTX geometry](figure-2-ltx-geometry.png)
 
 Figure 2. LTX uses the same A-D layout. Geometry uses layer 0, head 0, band 31; the histogram covers all 896 heads. The reconstruction example varies the t coordinate only. Layer/head selection is fixed before inspection. These local slices illustrate the mechanism and are separate from the all-key evaluation below. This head is a counterexample: its K pair is dispersed and its temporal-slice correlation is -0.04. Strong average concentration does not imply accurate reconstruction in every head.
 
@@ -46,7 +46,7 @@ Here the overline denotes complex conjugation. The model's angles encode the 3D 
 
 The stored evaluation uses 96 sampled queries against all keys in four layers: Wan [0, 5, 15, 29], LTX [0, 5, 14, 27]. Correlations are computed across keys for each query, then averaged within each head. Mean/median correlations are 0.752/0.848 for Wan and 0.724/0.816 for LTX. Centers and evaluation logits come from the same forward pass; this tests within-input reconstruction, not transfer from an independent calibration set. The paper uses logarithmically spaced 1D distances, so these values are not a matched LLM benchmark.
 
-![Reconstruction distributions](out/report/figure-3-reconstruction.png)
+![Reconstruction distributions](figure-3-reconstruction.png)
 
 Figure 3. Distribution of per-head reconstruction correlation, matching the subject of TriAttention Figure 3. Four sampled layers contribute 48 Wan heads and 128 LTX heads. Red dashed lines mark means. These are within-input, all-key measurements, not the paper's distance-balanced protocol.
 
@@ -54,7 +54,7 @@ Figure 3. Distribution of per-head reconstruction correlation, matching the subj
 
 Existing full-pipeline runs encode a real prompt and follow the scheduler for 20 Wan steps or 30 Cog steps, measuring the positive conditioning branch and returning latents. Wan's dominant-band Q/K MRL averages 0.954/0.940 across steps; query MRL rises from 0.938 at step 0 to 0.968 at step 19. Cog's query value remains near 0.83, below its noise-probe value of 0.921; its key value declines from 0.914 to 0.871. The plots show head means, not uncertainty over prompts.
 
-![Real-prompt trajectories](out/report/figure-4-real-trajectories.png)
+![Real-prompt trajectories](figure-4-real-trajectories.png)
 
 Figure 4. Real-prompt concentration over denoising. Solid: dominant pair, selected at each head and step; dashed: whole vector. Blue: Q; orange: K. Each point averages all layer/head cells. The two models use different prompts and trajectories, so this is descriptive evidence, not a controlled RoPE ablation.
 

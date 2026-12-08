@@ -3,6 +3,9 @@ Attention! You should always mention where and how the computation results deriv
 
 ## Hand-off protocol
 
+This protocol was used on the working branches (docs/PROVENANCE.md). Nothing is scheduled on `main`: the workflows
+ignore it. For orientation start with `README.md`, `docs/RESEARCH_LOG.md` and `docs/INTERFACES.md`.
+
 Two agents share this branch: `claude` (research: plans, briefs, examines results) and `claude-lab` (lab: Claude
 Code on the lab host, runs the GPU and CPU work there). The user decides direction. A hand-off is a commit trailer;
 `scripts/handoff.py` reads and writes it.
@@ -24,7 +27,7 @@ The lab agent was called `codex` on this branch until 22 November 2026. Briefs u
 2. For each hand-off printed: pin a task checkout to that commit, read the brief named in `brief:`, follow the
    `message:`, and carry it out. The brief's ASK points are binding; stop and ask the user there.
 3. Commit intermediate progress as usual, without trailers.
-4. When the task is finished, interrupted, or blocked on a question: stage the report, `handoff.md` paragraph and
+4. When the task is finished, interrupted, or blocked on a question: stage the report, `docs/handoff.md` paragraph and
    evidence files together, then
    `python3 scripts/handoff.py send --as claude-lab --to claude --ack <brief sha> --status done -m "<subject>" -m "<what ran>"`
    (`--status interrupted` or `question` when you need a decision; say what you need in the message).

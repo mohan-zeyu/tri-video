@@ -11,7 +11,7 @@ def main():
     parser.add_argument("--scratch", type=Path, required=True)
     args = parser.parse_args()
     repo, scratch = args.repo, args.scratch
-    report = repo / "DISTILL_REPORT.md"
+    report = repo / "docs" / "reports" / "DISTILL_REPORT.md"
     original = report.read_text().split("\n## Long-run results\n", 1)[0]
     lines = ["", "## Long-run results", ""]
 

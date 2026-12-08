@@ -2,7 +2,7 @@
 
 Task list for an agent with the GPU data host: the Wan snapshot, CUDA, and the
 full-sweep archive `out/full-sweep-wan-20261101/`. Results so far and the scope
-of every number are in [`out/rank-scan/README.md`](out/rank-scan/README.md).
+of every number are in [`out/rank-scan/README.md`](../../out/rank-scan/README.md).
 Everything already there was produced on a 4-core CPU container without the
 archive, fp32: weights for all layers; activations for p03 (steps 1, 5, 10,
 15, 20) and p00 (steps 1, 10, 20), every layer; raw tensors for layer 15 on
@@ -225,7 +225,7 @@ without retraining, and the next thing to try is an output-aware factorization
 rather than generation runs.
 
 Two known improvements over this plain joint PCA are listed in
-[`out/rank-scan/RELATED-WORK.md`](out/rank-scan/RELATED-WORK.md) and should be
+[`out/rank-scan/RELATED-WORK.md`](../../out/rank-scan/RELATED-WORK.md) and should be
 tried before concluding "no": rescale K against V before the joint PCA (the
 "K only" and "v only" rows show which side dominates the error), and fit the
 latent to the Q·Kᵀ product instead of to K. Neither is implemented here. Read

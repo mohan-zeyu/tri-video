@@ -1,6 +1,10 @@
 # Complete Wan 3D RoPE experiment
 
-[PDF report](output/pdf/wan-full-sweep-report.pdf) · [Browse every figure](http://127.0.0.1:17841/index.html) · [Per-head CSV](out/full-sweep-wan-20261101/per-head-results.csv)
+> Report of research log 1.3 and 1.4, named `REPORT.md` at the repository root until 8 December 2026. The PDF, the
+> atlas, the per-head CSV and the figures it links to are in the external archive, not in git
+> ([PROVENANCE.md](../PROVENANCE.md)); those links do not resolve here.
+
+[PDF report](../../output/pdf/wan-full-sweep-report.pdf) · [Browse every figure](http://127.0.0.1:17841/index.html) · [Per-head CSV](../../out/full-sweep-wan-20261101/per-head-results.csv)
 
 Four real prompts · 20 denoising steps per prompt · every layer/head/axis · all tokens
 
@@ -34,11 +38,11 @@ The following table pools **4 prompts × 20 steps × 30 layers × 12 heads = 28,
 | h | 0.9271 | 0.9070 | 0.3562 | 0.3259 | 0.7284 |
 | w | 0.9114 | 0.8915 | 0.5278 | 0.5001 | 0.6117 |
 
-![Concentration trajectories](out/full-sweep-wan-20261101/summary/concentration-trajectories.png)
+![Concentration trajectories](../../out/full-sweep-wan-20261101/summary/concentration-trajectories.png)
 
 Each colored line is one prompt. Each point averages selected-pair R over 30 layers and 12 heads at one denoising step; Q and K and the three axes are separated. Every underlying pair R uses all 10,800 tokens. The dominant pair is reselected separately at each prompt/step/layer/head/axis; these curves do not track one fixed band through the trajectory.
 
-![Reconstruction trajectories](out/full-sweep-wan-20261101/summary/reconstruction-trajectories.png)
+![Reconstruction trajectories](../../out/full-sweep-wan-20261101/summary/reconstruction-trajectories.png)
 
 Each colored line is one prompt. Each point averages the full-head per-query reconstruction score over 30 layers and 12 heads, at one step and one axis. Its underlying query correlations use every token as a query and all same-axis-line keys.
 
@@ -54,15 +58,15 @@ D uses the **full 128D head, all 64 pairs**, with Q/K centers averaged over all 
 
 Retained from the previous report: p03, denoising step 20, layer 15, head 0, separately for t/h/w. Layer, head and pair indices are zero-based; denoising steps are numbered 1-20.
 
-![Fixed t example with A/B/C/D](output/full-sweep-wan-20261101/report-figures/fixed-t-abcd.png)
+![Fixed t example with A/B/C/D](../../output/full-sweep-wan-20261101/report-figures/fixed-t-abcd.png)
 
 t: pair 12; pair R_Q=0.791980, R_K=0.802809; full-head mean query r=0.695480.
 
-![Fixed h example with A/B/C/D](output/full-sweep-wan-20261101/report-figures/fixed-h-abcd.png)
+![Fixed h example with A/B/C/D](../../output/full-sweep-wan-20261101/report-figures/fixed-h-abcd.png)
 
 h: pair 39; pair R_Q=0.938053, R_K=0.025757; full-head mean query r=0.725007.
 
-![Fixed w example with A/B/C/D](output/full-sweep-wan-20261101/report-figures/fixed-w-abcd.png)
+![Fixed w example with A/B/C/D](../../output/full-sweep-wan-20261101/report-figures/fixed-w-abcd.png)
 
 w: pair 53; pair R_Q=0.721710, R_K=0.615983; full-head mean query r=0.492262.
 
@@ -78,11 +82,11 @@ For 'best performance', rank **full-head mean per-query r**, separately for each
 | h | p01 | 12 | 29 | 9 | 24 | 0.999989 | 0.999990 | 0.999360 |
 | w | p03 | 2 | 29 | 9 | 47 | 0.999999 | 0.999989 | 0.999973 |
 
-![Best full-head reconstruction along t](output/full-sweep-wan-20261101/report-figures/best_reconstruction-t-abcd.png)
+![Best full-head reconstruction along t](../../output/full-sweep-wan-20261101/report-figures/best_reconstruction-t-abcd.png)
 
-![Best full-head reconstruction along h](output/full-sweep-wan-20261101/report-figures/best_reconstruction-h-abcd.png)
+![Best full-head reconstruction along h](../../output/full-sweep-wan-20261101/report-figures/best_reconstruction-h-abcd.png)
 
-![Best full-head reconstruction along w](output/full-sweep-wan-20261101/report-figures/best_reconstruction-w-abcd.png)
+![Best full-head reconstruction along w](../../output/full-sweep-wan-20261101/report-figures/best_reconstruction-w-abcd.png)
 
 ### 4.3 Best concentrated pair, ranked separately
 
@@ -94,7 +98,7 @@ If 'best pair' means both 2D Q and K are concentrated, maximize min(R_Q,R_K) amo
 | h | p01 | 4 | 29 | 9 | 24 | 0.999992 | 0.999991 |
 | w | p03 | 3 | 28 | 11 | 48 | 1.000000 | 0.999998 |
 
-[All nine A/B/C/D figures, including the strongest-pair examples](output/full-sweep-wan-20261101/report-figures/index.html). [Exact selection definitions, source hashes and values](output/full-sweep-wan-20261101/report-figures/selection.json). No denoising-step or prompt averaging enters any selected example.
+[All nine A/B/C/D figures, including the strongest-pair examples](../../output/full-sweep-wan-20261101/report-figures/index.html). [Exact selection definitions, source hashes and values](../../output/full-sweep-wan-20261101/report-figures/selection.json). No denoising-step or prompt averaging enters any selected example.
 
 ## 5. Layer-by-head MRL across frequency bands
 
@@ -102,11 +106,11 @@ Each heatmap has layer on the y-axis and head on the x-axis. Q and K have separa
 
 High, middle and low frequencies are nearly equal-count thirds sorted by the actual saved RoPE angular frequency, separately within t/h/w. Temporal groups contain 8/7/7 pairs, and height/width groups contain 7/7/7 pairs. The color scale is fixed at 0-1 across all views. The website also exposes individual-pair values, pre/post stages and click-to-select layer/head cells for all 80 prompt/step conditions.
 
-[Complete heatmap appendix](output/full-sweep-wan-20261101/wan-mrl-heatmaps-complete.pdf). All 160 landscape A3 pages are indexed by prompt, step and stage. Each page contains all three axes, both Q/K, all 30 layers and 12 heads, and the three frequency groups.
+[Complete heatmap appendix](../../output/full-sweep-wan-20261101/wan-mrl-heatmaps-complete.pdf). All 160 landscape A3 pages are indexed by prompt, step and stage. Each page contains all three axes, both Q/K, all 30 layers and 12 heads, and the three frequency groups.
 
 The following figures retain the fixed p03, step 20 example. Each cell preserves layer/head identity and averages only its stated frequency pairs. The accompanying tables pool 4 prompts x 20 steps x 30 layers x 12 heads = 28,800 band-mean cells per entry, separately by axis, Q/K and stage.
 
-![t-axis layer-by-head pair MRL](output/full-sweep-wan-20261101/mrl-heatmaps/figures/p03-step-020-t-pre.png)
+![t-axis layer-by-head pair MRL](../../output/full-sweep-wan-20261101/mrl-heatmaps/figures/p03-step-020-t-pre.png)
 
 | Axis | Band | Pair IDs | Q pre | K pre | Q post | K post |
 |---|---|---|---:|---:|---:|---:|
@@ -114,7 +118,7 @@ The following figures retain the fixed p03, step 20 example. Each cell preserves
 | t | middle | 8-14 | 0.5448 | 0.5361 | 0.5443 | 0.5353 |
 | t | low | 15-21 | 0.5684 | 0.5436 | 0.5684 | 0.5436 |
 
-![h-axis layer-by-head pair MRL](output/full-sweep-wan-20261101/mrl-heatmaps/figures/p03-step-020-h-pre.png)
+![h-axis layer-by-head pair MRL](../../output/full-sweep-wan-20261101/mrl-heatmaps/figures/p03-step-020-h-pre.png)
 
 | Axis | Band | Pair IDs | Q pre | K pre | Q post | K post |
 |---|---|---|---:|---:|---:|---:|
@@ -122,7 +126,7 @@ The following figures retain the fixed p03, step 20 example. Each cell preserves
 | h | middle | 29-35 | 0.5417 | 0.5342 | 0.5284 | 0.5181 |
 | h | low | 36-42 | 0.5725 | 0.5478 | 0.5724 | 0.5478 |
 
-![w-axis layer-by-head pair MRL](output/full-sweep-wan-20261101/mrl-heatmaps/figures/p03-step-020-w-pre.png)
+![w-axis layer-by-head pair MRL](../../output/full-sweep-wan-20261101/mrl-heatmaps/figures/p03-step-020-w-pre.png)
 
 | Axis | Band | Pair IDs | Q pre | K pre | Q post | K post |
 |---|---|---|---:|---:|---:|---:|
@@ -130,7 +134,7 @@ The following figures retain the fixed p03, step 20 example. Each cell preserves
 | w | middle | 50-56 | 0.5145 | 0.5193 | 0.5017 | 0.5047 |
 | w | low | 57-63 | 0.5678 | 0.5443 | 0.5678 | 0.5442 |
 
-[Exact frequency groups, summary definitions and source hashes](output/full-sweep-wan-20261101/mrl-heatmaps/manifest.json). Every prompt/step's full 30 x 12 x 64 pair-MRL array is retained under `output/full-sweep-wan-20261101/mrl-heatmaps/data/`.
+[Exact frequency groups, summary definitions and source hashes](../../output/full-sweep-wan-20261101/mrl-heatmaps/manifest.json). Every prompt/step's full 30 x 12 x 64 pair-MRL array is retained under `output/full-sweep-wan-20261101/mrl-heatmaps/data/`.
 
 ## 5.4 Heatmap patterns and averaging scopes
 
@@ -190,7 +194,7 @@ Neighboring steps have median MRL-map correlations of 0.996-0.998. First/last lo
 
 *At each step, average 4 prompts, then correlate the 360 layer/head MRL cells. Neighbor values are medians of 19 adjacent-step comparisons, separately for 18 axis/band/QK views. Endpoint values span the three low-Q axis views. All are pre-RoPE.*
 
-[Computed profiles and source definitions](output/full-sweep-wan-20261101/mrl-heatmaps/pattern-analysis.json).
+[Computed profiles and source definitions](../../output/full-sweep-wan-20261101/mrl-heatmaps/pattern-analysis.json).
 
 ## Interpretation limits
 

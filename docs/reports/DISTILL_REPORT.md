@@ -902,7 +902,7 @@ The native implementation uses 50 text-to-video steps and recommends CFG 6 with 
 
 The original benchmark fixed 20 steps and empty negative conditioning, and later experiments reused its frozen protocol. The initial protocol lacked a sampling-quality comparison. Existing benchmark conclusions have that configuration as their scope. New schedules and conditioning require matching inputs, calibrated means and step-indexed masks across the compared arms.
 
-The measured tables, official-source links, precise protocol, video hashes and frame comparison are in [the saturation findings](distill-results/v000-saturation/README.md). The experiment used 234 GPU-seconds including the model-card download retry.
+The measured tables, official-source links, precise protocol, video hashes and frame comparison are in [the saturation findings](../../distill-results/v000-saturation/README.md). The experiment used 234 GPU-seconds including the model-card download retry.
 
 
 ## Content/position split: means on 42 pairs, NoPE on 22
@@ -963,7 +963,7 @@ Live-weight validation compares full output latents with the native bf16 teacher
 
 The update-1,000 gate passed at 0.077772, below 0.08. Its full optimizer, sampler, Torch CPU/CUDA RNG and EMA state was saved and resumed for updates 1,001–3,000. The final live-weight guided error at this pause is 0.059991. All 302 logged training samples and all 13 validation rows were finite.
 
-![Split42 interim validation beside shared22 and deletion](distill-results/nope/progress-3000/validation-curve.png)
+![Split42 interim validation beside shared22 and deletion](../../distill-results/nope/progress-3000/validation-curve.png)
 
 The median logged optimizer-update duration was 7.107891 seconds, from 302 logged samples, reducing rank durations to their mean first. It excludes validation, export, full-save and logging time. Mean-norm drift from logged update 1 to 3,000 was Q 12.271144 → 12.309043 (+0.30885%) and K 12.714284 → 12.752518 (+0.30071%). These norms include all 128 stored coordinates in each cell and average all 14,400 layer–step–branch–head cells, including exempt cells and unused coordinates. They measure mean-vector magnitudes, without prompt or token averaging at measurement time.
 
@@ -998,7 +998,7 @@ The additional live-weight validation rows below use the same first eight held-o
 | 4250 | 0.025963 | 0.025934 | 0.054435 |
 | 4500 | 0.025709 | 0.025557 | 0.053698 |
 
-![Split42 validation through the interruption](distill-results/nope/progress-interrupted-4590/validation-curve.png)
+![Split42 validation through the interruption](../../distill-results/nope/progress-interrupted-4590/validation-curve.png)
 
 All 453 canonical logged training rows and all 19 validation rows are finite; the final stdout update 4,590 also has finite losses. Mean norms from logged update 1 to saved history update 4,500 changed from Q 12.271144 to 12.317051 (+0.37411%) and K 12.714284 to 12.760779 (+0.36569%). These are Euclidean norms across all 128 stored mean coordinates per cell, equally averaged over all 14,400 layer–step–branch–head cells including exempt cells and unused coordinates, without token or prompt averaging at measurement time. The interrupted invocation's median logged optimizer-update duration was 6.998470 seconds, from rank-mean update timings after 3,000; it excludes validation, exports, full saves and logging. A final allocator peak was not printed by this interrupted invocation.
 
@@ -1044,7 +1044,7 @@ The final live-weight validation guided error is **0.053630**, versus **0.439942
 | 4750 | 0.025564 | 0.025386 | 0.053449 |
 | 5000 | 0.025404 | 0.025122 | 0.053630 |
 
-![Completed split42 validation alongside shared22 and deletion](distill-results/nope/training/validation-curve.png)
+![Completed split42 validation alongside shared22 and deletion](../../distill-results/nope/training/validation-curve.png)
 
 All 504 canonical logged training samples and all 21 validation rows were finite. The full update-5,000 optimizer, sampler, both rank RNG and EMA checkpoint and final EMA export were independently checked. Final export checksums are in `distill-results/nope/training/final-ema.sha256`. The Q/K masks are tensor-equal to selection v3: 42 shared means pairs / 22 complementary NoPE pairs in every cell, disjoint and covering 64, with layer 0 and the first denoising step native. In active cells, each mean is constant across all 10,800 video tokens.
 
@@ -1128,7 +1128,7 @@ The inference-only swaps use 100 original prompt/seed pairs per model, each with
 
 CPU position-bias tables are under `distill-results/nope/bias-tables/`: layers 5, 15 and 25 (zero-based), denoising steps 2, 10 and 18 (one-based), both CFG branches and all 12 heads separately. Each t/h/w table sums only the selected constant pairs on that axis, scaled by 1/√128, as an additive QK logit contribution for query-minus-key grid offsets −11…11 (t) or −29…29 (h/w). It does not average tokens, prompts, heads, branches or steps. Summing the three axes yields the full constant-pair bias. Frequencies use native theta 10,000 with 22/21/21 t/h/w pairs and were cross-checked against the runtime rotary module. Initial means pool all-token post-RMSNorm/pre-RoPE vectors equally over 64 calibration prompts; trained means are the final EMA.
 
-![Individual-head position biases before and after training](distill-results/nope/bias-tables/trained-vs-calibration.png)
+![Individual-head position biases before and after training](../../distill-results/nope/bias-tables/trained-vs-calibration.png)
 
 The figure shows one head (0), conditional branch, denoising step 10, separately for the three layers and axes; JSON retains every requested head/context. The selected-coordinate parameter relative L2 drift is Q 0.061294 and K 0.065904. This ratio pools the 84 selected coordinates in every active layer–step–branch–head cell and divides the norm of the EMA-minus-calibration parameter vector by the calibration norm. It is not the average full-width per-cell norm change reported in C and has no token/prompt average at measurement time.
 
@@ -1191,7 +1191,7 @@ validation 0.1466 -> 0.0316 (min 0.0302 at 4,750), beside shared22 0.0301 -> 0.0
 (both with layer 0 / step 1 exempt). Median 8.15 s per update (about 1.15x the shared22 recipe on the same GPUs),
 peak allocator 21.86 GiB per rank. Mean norms +0.30% (Q and K; live, all 14,400 cells, 128 coordinates).
 
-![Widened-head validation](distill-results/wide/training/validation-curve.png)
+![Widened-head validation](../../distill-results/wide/training/validation-curve.png)
 
 **Videos (D and E2).** 100 original prompts, one fixed seed each, frozen protocol (20 UniPC steps, shift 3, CFG 5,
 empty negative, 45 frames at 480x480); VBench equal prompt means with VBench's own within-video aggregation
@@ -1225,7 +1225,7 @@ split42 0.6460 / 13.134 dB).
 all heads (`distill-results/wide/bias-tables/`): the trained means drifted 2.40% (Q) / 2.21% (K) in relative L2
 (all cells and coordinates pooled), and the trained bias nearly overlays the calibration bias.
 
-![Widened-head position bias](distill-results/wide/bias-tables/trained-vs-calibration.png)
+![Widened-head position bias](../../distill-results/wide/bias-tables/trained-vs-calibration.png)
 
 **Verdict.** The widened student does not reach shared22 quality: on 100 videos it is 0.051 lower in aesthetics and
 0.019 lower in text-video than tuned shared22 (intervals exclude zero), although it is far better than split42 on every
@@ -1273,7 +1273,7 @@ From teacher weights, original tuned shared22 recipe with --include-layer0 --inc
 | 2250 | 0.020564 |
 | 2500 | 0.020078 |
 
-![Validation curve](distill-results/noexempt/training/validation-curve.png)
+![Validation curve](../../distill-results/noexempt/training/validation-curve.png)
 
 Median logged rank-mean optimizer seconds/update: 6.911287, excluding validation/saves. Peak allocator bytes per reported invocation/rank and all arguments are in training/summary.json and args.json. Mean-norm drift: {"q": {"first": 12.271143913269043, "last": 12.27061653137207, "percent": -0.004297740297887209}, "k": {"first": 12.71428394317627, "last": 12.713732719421387, "percent": -0.004335468338967363}}; scope: Per-cell Euclidean norm over all128 stored mean coordinates, equal average over all14400 cells including unused coordinates; no token/prompt average at measurement time. Allocated A+B GPU-hours: 15.189086, including startup, validation, saves/I/O and all attempts. All historical outputs retained.
 
@@ -1379,7 +1379,7 @@ warmup 250, feature weight 0.1, EMA 0.999, seed 20261114. Guided validation (liv
 and saves); peak CUDA allocation 21.54 GiB per rank. Mean norms changed by -0.001% (Q and K; live per-cell norm over
 all 128 stored coordinates, equal average over all cells, first vs last update).
 
-![Shared32 validation](distill-results/shared32/training/validation-curve.png)
+![Shared32 validation](../../distill-results/shared32/training/validation-curve.png)
 
 **Videos.** 100 original prompts, one fixed seed each, frozen protocol (20 UniPC steps, shift 3, CFG 5, empty
 negative, 45 frames at 480x480); frozen teacher reused. VBench equal prompt means with VBench's within-video aggregation
@@ -1425,10 +1425,10 @@ The frozen bf16 Wan2.1 teacher replayed the stored entering states for the split
 
 | Split | Prompts | Layers | Denoising steps | CFG branches | Heads | Cells | Full distributions and maps |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Calibration | 64 (d0000–d0063) | 0–29 | 0–19 | conditional and unconditional | 0–11 | 921,600 | [report.json](distill-results/score-attribution/report.json) · [pair tables](distill-results/score-attribution/REPORT.md) · [figures](distill-results/score-attribution/figures) |
-| Held-out | 32 (d0064–d0095) | 0–29 | 0–19 | conditional and unconditional | 0–11 | 460,800 | [report.json](distill-results/score-attribution-val/report.json) · [pair tables](distill-results/score-attribution-val/REPORT.md) · [figures](distill-results/score-attribution-val/figures) |
+| Calibration | 64 (d0000–d0063) | 0–29 | 0–19 | conditional and unconditional | 0–11 | 921,600 | [report.json](../../distill-results/score-attribution/report.json) · [pair tables](../../distill-results/score-attribution/REPORT.md) · [figures](../../distill-results/score-attribution/figures) |
+| Held-out | 32 (d0064–d0095) | 0–29 | 0–19 | conditional and unconditional | 0–11 | 460,800 | [report.json](../../distill-results/score-attribution-val/report.json) · [pair tables](../../distill-results/score-attribution-val/REPORT.md) · [figures](../../distill-results/score-attribution-val/figures) |
 
-Collection used 3.832 GPU-hours for both cached splits, including the 138.93-second `d0000` pilot with a sampled peak of 7,571 MiB. All 576 full-module attention checks were bit-exact across the 96 prompts at step index 0, layers 0, 15 and 29, both branches, all heads and all output tokens and channels. The pilot's pre-RoPE Q and K pair energies also matched earlier all-token per-cell pair statistics exactly. Calibration is in-sample for selection. The held-out overlay applies the same fixed selections to different prompts. [Calibration audit](distill-results/score-attribution/collection-audit.json) · [Held-out audit](distill-results/score-attribution-val/collection-audit.json)
+Collection used 3.832 GPU-hours for both cached splits, including the 138.93-second `d0000` pilot with a sampled peak of 7,571 MiB. All 576 full-module attention checks were bit-exact across the 96 prompts at step index 0, layers 0, 15 and 29, both branches, all heads and all output tokens and channels. The pilot's pre-RoPE Q and K pair energies also matched earlier all-token per-cell pair statistics exactly. Calibration is in-sample for selection. The held-out overlay applies the same fixed selections to different prompts. [Calibration audit](../../distill-results/score-attribution/collection-audit.json) · [Held-out audit](../../distill-results/score-attribution-val/collection-audit.json)
 
 **Definitions.** Each pair contributes $c_f[i,j]=\langle q^r_i[f],k^r_j[f]\rangle/\sqrt{128}$. The full logit $s[i,j]=\sum_f c_f[i,j]$ sums all 64 pairs. The normalized pre-RoPE Q/K at `attn1.norm_q` and `attn1.norm_k` are rotated with the teacher’s angles and rounded to its bf16 dtype. Row-centred contributions are relative to each query’s mean over all keys, which is constant under that query’s softmax.
 
@@ -1554,7 +1554,7 @@ The first analysis stopped when the old analyzer divided by a tiny denominator f
 | Calibration | 69,728 | 58,982,400 | 17 → 1,720, 18 → 4,352, 19 → 8,864, 20 → 12,453, 21 → 18,705, 41 → 4,586, 42 → 7,768, 62 → 3,979, 63 → 7,301 | 0 |
 | Held-out | 33,701 | 29,491,200 | 17 → 828, 18 → 2,085, 19 → 4,265, 20 → 5,786, 21 → 9,178, 41 → 2,283, 42 → 3,766, 62 → 1,866, 63 → 3,644 | 0 |
 
-Unlisted pairs have zero undefined entries. The analyzer's out-of-interval count uses a 1e−4 tolerance. The original 1% threshold was exceeded by calibration pair 20 (12,453/921,600, 1.3512%), held-out pair 20 (5,786/460,800, 1.2556%). Publication was approved with this limitation documented. Correlation quantiles for these pairs describe the cells where the center-predicted score has enough variation. The share and selection distributions use every cell of each split. [Original stop diagnostic](distill-results/score-attribution/analysis-check-failure.json)
+Unlisted pairs have zero undefined entries. The analyzer's out-of-interval count uses a 1e−4 tolerance. The original 1% threshold was exceeded by calibration pair 20 (12,453/921,600, 1.3512%), held-out pair 20 (5,786/460,800, 1.2556%). Publication was approved with this limitation documented. Correlation quantiles for these pairs describe the cells where the center-predicted score has enough variation. The share and selection distributions use every cell of each split. [Original stop diagnostic](../../distill-results/score-attribution/analysis-check-failure.json)
 
 The MRL histogram counts cell–pair entries by the smaller of the pre-RoPE Q and K mean resultant lengths across the cell’s tokens, and by pooled center-to-actual correlation of that pair’s contribution.
 
@@ -1571,22 +1571,22 @@ The examples fix layer 15, denoising step index 9 and head 0 at the first prompt
 
 | Split | Prompt and CFG branch | Pair | Pooled covariance share | Query covariance quantiles | Pooled advantage share | Query advantage quantiles |
 | --- | --- | --- | --- | --- | --- | --- |
-| Calibration | [d0000 conditional](distill-results/score-attribution/cell-examples/d0000-L15-S09-conditional-H00.txt) | 0 | +0.00252 | [-0.0009 +0.0014 +0.0115] | +0.00358 | [-0.0009 +0.0017 +0.0169] |
-| Calibration | [d0000 conditional](distill-results/score-attribution/cell-examples/d0000-L15-S09-conditional-H00.txt) | 21 | +0.01950 | [-0.0048 +0.0129 +0.0653] | +0.01880 | [-0.0020 +0.0131 +0.0648] |
-| Calibration | [d0000 conditional](distill-results/score-attribution/cell-examples/d0000-L15-S09-conditional-H00.txt) | 42 | +0.01908 | [-0.0044 +0.0147 +0.0580] | +0.01954 | [-0.0017 +0.0155 +0.0556] |
-| Calibration | [d0000 conditional](distill-results/score-attribution/cell-examples/d0000-L15-S09-conditional-H00.txt) | 63 | +0.01845 | [-0.0097 +0.0133 +0.0573] | +0.01993 | [-0.0050 +0.0139 +0.0616] |
-| Calibration | [d0000 unconditional](distill-results/score-attribution/cell-examples/d0000-L15-S09-unconditional-H00.txt) | 0 | +0.00232 | [-0.0008 +0.0013 +0.0106] | +0.00330 | [-0.0009 +0.0015 +0.0155] |
-| Calibration | [d0000 unconditional](distill-results/score-attribution/cell-examples/d0000-L15-S09-unconditional-H00.txt) | 21 | +0.01896 | [-0.0045 +0.0123 +0.0646] | +0.01850 | [-0.0018 +0.0126 +0.0646] |
-| Calibration | [d0000 unconditional](distill-results/score-attribution/cell-examples/d0000-L15-S09-unconditional-H00.txt) | 42 | +0.01765 | [-0.0044 +0.0138 +0.0537] | +0.01848 | [-0.0016 +0.0150 +0.0520] |
-| Calibration | [d0000 unconditional](distill-results/score-attribution/cell-examples/d0000-L15-S09-unconditional-H00.txt) | 63 | +0.01830 | [-0.0090 +0.0132 +0.0562] | +0.01983 | [-0.0049 +0.0138 +0.0604] |
-| Held-out | [d0064 conditional](distill-results/score-attribution-val/cell-examples/d0064-L15-S09-conditional-H00.txt) | 0 | +0.00060 | [-0.0006 +0.0002 +0.0040] | +0.00105 | [-0.0007 +0.0003 +0.0069] |
-| Held-out | [d0064 conditional](distill-results/score-attribution-val/cell-examples/d0064-L15-S09-conditional-H00.txt) | 21 | +0.01580 | [-0.0066 +0.0152 +0.0522] | +0.01784 | [-0.0023 +0.0159 +0.0528] |
-| Held-out | [d0064 conditional](distill-results/score-attribution-val/cell-examples/d0064-L15-S09-conditional-H00.txt) | 42 | +0.02257 | [-0.0066 +0.0196 +0.0717] | +0.02498 | [-0.0020 +0.0198 +0.0740] |
-| Held-out | [d0064 conditional](distill-results/score-attribution-val/cell-examples/d0064-L15-S09-conditional-H00.txt) | 63 | +0.02151 | [-0.0105 +0.0119 +0.0734] | +0.01821 | [-0.0066 +0.0109 +0.0633] |
-| Held-out | [d0064 unconditional](distill-results/score-attribution-val/cell-examples/d0064-L15-S09-unconditional-H00.txt) | 0 | +0.00053 | [-0.0005 +0.0002 +0.0034] | +0.00096 | [-0.0006 +0.0003 +0.0055] |
-| Held-out | [d0064 unconditional](distill-results/score-attribution-val/cell-examples/d0064-L15-S09-unconditional-H00.txt) | 21 | +0.01613 | [-0.0065 +0.0159 +0.0522] | +0.01743 | [-0.0021 +0.0160 +0.0519] |
-| Held-out | [d0064 unconditional](distill-results/score-attribution-val/cell-examples/d0064-L15-S09-unconditional-H00.txt) | 42 | +0.02179 | [-0.0073 +0.0192 +0.0702] | +0.02437 | [-0.0018 +0.0198 +0.0707] |
-| Held-out | [d0064 unconditional](distill-results/score-attribution-val/cell-examples/d0064-L15-S09-unconditional-H00.txt) | 63 | +0.01957 | [-0.0129 +0.0102 +0.0675] | +0.01627 | [-0.0087 +0.0097 +0.0573] |
+| Calibration | [d0000 conditional](../../distill-results/score-attribution/cell-examples/d0000-L15-S09-conditional-H00.txt) | 0 | +0.00252 | [-0.0009 +0.0014 +0.0115] | +0.00358 | [-0.0009 +0.0017 +0.0169] |
+| Calibration | [d0000 conditional](../../distill-results/score-attribution/cell-examples/d0000-L15-S09-conditional-H00.txt) | 21 | +0.01950 | [-0.0048 +0.0129 +0.0653] | +0.01880 | [-0.0020 +0.0131 +0.0648] |
+| Calibration | [d0000 conditional](../../distill-results/score-attribution/cell-examples/d0000-L15-S09-conditional-H00.txt) | 42 | +0.01908 | [-0.0044 +0.0147 +0.0580] | +0.01954 | [-0.0017 +0.0155 +0.0556] |
+| Calibration | [d0000 conditional](../../distill-results/score-attribution/cell-examples/d0000-L15-S09-conditional-H00.txt) | 63 | +0.01845 | [-0.0097 +0.0133 +0.0573] | +0.01993 | [-0.0050 +0.0139 +0.0616] |
+| Calibration | [d0000 unconditional](../../distill-results/score-attribution/cell-examples/d0000-L15-S09-unconditional-H00.txt) | 0 | +0.00232 | [-0.0008 +0.0013 +0.0106] | +0.00330 | [-0.0009 +0.0015 +0.0155] |
+| Calibration | [d0000 unconditional](../../distill-results/score-attribution/cell-examples/d0000-L15-S09-unconditional-H00.txt) | 21 | +0.01896 | [-0.0045 +0.0123 +0.0646] | +0.01850 | [-0.0018 +0.0126 +0.0646] |
+| Calibration | [d0000 unconditional](../../distill-results/score-attribution/cell-examples/d0000-L15-S09-unconditional-H00.txt) | 42 | +0.01765 | [-0.0044 +0.0138 +0.0537] | +0.01848 | [-0.0016 +0.0150 +0.0520] |
+| Calibration | [d0000 unconditional](../../distill-results/score-attribution/cell-examples/d0000-L15-S09-unconditional-H00.txt) | 63 | +0.01830 | [-0.0090 +0.0132 +0.0562] | +0.01983 | [-0.0049 +0.0138 +0.0604] |
+| Held-out | [d0064 conditional](../../distill-results/score-attribution-val/cell-examples/d0064-L15-S09-conditional-H00.txt) | 0 | +0.00060 | [-0.0006 +0.0002 +0.0040] | +0.00105 | [-0.0007 +0.0003 +0.0069] |
+| Held-out | [d0064 conditional](../../distill-results/score-attribution-val/cell-examples/d0064-L15-S09-conditional-H00.txt) | 21 | +0.01580 | [-0.0066 +0.0152 +0.0522] | +0.01784 | [-0.0023 +0.0159 +0.0528] |
+| Held-out | [d0064 conditional](../../distill-results/score-attribution-val/cell-examples/d0064-L15-S09-conditional-H00.txt) | 42 | +0.02257 | [-0.0066 +0.0196 +0.0717] | +0.02498 | [-0.0020 +0.0198 +0.0740] |
+| Held-out | [d0064 conditional](../../distill-results/score-attribution-val/cell-examples/d0064-L15-S09-conditional-H00.txt) | 63 | +0.02151 | [-0.0105 +0.0119 +0.0734] | +0.01821 | [-0.0066 +0.0109 +0.0633] |
+| Held-out | [d0064 unconditional](../../distill-results/score-attribution-val/cell-examples/d0064-L15-S09-unconditional-H00.txt) | 0 | +0.00053 | [-0.0005 +0.0002 +0.0034] | +0.00096 | [-0.0006 +0.0003 +0.0055] |
+| Held-out | [d0064 unconditional](../../distill-results/score-attribution-val/cell-examples/d0064-L15-S09-unconditional-H00.txt) | 21 | +0.01613 | [-0.0065 +0.0159 +0.0522] | +0.01743 | [-0.0021 +0.0160 +0.0519] |
+| Held-out | [d0064 unconditional](../../distill-results/score-attribution-val/cell-examples/d0064-L15-S09-unconditional-H00.txt) | 42 | +0.02179 | [-0.0073 +0.0192 +0.0702] | +0.02437 | [-0.0018 +0.0198 +0.0707] |
+| Held-out | [d0064 unconditional](../../distill-results/score-attribution-val/cell-examples/d0064-L15-S09-unconditional-H00.txt) | 63 | +0.01957 | [-0.0129 +0.0102 +0.0675] | +0.01627 | [-0.0087 +0.0097 +0.0573] |
 
 ### 7. Cross-prompt stability
 
@@ -1761,7 +1761,7 @@ The user assigned this on 25 November 2026, as Part 1 of `DISTILL_PROFILE_PROMPT
 | Backward + optimizer + EMA + FSDP traffic, together | ~1.58 s (46%) | 1.479 s (42.6%) |
 | Loss terms and trajectory loading | | 0.011 s (0.3%) |
 
-![Measured update breakdown](distill-results/profile/measured-update-breakdown.png)
+![Measured update breakdown](../../distill-results/profile/measured-update-breakdown.png)
 
 **Per-update fixed cost.** 0.189 s per update: optimizer 0.147 s, EMA 0.021 s, clip 0.018 s, centre sync and bookkeeping 0.002 s. The intercept of accumulation 1 (P4c, 3.571 s) against accumulation 2 gives 0.204 s, which agrees.
 

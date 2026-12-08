@@ -913,7 +913,7 @@ compression, fit the latent to the attention output rather than to K/V energy
 Prior work on these observations, including a trained MLA for this same model
 (VideoMLA), is summarised in [`RELATED-WORK.md`](RELATED-WORK.md). The ordered
 task list for continuing on the GPU host is
-[`RANK_SCAN_PLAN.md`](../../RANK_SCAN_PLAN.md).
+[`RANK_SCAN_PLAN.md`](../../docs/plans/RANK_SCAN_PLAN.md).
 
 ## 5. Reproduce
 

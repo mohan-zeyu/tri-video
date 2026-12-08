@@ -48,10 +48,23 @@ class CommandTests(unittest.TestCase):
             s = spec(variant=variant, means_pairs=40)
             a = cs.selection_args(s, cs.Paths(s))
             self.assertEqual(a[a.index(flag) + 1], '40', variant)
-            self.assertIn('--include-layer0', a)
-            self.assertIn('--include-step1', a)
-        s = spec(exempt=True)
-        self.assertNotIn('--include-layer0', cs.selection_args(s, cs.Paths(s)))
+            self.assertEqual(json.loads(a[a.index('--bypass') + 1]), {}, variant)      # nothing native
+        s = spec(exempt=True)                              # legacy field: layer 0 and step 1 native
+        a = cs.selection_args(s, cs.Paths(s))
+        self.assertEqual(json.loads(a[a.index('--bypass') + 1]), {'layers': [0], 'steps': [0]})
+        s = spec(bypass={'branches': [1], 'heads': {'3': [0, 5]}})
+        a = cs.selection_args(s, cs.Paths(s))
+        self.assertEqual(json.loads(a[a.index('--bypass') + 1]), {'branches': [1], 'heads': {'3': [0, 5]}})
+
+    def test_policy_selection_is_passed_as_a_spec(self):
+        policy = {'policies': [{'criterion': 'error', 'combine': 'shared', 'pool': [], 'pairs': 16, 'rank': 'lowest', 'role': 'mean'}]}
+        s = spec(selection=policy)
+        self.assertEqual(s['variant_key'], 'policy')
+        a = cs.selection_args(s, cs.Paths(s))
+        self.assertEqual(json.loads(a[a.index('--spec') + 1]), s['selection'])
+        self.assertNotIn('--pairs', a)
+        b = cs.screen_args(s, cs.Paths(s))
+        self.assertEqual(b[b.index('--variants') + 1], 'policy')
 
     def test_train_args(self):
         s = cs.load_spec(SPEC)
@@ -61,8 +74,9 @@ class CommandTests(unittest.TestCase):
         self.assertEqual((v('--steps'), v('--lr'), v('--lr-center'), v('--warmup'), v('--ema'), v('--seed')),
                          ('2500', '1e-05', '0.0002', '250', '0.999', '20261114'))
         self.assertEqual((v('--variant'), v('--center-mode'), v('--stop-after'), v('--budget-seconds')), ('shared', 'mean', '1000', '1234'))
-        for f in ('--resume', '--include-layer0', '--include-step1', '--val-at-start', '--ema-checkpoints', '--resume-state-with-ema'):
+        for f in ('--resume', '--val-at-start', '--ema-checkpoints', '--resume-state-with-ema'):
             self.assertIn(f, a)
+        self.assertEqual(json.loads(v('--bypass')), {})
         self.assertNotIn('--resume', cs.train_args(s, p))
         self.assertTrue(v('--selection').endswith('out/study-shared32/selection/selection.pt'))
 
@@ -70,7 +84,7 @@ class CommandTests(unittest.TestCase):
         s = cs.load_spec(SPEC)
         p = cs.Paths(s)
         a = cs.screen_args(s, p)
-        self.assertIn('--no-exempt', a)
+        self.assertEqual(json.loads(a[a.index('--bypass') + 1]), {})
         self.assertEqual(a[a.index('--variants') + 1], 'shared')
         b = cs.screen_args(s, p, student=True)
         self.assertIn('--student', b)
@@ -82,6 +96,7 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(cs.expected_calls(30, 20, False), {'intervention_calls': 2400, 'nope_calls': 0})
         self.assertEqual(cs.expected_calls(30, 20, True), {'intervention_calls': 2400, 'nope_calls': 1200})
         self.assertEqual(cs.expected_calls(29, 19, False)['intervention_calls'], 2204)
+        self.assertEqual(cs.expected_calls(30, 20, True, branches_active=1), {'intervention_calls': 1200, 'nope_calls': 600})
 
     def record(self, **over):
         sel = {'pairs_per_cell_q': 32.0, 'pairs_per_cell_k': 32.0, 'q_k_intersection_mean': 32.0, 'nope_pairs_per_cell': 0.0,
@@ -92,7 +107,8 @@ class AuditTests(unittest.TestCase):
         rec.update(over)
         return rec
 
-    expect = {'variant': 'shared', 'center_sha256': 'abc', 'exempt': {'layers': [], 'steps': []},
+    bypass = {'layers': [], 'steps': [], 'branches': [], 'heads': {}, 'tokens': None}
+    expect = {'variant': 'shared', 'center_sha256': 'abc', 'exempt': {'layers': [], 'steps': []}, 'bypass': bypass,
               'selection': {'pairs_per_cell_q': 32.0, 'pairs_per_cell_k': 32.0, 'q_k_intersection_mean': 32.0,
                             'nope_pairs_per_cell': 0.0, 'wide_head': False},
               'calls': {'intervention_calls': 2400, 'nope_calls': 0}}
@@ -108,6 +124,9 @@ class AuditTests(unittest.TestCase):
         r = self.record()
         r['environment']['exempt'] = {'layers': [0], 'steps': [0]}
         self.assertIn('exemptions', cs.check_record(r, self.expect, 's32_means', 'mean'))
+        r = self.record()                                  # a record without the field predates bypass rules and passes
+        r['environment']['bypass'] = dict(self.bypass, branches=[1])
+        self.assertIn('bypass rules', cs.check_record(r, self.expect, 's32_means', 'mean'))
         self.assertIn('center mode/hash', cs.check_record(self.record(), self.expect, 's32_means', 'delete'))
 
 
