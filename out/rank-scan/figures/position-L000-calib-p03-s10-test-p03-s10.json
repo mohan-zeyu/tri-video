@@ -1,0 +1,226 @@
+{
+ "calibration": "p03:10",
+ "test": "p03:10",
+ "layer": 0,
+ "tokens": 10800,
+ "scope": "one layer, one test prompt:step; each row is one head; every query against every key; centers are token means of the calibration prompt:step",
+ "source": "raw fp16 captures, fp32 arithmetic",
+ "rows": [
+  {
+   "head": 0,
+   "q_center_energy_share": 0.9640243053436279,
+   "k_center_energy_share": 0.8173044323921204,
+   "logit_residual_variance_share": {
+    "position only": 0.1906745880842209,
+    "position + key content": 0.011158814653754234,
+    "position + query content": 0.18240691721439362,
+    "all but content-content": 0.0027718667406588793
+   },
+   "output_relative_error": {
+    "position only": 0.3273864686489105,
+    "position + key content": 0.04843858256936073,
+    "position + query content": 0.3271254897117615,
+    "all but content-content": 0.04927925392985344
+   },
+   "uniform_attention_error": 0.36744949221611023
+  },
+  {
+   "head": 1,
+   "q_center_energy_share": 0.962812602519989,
+   "k_center_energy_share": 0.9922184348106384,
+   "logit_residual_variance_share": {
+    "position only": 0.010668901726603508,
+    "position + key content": 0.008959700353443623,
+    "position + query content": 0.0017990288324654102,
+    "all but content-content": 8.255953434854746e-05
+   },
+   "output_relative_error": {
+    "position only": 0.04442271962761879,
+    "position + key content": 0.03353602811694145,
+    "position + query content": 0.035960372537374496,
+    "all but content-content": 0.021912667900323868
+   },
+   "uniform_attention_error": 0.7279309034347534
+  },
+  {
+   "head": 2,
+   "q_center_energy_share": 0.9708190560340881,
+   "k_center_energy_share": 0.5799820423126221,
+   "logit_residual_variance_share": {
+    "position only": 0.8047178387641907,
+    "position + key content": 0.012292428873479366,
+    "position + query content": 0.800154983997345,
+    "all but content-content": 0.007200281135737896
+   },
+   "output_relative_error": {
+    "position only": 0.3251926004886627,
+    "position + key content": 0.021413253620266914,
+    "position + query content": 0.3252827227115631,
+    "all but content-content": 0.021444737911224365
+   },
+   "uniform_attention_error": 0.33267542719841003
+  },
+  {
+   "head": 3,
+   "q_center_energy_share": 0.9654362797737122,
+   "k_center_energy_share": 0.622284471988678,
+   "logit_residual_variance_share": {
+    "position only": 0.9701332449913025,
+    "position + key content": 0.013160807080566883,
+    "position + query content": 0.9620886445045471,
+    "all but content-content": 0.005751142278313637
+   },
+   "output_relative_error": {
+    "position only": 0.49503380060195923,
+    "position + key content": 0.022362854331731796,
+    "position + query content": 0.4949879050254822,
+    "all but content-content": 0.02225399576127529
+   },
+   "uniform_attention_error": 0.49511319398880005
+  },
+  {
+   "head": 4,
+   "q_center_energy_share": 0.9819727540016174,
+   "k_center_energy_share": 0.9955437183380127,
+   "logit_residual_variance_share": {
+    "position only": 0.008584478870034218,
+    "position + key content": 0.007167638745158911,
+    "position + query content": 0.001437001978047192,
+    "all but content-content": 1.9709257685462944e-05
+   },
+   "output_relative_error": {
+    "position only": 0.05935337394475937,
+    "position + key content": 0.03055131994187832,
+    "position + query content": 0.05216243490576744,
+    "all but content-content": 0.012730722315609455
+   },
+   "uniform_attention_error": 0.827568769454956
+  },
+  {
+   "head": 5,
+   "q_center_energy_share": 0.9651029109954834,
+   "k_center_energy_share": 0.9935936331748962,
+   "logit_residual_variance_share": {
+    "position only": 0.009132464416325092,
+    "position + key content": 0.007972746156156063,
+    "position + query content": 0.0012178674805909395,
+    "all but content-content": 5.999405402690172e-05
+   },
+   "output_relative_error": {
+    "position only": 0.05605702847242355,
+    "position + key content": 0.0415460541844368,
+    "position + query content": 0.04775441437959671,
+    "all but content-content": 0.02943022921681404
+   },
+   "uniform_attention_error": 0.7560320496559143
+  },
+  {
+   "head": 6,
+   "q_center_energy_share": 0.9000179171562195,
+   "k_center_energy_share": 0.9666639566421509,
+   "logit_residual_variance_share": {
+    "position only": 0.019135700538754463,
+    "position + key content": 0.014762370847165585,
+    "position + query content": 0.006539389491081238,
+    "all but content-content": 0.002224268391728401
+   },
+   "output_relative_error": {
+    "position only": 0.1654190868139267,
+    "position + key content": 0.16249950230121613,
+    "position + query content": 0.164382204413414,
+    "all but content-content": 0.16331875324249268
+   },
+   "uniform_attention_error": 0.5972642302513123
+  },
+  {
+   "head": 7,
+   "q_center_energy_share": 0.956937313079834,
+   "k_center_energy_share": 0.9629942774772644,
+   "logit_residual_variance_share": {
+    "position only": 0.022064702585339546,
+    "position + key content": 0.009725966490805149,
+    "position + query content": 0.013791540637612343,
+    "all but content-content": 0.0015017508994787931
+   },
+   "output_relative_error": {
+    "position only": 0.09129317849874496,
+    "position + key content": 0.07887773960828781,
+    "position + query content": 0.08544211089611053,
+    "all but content-content": 0.07178345322608948
+   },
+   "uniform_attention_error": 0.6152967810630798
+  },
+  {
+   "head": 8,
+   "q_center_energy_share": 0.9570202231407166,
+   "k_center_energy_share": 0.6601008772850037,
+   "logit_residual_variance_share": {
+    "position only": 0.8978074193000793,
+    "position + key content": 0.01839112490415573,
+    "position + query content": 0.8880543112754822,
+    "all but content-content": 0.008697383105754852
+   },
+   "output_relative_error": {
+    "position only": 0.7140761613845825,
+    "position + key content": 0.041505709290504456,
+    "position + query content": 0.7140695452690125,
+    "all but content-content": 0.04129645973443985
+   },
+   "uniform_attention_error": 0.7171666622161865
+  },
+  {
+   "head": 9,
+   "q_center_energy_share": 0.9767443537712097,
+   "k_center_energy_share": 0.7821532487869263,
+   "logit_residual_variance_share": {
+    "position only": 0.37036606669425964,
+    "position + key content": 0.007466101087629795,
+    "position + query content": 0.3658317029476166,
+    "all but content-content": 0.0027859818655997515
+   },
+   "output_relative_error": {
+    "position only": 0.7348291277885437,
+    "position + key content": 0.04415348544716835,
+    "position + query content": 0.7347631454467773,
+    "all but content-content": 0.04369514808058739
+   },
+   "uniform_attention_error": 0.7357559204101562
+  },
+  {
+   "head": 10,
+   "q_center_energy_share": 0.9768050909042358,
+   "k_center_energy_share": 0.9248306155204773,
+   "logit_residual_variance_share": {
+    "position only": 0.03729414939880371,
+    "position + key content": 0.0017694365233182907,
+    "position + query content": 0.03584147244691849,
+    "all but content-content": 0.00033260881900787354
+   },
+   "output_relative_error": {
+    "position only": 0.8306359648704529,
+    "position + key content": 0.05288281291723251,
+    "position + query content": 0.8305903077125549,
+    "all but content-content": 0.048166677355766296
+   },
+   "uniform_attention_error": 1.023389220237732
+  },
+  {
+   "head": 11,
+   "q_center_energy_share": 0.9783181548118591,
+   "k_center_energy_share": 0.9951843619346619,
+   "logit_residual_variance_share": {
+    "position only": 0.007957964204251766,
+    "position + key content": 0.005753627046942711,
+    "position + query content": 0.00223529152572155,
+    "all but content-content": 3.420665962039493e-05
+   },
+   "output_relative_error": {
+    "position only": 0.05941649526357651,
+    "position + key content": 0.033438824117183685,
+    "position + query content": 0.05051760748028755,
+    "all but content-content": 0.014721741899847984
+   },
+   "uniform_attention_error": 0.8386760950088501
+  }
+ ]
+}

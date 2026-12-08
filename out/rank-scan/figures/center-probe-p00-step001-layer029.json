@@ -1,0 +1,514 @@
+{
+ "prompt": "p00",
+ "step": 1,
+ "layer": 29,
+ "tokens": 10800,
+ "source": "raw fp16 capture, fp64 statistics",
+ "scope": "one prompt, one denoising step, one layer; each row is one head; SVD rows are all video tokens; (r90, r99) of 128",
+ "rows": [
+  {
+   "tensor": "k",
+   "head": 0,
+   "position_only_energy_share": 0.9818458768102778,
+   "pre_centered": [
+    10,
+    68
+   ],
+   "post_centered": [
+    12,
+    21
+   ],
+   "post_content": [
+    28,
+    84
+   ],
+   "post_position_only": [
+    11,
+    19
+   ]
+  },
+  {
+   "tensor": "k",
+   "head": 1,
+   "position_only_energy_share": 0.8763228052784361,
+   "pre_centered": [
+    35,
+    93
+   ],
+   "post_centered": [
+    18,
+    81
+   ],
+   "post_content": [
+    53,
+    107
+   ],
+   "post_position_only": [
+    5,
+    13
+   ]
+  },
+  {
+   "tensor": "k",
+   "head": 2,
+   "position_only_energy_share": 0.9671612252072959,
+   "pre_centered": [
+    10,
+    69
+   ],
+   "post_centered": [
+    16,
+    22
+   ],
+   "post_content": [
+    28,
+    84
+   ],
+   "post_position_only": [
+    16,
+    21
+   ]
+  },
+  {
+   "tensor": "k",
+   "head": 3,
+   "position_only_energy_share": 0.9086315361885158,
+   "pre_centered": [
+    29,
+    94
+   ],
+   "post_centered": [
+    17,
+    62
+   ],
+   "post_content": [
+    47,
+    104
+   ],
+   "post_position_only": [
+    11,
+    19
+   ]
+  },
+  {
+   "tensor": "k",
+   "head": 4,
+   "position_only_energy_share": 0.9597452039897119,
+   "pre_centered": [
+    20,
+    82
+   ],
+   "post_centered": [
+    17,
+    27
+   ],
+   "post_content": [
+    39,
+    97
+   ],
+   "post_position_only": [
+    16,
+    21
+   ]
+  },
+  {
+   "tensor": "k",
+   "head": 5,
+   "position_only_energy_share": 0.9333315636823297,
+   "pre_centered": [
+    13,
+    70
+   ],
+   "post_centered": [
+    15,
+    31
+   ],
+   "post_content": [
+    32,
+    88
+   ],
+   "post_position_only": [
+    14,
+    21
+   ]
+  },
+  {
+   "tensor": "k",
+   "head": 6,
+   "position_only_energy_share": 0.7817920735237502,
+   "pre_centered": [
+    35,
+    93
+   ],
+   "post_centered": [
+    36,
+    95
+   ],
+   "post_content": [
+    53,
+    107
+   ],
+   "post_position_only": [
+    6,
+    17
+   ]
+  },
+  {
+   "tensor": "k",
+   "head": 7,
+   "position_only_energy_share": 0.8637999981308655,
+   "pre_centered": [
+    28,
+    91
+   ],
+   "post_centered": [
+    27,
+    92
+   ],
+   "post_content": [
+    46,
+    105
+   ],
+   "post_position_only": [
+    3,
+    14
+   ]
+  },
+  {
+   "tensor": "k",
+   "head": 8,
+   "position_only_energy_share": 0.9198803964767291,
+   "pre_centered": [
+    35,
+    96
+   ],
+   "post_centered": [
+    18,
+    77
+   ],
+   "post_content": [
+    52,
+    107
+   ],
+   "post_position_only": [
+    3,
+    12
+   ]
+  },
+  {
+   "tensor": "k",
+   "head": 9,
+   "position_only_energy_share": 0.9967376700012497,
+   "pre_centered": [
+    6,
+    52
+   ],
+   "post_centered": [
+    4,
+    12
+   ],
+   "post_content": [
+    19,
+    70
+   ],
+   "post_position_only": [
+    4,
+    12
+   ]
+  },
+  {
+   "tensor": "k",
+   "head": 10,
+   "position_only_energy_share": 0.8184582153706966,
+   "pre_centered": [
+    30,
+    90
+   ],
+   "post_centered": [
+    25,
+    81
+   ],
+   "post_content": [
+    49,
+    104
+   ],
+   "post_position_only": [
+    13,
+    21
+   ]
+  },
+  {
+   "tensor": "k",
+   "head": 11,
+   "position_only_energy_share": 0.8733953299242263,
+   "pre_centered": [
+    2,
+    38
+   ],
+   "post_centered": [
+    14,
+    24
+   ],
+   "post_content": [
+    17,
+    59
+   ],
+   "post_position_only": [
+    13,
+    20
+   ]
+  },
+  {
+   "tensor": "q",
+   "head": 0,
+   "position_only_energy_share": 0.9194668900264872,
+   "pre_centered": [
+    5,
+    51
+   ],
+   "post_centered": [
+    15,
+    27
+   ],
+   "post_content": [
+    21,
+    74
+   ],
+   "post_position_only": [
+    13,
+    21
+   ]
+  },
+  {
+   "tensor": "q",
+   "head": 1,
+   "position_only_energy_share": 0.8830228001474213,
+   "pre_centered": [
+    36,
+    93
+   ],
+   "post_centered": [
+    20,
+    78
+   ],
+   "post_content": [
+    53,
+    108
+   ],
+   "post_position_only": [
+    10,
+    19
+   ]
+  },
+  {
+   "tensor": "q",
+   "head": 2,
+   "position_only_energy_share": 0.923565295317123,
+   "pre_centered": [
+    6,
+    56
+   ],
+   "post_centered": [
+    18,
+    28
+   ],
+   "post_content": [
+    24,
+    78
+   ],
+   "post_position_only": [
+    16,
+    21
+   ]
+  },
+  {
+   "tensor": "q",
+   "head": 3,
+   "position_only_energy_share": 0.9250928912648773,
+   "pre_centered": [
+    46,
+    101
+   ],
+   "post_centered": [
+    19,
+    75
+   ],
+   "post_content": [
+    66,
+    114
+   ],
+   "post_position_only": [
+    12,
+    20
+   ]
+  },
+  {
+   "tensor": "q",
+   "head": 4,
+   "position_only_energy_share": 0.9146457437128093,
+   "pre_centered": [
+    21,
+    83
+   ],
+   "post_centered": [
+    18,
+    49
+   ],
+   "post_content": [
+    41,
+    100
+   ],
+   "post_position_only": [
+    14,
+    21
+   ]
+  },
+  {
+   "tensor": "q",
+   "head": 5,
+   "position_only_energy_share": 0.9217114038857981,
+   "pre_centered": [
+    23,
+    85
+   ],
+   "post_centered": [
+    18,
+    57
+   ],
+   "post_content": [
+    43,
+    101
+   ],
+   "post_position_only": [
+    10,
+    20
+   ]
+  },
+  {
+   "tensor": "q",
+   "head": 6,
+   "position_only_energy_share": 0.9155141303621565,
+   "pre_centered": [
+    26,
+    88
+   ],
+   "post_centered": [
+    19,
+    71
+   ],
+   "post_content": [
+    44,
+    103
+   ],
+   "post_position_only": [
+    5,
+    16
+   ]
+  },
+  {
+   "tensor": "q",
+   "head": 7,
+   "position_only_energy_share": 0.9017827825901759,
+   "pre_centered": [
+    29,
+    89
+   ],
+   "post_centered": [
+    19,
+    72
+   ],
+   "post_content": [
+    46,
+    105
+   ],
+   "post_position_only": [
+    8,
+    19
+   ]
+  },
+  {
+   "tensor": "q",
+   "head": 8,
+   "position_only_energy_share": 0.904643186074246,
+   "pre_centered": [
+    34,
+    91
+   ],
+   "post_centered": [
+    22,
+    75
+   ],
+   "post_content": [
+    51,
+    107
+   ],
+   "post_position_only": [
+    8,
+    18
+   ]
+  },
+  {
+   "tensor": "q",
+   "head": 9,
+   "position_only_energy_share": 0.9816077549295477,
+   "pre_centered": [
+    2,
+    17
+   ],
+   "post_centered": [
+    5,
+    12
+   ],
+   "post_content": [
+    8,
+    41
+   ],
+   "post_position_only": [
+    6,
+    12
+   ]
+  },
+  {
+   "tensor": "q",
+   "head": 10,
+   "position_only_energy_share": 0.9191586830246707,
+   "pre_centered": [
+    31,
+    90
+   ],
+   "post_centered": [
+    21,
+    71
+   ],
+   "post_content": [
+    48,
+    106
+   ],
+   "post_position_only": [
+    9,
+    20
+   ]
+  },
+  {
+   "tensor": "q",
+   "head": 11,
+   "position_only_energy_share": 0.9017764784218857,
+   "pre_centered": [
+    24,
+    80
+   ],
+   "post_centered": [
+    20,
+    57
+   ],
+   "post_content": [
+    45,
+    99
+   ],
+   "post_position_only": [
+    16,
+    21
+   ]
+  }
+ ]
+}
