@@ -380,6 +380,70 @@ appended rows are gathered from the projection output, which equals copying thos
 selection variant picks the content pairs. Mode `delete` zeroes the position channel. Nothing exempt. The procedure
 is in `DISTILL_WIDE_PROMPT.md`.
 
+### Score shares across denoising steps (22 November)
+
+A read-only follow-up to the per-pair attention-score attribution on branch `claude/practical-lovelace-yham5v`.
+The published analysis compares steps only as populations of cells. Two CPU scripts read the existing per-prompt
+records: `plot_step_trajectories_pair_score_attribution.py` draws individual pairs against the step for four
+representative heads of every layer (one prompt, one branch, one cell-pair value per point), and
+`step_similarity_pair_score_attribution.py` reports, as quantiles over the prompt × layer × branch × head
+trajectories, how similar a head's 64 shares are between every two steps. No GPU work and no new collection. The
+procedure is in `DISTILL_SCORE_STEPS_PROMPT.md`.
+
+### Score share of the shared32 pairs (22 November)
+
+A read-only addition to the attribution study. `scripts/selection_score_share.py` sums the teacher's per-cell pair
+shares over named pair sets read from selection files, and reports quantiles over prompt × cell entries. The brief
+`DISTILL_SCORE_SHARED32_PROMPT.md` applies it to shared22, shared32 and the ten pairs shared32 adds, on the existing
+calibration and held-out records. CPU only.
+
+### Score share of the replaced pairs inside the students (22 November)
+
+`collect_pair_score_attribution.py --student` replays a trained learned-center student, with its means attached,
+on the stored teacher entering states and records the same per-cell attribution plus the pairs it replaced.
+`selection_score_share.py` then reports, as quantiles over prompt × cell entries, the share of those pairs in the
+student and in the teacher on the same cells, including `attn_score_share`, the plain percentage of the
+attention-weighted raw logit. The brief `DISTILL_SCORE_STUDENTS_PROMPT.md` covers the shared22, shared32 and
+fixed-high students on the first 16 held-out prompts, within 4 GPU-hours.
+
+## One-cell pair scores (23 November 2026)
+
+The owner found the quantile tables too general and pointed out that `attn_score_share` lets positive and
+negative pair scores cancel. First step back to detail: one cell only (prompt d0000, layer 0, step 1, conditional
+branch, head 1, frozen teacher, every query × every key). `scripts/cell_pair_scores.py capture` keeps that head's
+Q/K (`cell.npz`), `scores` writes one row per pair with positive and negative scores summed separately,
+attention-weighted and unweighted, raw and row-centred, plus per-query quantiles, and marks the pairs that
+shared22, shared32 and fixed-high select in this cell. Brief: `DISTILL_SCORE_CELL_PROMPT.md`.
+
+The owner then asked for figures. `scripts/plot_cell_pair_scores.py` draws, for one cell, the positive and
+negative parts per pair, the shares of the absolute score, the quantile spreads, and for ONE query token (grid
+centre) the score map of every pair over the keys of its frame and of its row (pages 5: one colour scale for all
+64 pairs; pages 6: each pair on its own scale). `DISTILL_SCORE_CELL2_PROMPT.md` repeats the cell for prompt
+`d0006`. At layer 0 and step 1 the text has not entered yet (self-attention precedes cross-attention and the
+state is the prompt's initial noise), so the two prompts differ only by their noise sample there.
+
+`DISTILL_SCORE_CELL3_PROMPT.md` (23 November 2026): the owner asked for the same single-cell study at a middle
+step (layer 0, step 10) and at a middle layer (layer 15, step 1), other settings unchanged, for both prompts
+`d0000` and `d0006`. The comparison between the two prompts is computed in the research session from the
+committed `cell.npz` files.
+
+`DISTILL_SCORE_CELL4_PROMPT.md` (23 November 2026): the owner asked for the last layer and the last step. Six
+cells, prompts `d0000` and `d0006`: layer 29 at step 1, layer 0 at step 20, and layer 29 at step 20.
+
+## Text or noise seed? (25 November 2026)
+
+The comparison of prompts `d0000` and `d0006` confounds the text with the initial noise, because each prompt has
+its own seed. `DISTILL_SCORE_SEED_PROMPT.md` separates them with a 2 × 2 design: the two texts crossed with the
+two noise seeds (two control trajectories that must reproduce the stored ones, two crossed ones), nine settings
+(layers 0, 15, 29 × steps 1, 10, 20; conditional branch, head 1), and the six pairwise comparisons per setting
+grouped as same noise / different text, same text / different noise, and both differ. The owner asked that the
+lab agent write the code for this task and run it; the research session reviews code and results.
+
+Narrowed the same day at the owner's request ("Just do it on the layer 15 step 1. Don't run too many"): one
+setting only, layer 15 at step 1. At step 1 the entering state is the initial noise, so the two crossed cells
+need no sampling run: the stored step-1 state of one prompt with the stored text embeddings of the other. The
+two uncrossed cells already exist. The revised `DISTILL_SCORE_SEED_PROMPT.md` replaces the brief of `3cd891d`.
+
 ### Study specs, selection policies and bypass rules (27 November)
 
 Experiments are now data: `configs/studies/<name>.json` holds a `selection` (list of policies: criterion, combine,
