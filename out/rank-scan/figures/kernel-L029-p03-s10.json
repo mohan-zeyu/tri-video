@@ -1,0 +1,227 @@
+{
+ "spec": "p03:10",
+ "layer": 29,
+ "tokens": 10800,
+ "grid": [
+  12,
+  30,
+  30
+ ],
+ "scope": "one layer, one prompt:step; each row is one head; every query against every key; each cell is [min, median, max] over the query tokens of that head of the attention mass on a key set (or of exp(row entropy) for 'effective keys')",
+ "source": "raw fp16 captures; attention recomputed in fp32",
+ "rows": [
+  {
+   "head": 9,
+   "full": {
+    "self": [
+     9.465478414256815e-19,
+     5.670762193155099e-10,
+     1.0
+    ],
+    "box1": [
+     0.9998070020174655,
+     1.0000000055749674,
+     1.0000001553259148
+    ],
+    "same frame": [
+     9.465564968483864e-19,
+     5.670772952668584e-10,
+     1.0000001155033749
+    ],
+    "same site": [
+     0.9980570673947299,
+     0.9999994053443155,
+     1.0000000595504865
+    ],
+    "effective keys": [
+     1.0000000071826596,
+     1.000010515519677,
+     1.0149163268110761
+    ]
+   },
+   "position only": {
+    "self": [
+     1.759283030366987e-08,
+     1.7594977919088706e-08,
+     0.9935397505760193
+    ],
+    "box1": [
+     0.9935388138693422,
+     1.00000004751473,
+     1.0000000673255653
+    ],
+    "same frame": [
+     1.7592839217896416e-08,
+     1.7594986836611158e-08,
+     0.9935400368447959
+    ],
+    "same site": [
+     0.9999995016951833,
+     0.9999995713248189,
+     0.9999998276578294
+    ],
+    "effective keys": [
+     1.0000040871567908,
+     1.0000091102841473,
+     1.0397970887535393
+    ]
+   },
+   "fixed offset": {
+    "modal offset (dt, dh, dw)": [
+     -1,
+     0,
+     0
+    ],
+    "queries with that neighbour": 9900,
+    "of those, strongest key is the neighbour": 9900,
+    "of those, weight on it >= 0.9": 9900,
+    "smallest weight on it where it is strongest": 0.9980570673942566,
+    "hard gather error, queries with neighbour": 1.0331607882108074e-05,
+    "position-only error, queries with neighbour": 1.0321849913452752e-05,
+    "position-only error, queries without neighbour": 0.009899452328681946
+   }
+  },
+  {
+   "head": 0,
+   "full": {
+    "self": [
+     1.2685100955422968e-05,
+     0.0011724545620381832,
+     0.08046235889196396
+    ],
+    "box1": [
+     0.00013769298084298498,
+     0.9365671015274948,
+     0.9998740031013572
+    ],
+    "same frame": [
+     0.00045468464694131683,
+     0.911112325029289,
+     0.9987738516043602
+    ],
+    "same site": [
+     0.00020364483020553583,
+     0.001429017045703418,
+     0.0849642654939089
+    ],
+    "effective keys": [
+     1.2550017237365727,
+     2.4959168571238703,
+     1061.0723743179044
+    ]
+   },
+   "position only": {
+    "self": [
+     0.0015275132609531283,
+     0.0015280109364539385,
+     0.7748388051986694
+    ],
+    "box1": [
+     0.850741579117539,
+     0.9410800418211517,
+     0.9989186241396348
+    ],
+    "same frame": [
+     0.8314462151627727,
+     0.831495575240254,
+     0.9411179867086985
+    ],
+    "same site": [
+     0.0018371738390461356,
+     0.0018372451343249274,
+     0.8233178277878324
+    ],
+    "effective keys": [
+     1.4855464477730524,
+     3.0098497906716006,
+     3.9807644432196043
+    ]
+   },
+   "fixed offset": {
+    "modal offset (dt, dh, dw)": [
+     0,
+     0,
+     1
+    ],
+    "queries with that neighbour": 10440,
+    "of those, strongest key is the neighbour": 10440,
+    "of those, weight on it >= 0.9": 938,
+    "smallest weight on it where it is strongest": 0.5444133281707764,
+    "hard gather error, queries with neighbour": 0.06046786904335022,
+    "position-only error, queries with neighbour": 0.09507353603839874,
+    "position-only error, queries without neighbour": 4.204068183898926
+   }
+  },
+  {
+   "head": 2,
+   "full": {
+    "self": [
+     0.0012599711772054434,
+     0.006569148041307926,
+     0.15638813376426697
+    ],
+    "box1": [
+     0.018195882119471207,
+     0.9813532038686155,
+     0.9993040202282063
+    ],
+    "same frame": [
+     0.05101336320876726,
+     0.9355612086815903,
+     0.99675853119927
+    ],
+    "same site": [
+     0.0013187800216680461,
+     0.007332056588269964,
+     0.18188254682172555
+    ],
+    "effective keys": [
+     1.387328636318792,
+     2.7822264533963925,
+     1801.9284754019093
+    ]
+   },
+   "position only": {
+    "self": [
+     0.008229639381170273,
+     0.008239498361945152,
+     0.7997788190841675
+    ],
+    "box1": [
+     0.917816881598867,
+     0.976436322327485,
+     0.9978129940788809
+    ],
+    "same frame": [
+     0.8747013461450992,
+     0.8750473591433178,
+     0.9539855294768447
+    ],
+    "same site": [
+     0.00940851086368144,
+     0.009414759734946099,
+     0.8383559370233229
+    ],
+    "effective keys": [
+     1.7823537694878837,
+     3.4209108333647102,
+     4.151894453081926
+    ]
+   },
+   "fixed offset": {
+    "modal offset (dt, dh, dw)": [
+     0,
+     1,
+     0
+    ],
+    "queries with that neighbour": 10440,
+    "of those, strongest key is the neighbour": 10440,
+    "of those, weight on it >= 0.9": 89,
+    "smallest weight on it where it is strongest": 0.5814953446388245,
+    "hard gather error, queries with neighbour": 0.08115020394325256,
+    "position-only error, queries with neighbour": 0.07893513888120651,
+    "position-only error, queries without neighbour": 1.9462934732437134
+   }
+  }
+ ]
+}

@@ -17,6 +17,8 @@ out/*-tensors.pt
 # Keep reproducible scripts/configs in git; generated archives are external.
 out/full-sweep-*/
 out/*benchmark*/
+out/distill-*/
+out/learned-center-*/
 out/triattention-pruning-*/
 out/pruning-performance-*/
 output/
@@ -27,3 +29,9 @@ output/
 .env
 .env.*
 !.env.example
+
+# Rank scan: full spectra are regenerable (scripts/rank_weights.py, rank_capture.py);
+# figures, cell values (*.npz) and summaries under out/rank-scan/figures are tracked.
+out/rank-scan/*.pt
+out/rank-scan/acts/
+out/rank-scan/acts-*/

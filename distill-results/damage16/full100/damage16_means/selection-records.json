@@ -1,0 +1,2802 @@
+[
+  {
+    "prompt": {
+      "id": "v000",
+      "text": "lemur eating grass leaves",
+      "category": "animal",
+      "seed": 2026110900,
+      "audit": true
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "fec92b813baef158f88f8dacebc3333274171ba023dd839418ce6327ca499641"
+  },
+  {
+    "prompt": {
+      "id": "v013",
+      "text": "a miniature house",
+      "category": "architecture",
+      "seed": 2026110913,
+      "audit": true
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "326b8b9bad9c8d77231e5ffcdd6e4ce58d6a524dc296ef64dedf7b923ae456b2"
+  },
+  {
+    "prompt": {
+      "id": "v026",
+      "text": "a broccoli soup on wooden table",
+      "category": "food",
+      "seed": 2026110926,
+      "audit": true
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "9231fa24821f283efd9a03d4587c688963719a7554b10763570f693fdb395c04"
+  },
+  {
+    "prompt": {
+      "id": "v039",
+      "text": "a girl pushing the chair while her sister is on the chair",
+      "category": "human",
+      "seed": 2026110939,
+      "audit": true
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "acf8850f068364ab343de5b87638b8eded37c724c256e5952432d6a4791d7e6c"
+  },
+  {
+    "prompt": {
+      "id": "v052",
+      "text": "modern office waiting room",
+      "category": "lifestyle",
+      "seed": 2026110952,
+      "audit": true
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "962342f141960719a4aed4797eb9af38187d7fee85c806ad48d2a76e6c8c8088"
+  },
+  {
+    "prompt": {
+      "id": "v064",
+      "text": "a man holding leaves looking at the camera",
+      "category": "plant",
+      "seed": 2026110964,
+      "audit": true
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "243fa9094fb3d7aff08624de8897329c303601e5616882f20c442bb7fcb4c4da"
+  },
+  {
+    "prompt": {
+      "id": "v076",
+      "text": "fireworks display in the sky at night",
+      "category": "scenery",
+      "seed": 2026110976,
+      "audit": true
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "c07ccc370f6a67d500516219b50b42c57aa403241ae50fabdd1bc64fb5ad8f85"
+  },
+  {
+    "prompt": {
+      "id": "v088",
+      "text": "video of passengers riding a double decker bus during night",
+      "category": "vehicles",
+      "seed": 2026110988,
+      "audit": true
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "bf2cc64ac05a787ae330b5d46bc30856e5be59e4f13e8d6e0d4a9af0f70dca72"
+  },
+  {
+    "prompt": {
+      "id": "v001",
+      "text": "chameleon eating ant",
+      "category": "animal",
+      "seed": 2026110901,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "31ed7717c10447da44ba37a6d8375d4b201d4e4e0a1871d079c9966a5ec7caed"
+  },
+  {
+    "prompt": {
+      "id": "v014",
+      "text": "red paper lantern decorations hanging outside a building",
+      "category": "architecture",
+      "seed": 2026110914,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "5062dfb10fd0fbb619a6d531099f39f994dcdc99f5e75b1e3ff7f567c3712f2a"
+  },
+  {
+    "prompt": {
+      "id": "v027",
+      "text": "a mother preparing food with her kids",
+      "category": "food",
+      "seed": 2026110927,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "7a56a079656bcb36e1dec5654123c226dba48d98554cea6c88d641f28fb75b48"
+  },
+  {
+    "prompt": {
+      "id": "v040",
+      "text": "cab driver talking to passenger",
+      "category": "human",
+      "seed": 2026110940,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "c4af2ca88bfb26db3b8ed3d80bf598e9566bc1f7b771c0e30861b350a893f3bd"
+  },
+  {
+    "prompt": {
+      "id": "v053",
+      "text": "woman painting at home",
+      "category": "lifestyle",
+      "seed": 2026110953,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "b799b24b60a35dc4f087bc564e8d374fe258b75cb71ad0da77bcab3d1a234a7f"
+  },
+  {
+    "prompt": {
+      "id": "v065",
+      "text": "green moss in forest nature",
+      "category": "plant",
+      "seed": 2026110965,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "ee00af2226aa8231ded9c47faf7f992c01a06e2fc9b6c4615987bc7201213615"
+  },
+  {
+    "prompt": {
+      "id": "v077",
+      "text": "video of ocean during daytime",
+      "category": "scenery",
+      "seed": 2026110977,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "bf9b69de0fda4c4a5d2ee603e49c82b554bc3954c833f049b8f3b374b6e784a1"
+  },
+  {
+    "prompt": {
+      "id": "v089",
+      "text": "cargo train traveling on the mountainside",
+      "category": "vehicles",
+      "seed": 2026110989,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "dc9bf66a02fba3a25e0fa605f5f30e666aba9140aad57668923904915fcfd868"
+  },
+  {
+    "prompt": {
+      "id": "v002",
+      "text": "a raccoon climbing a tree",
+      "category": "animal",
+      "seed": 2026110902,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "c990deedafcc9f40fa97948b7986fa741c122cd288c8b50528e94afc4c185eaf"
+  },
+  {
+    "prompt": {
+      "id": "v015",
+      "text": "modern wooden house interior",
+      "category": "architecture",
+      "seed": 2026110915,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "1fc5751d3a4630f1a9559b4978c1e796ad621547f0a7b9b5a6a5c84576017e70"
+  },
+  {
+    "prompt": {
+      "id": "v028",
+      "text": "boy getting a dumpling using chopsticks",
+      "category": "food",
+      "seed": 2026110928,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "01f9f476cbd315ec69f6ba927e3de64ddf80c91b43b6284af63e17a9a3eafa88"
+  },
+  {
+    "prompt": {
+      "id": "v041",
+      "text": "friends talking while on the basketball court",
+      "category": "human",
+      "seed": 2026110941,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "6285f3b960993fe25d781923495ab16e5722c8e886438104e5cfec1f118ed71b"
+  },
+  {
+    "prompt": {
+      "id": "v054",
+      "text": "woman and man in pajamas working from home",
+      "category": "lifestyle",
+      "seed": 2026110954,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "316426310585ebb33c964f9845f6539a4f64de58572cb5b4ea2a7d8fda51361f"
+  },
+  {
+    "prompt": {
+      "id": "v066",
+      "text": "a shadow of a swaying plant",
+      "category": "plant",
+      "seed": 2026110966,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "57ac1fd9c2d767ab7c88cac4eceb45d34945fb43cccefe94b05ac9dd217d983e"
+  },
+  {
+    "prompt": {
+      "id": "v078",
+      "text": "scenery of desert landscape",
+      "category": "scenery",
+      "seed": 2026110978,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "815d7ab1051631f7db9ccbeb4a40a0d46d7b64e777451e09964ffb485ed07e6b"
+  },
+  {
+    "prompt": {
+      "id": "v090",
+      "text": "video of blinking traffic lights",
+      "category": "vehicles",
+      "seed": 2026110990,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "e486d416157107005e7e0907858a379e21c0526b565b198dd903076b3f9777d5"
+  },
+  {
+    "prompt": {
+      "id": "v003",
+      "text": "koala eating leaves from a branch",
+      "category": "animal",
+      "seed": 2026110903,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "1616a57dab721088027f7224eb28cb152052b90893b3205263b5a67df12623fc"
+  },
+  {
+    "prompt": {
+      "id": "v016",
+      "text": "silhouette of a building",
+      "category": "architecture",
+      "seed": 2026110916,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "900fe8557dc3f38e8efac2776e42dbe1c3a5ad20ceeff49b3a8cb6ca7b93a940"
+  },
+  {
+    "prompt": {
+      "id": "v029",
+      "text": "fresh dim sum set up on a bamboo steam tray for cooking",
+      "category": "food",
+      "seed": 2026110929,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "5707a482bc911391c98bf370e644214ee1f95737b25746b2fa7ab1bbedc28a1c"
+  },
+  {
+    "prompt": {
+      "id": "v042",
+      "text": "brother and sister using hammock",
+      "category": "human",
+      "seed": 2026110942,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "0c36ba8008a3b4116b79a3f38ee26bb5368ad8e0c066751bd9b0fbc0fce41eb3"
+  },
+  {
+    "prompt": {
+      "id": "v055",
+      "text": "a toolbox and a paint roller beside a huge package in a room",
+      "category": "lifestyle",
+      "seed": 2026110955,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "05576c2501ff1060c05ff709b48bbac3aa8416f0a9872871ffa200dc01ba255a"
+  },
+  {
+    "prompt": {
+      "id": "v067",
+      "text": "tree with golden leaves",
+      "category": "plant",
+      "seed": 2026110967,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "b2653cc3eaa6a29dee4ceebb9fb493ffaecddd689948da99b969d28fa6a602cf"
+  },
+  {
+    "prompt": {
+      "id": "v079",
+      "text": "sun view through a spider web",
+      "category": "scenery",
+      "seed": 2026110979,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "8f0c27973a0be2aa4fe9157c017d9b3cdd1e0d70d65c81035fa06baeb517ab3c"
+  },
+  {
+    "prompt": {
+      "id": "v091",
+      "text": "a modern railway station in malaysia use for public transportation",
+      "category": "vehicles",
+      "seed": 2026110991,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "cf33b7d6473f0688eefaa05486f05a4ced98381a614b32a4ee0489e65d1e1d97"
+  },
+  {
+    "prompt": {
+      "id": "v004",
+      "text": "paper cut out of a pair of hands a whale and a heart",
+      "category": "animal",
+      "seed": 2026110904,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "87b6d23ef1f11b0ca900a4873fe0ffec42991ad22159b5672fd2bbbefa3dfb40"
+  },
+  {
+    "prompt": {
+      "id": "v017",
+      "text": "candle on a jar and a house figurine on a surface",
+      "category": "architecture",
+      "seed": 2026110917,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "d245488aef71b3f806b58fdd9482690cf0b974d32d64b328b4c4f3f5d28a28b1"
+  },
+  {
+    "prompt": {
+      "id": "v030",
+      "text": "a man eating a donut",
+      "category": "food",
+      "seed": 2026110930,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "c39321771aeaf61d2e11c22cca50a0ceac1db50f83be0a9da0015ba5a1a0a302"
+  },
+  {
+    "prompt": {
+      "id": "v043",
+      "text": "couple dancing with body paint",
+      "category": "human",
+      "seed": 2026110943,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "34cd4bb6d7055ef5409043f4ab676202887d8cc7c3d88c55caa13e1e235bcc2c"
+  },
+  {
+    "prompt": {
+      "id": "v056",
+      "text": "video of a bathroom interior",
+      "category": "lifestyle",
+      "seed": 2026110956,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "5a47251ffc4a84af6f9946210a4b94a4476e26dbe7b1ebcd9130d3402cfd7041"
+  },
+  {
+    "prompt": {
+      "id": "v068",
+      "text": "forest trees and a medieval castle at sunset",
+      "category": "plant",
+      "seed": 2026110968,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "66c244ce4dcdc35608e02fedd48b48c48198b28a1ae517c68e519b5c5190efc7"
+  },
+  {
+    "prompt": {
+      "id": "v080",
+      "text": "scenic view from wooden pathway",
+      "category": "scenery",
+      "seed": 2026110980,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "fd20c74b7f2a55b4f07889fd0b334de3119d43d12d15312f54d4f7127084806c"
+  },
+  {
+    "prompt": {
+      "id": "v092",
+      "text": "drone view of an illuminated bridge across a river",
+      "category": "vehicles",
+      "seed": 2026110992,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "55ade5ed6a4eb2e6c926d4561c5614fd148eb1faed2a7bed331de4092a28df93"
+  },
+  {
+    "prompt": {
+      "id": "v005",
+      "text": "a frog eating an ant",
+      "category": "animal",
+      "seed": 2026110905,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "12f782ec6d6f2214bebc293c282c452a251d6dbc63f481cf581ba3ff65ef8744"
+  },
+  {
+    "prompt": {
+      "id": "v018",
+      "text": "house in village",
+      "category": "architecture",
+      "seed": 2026110918,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "121370641b160f3a0f71c92a04ceb3673cdddfda7e05d669e951e05d28041b72"
+  },
+  {
+    "prompt": {
+      "id": "v031",
+      "text": "preparing a cocktail drink",
+      "category": "food",
+      "seed": 2026110931,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "0bdf59f300035b65623ff4c4f72de80c9ed8d452f51be3c4bbdbb940ace602af"
+  },
+  {
+    "prompt": {
+      "id": "v044",
+      "text": "teacher writing on her notebook",
+      "category": "human",
+      "seed": 2026110944,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "ef66103879e2abdec4c55480ee908ea976b10c7f4ee60fa16e424f9d1e62cd15"
+  },
+  {
+    "prompt": {
+      "id": "v057",
+      "text": "a woman in a locker room",
+      "category": "lifestyle",
+      "seed": 2026110957,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "4f3ee10aa3c543c912dc6ff5388f9c35e442cada497ed53119fd8486ad046120"
+  },
+  {
+    "prompt": {
+      "id": "v069",
+      "text": "flower field near the waterfall",
+      "category": "plant",
+      "seed": 2026110969,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "7bfcdd90fdf78396cd06a06252b7d874fdfb9a0b9f3b31f9d666611c3ef94db5"
+  },
+  {
+    "prompt": {
+      "id": "v081",
+      "text": "close up view of swaying white flowers and leaves",
+      "category": "scenery",
+      "seed": 2026110981,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "ae3e3a4883222a3145cb77b98143adeea4208ff0624f4c5a213ad5163a454993"
+  },
+  {
+    "prompt": {
+      "id": "v093",
+      "text": "man wearing motorcycle helmet looking at the camera",
+      "category": "vehicles",
+      "seed": 2026110993,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "ba21fd26a9e4231569f38c778f48565c7bdf36ff89e65facd44ee1969d17ba71"
+  },
+  {
+    "prompt": {
+      "id": "v006",
+      "text": "a tortoise covered with algae",
+      "category": "animal",
+      "seed": 2026110906,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "785d071ea371b662d2d5f479be992eaa11983ed7015ed2e6b6441f069bb5cf08"
+  },
+  {
+    "prompt": {
+      "id": "v019",
+      "text": "view of the sky through a building",
+      "category": "architecture",
+      "seed": 2026110919,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "faa4f319187b37c6829b2c84eda076b68c26c4a5966f9e41195e5ac04da9c9ab"
+  },
+  {
+    "prompt": {
+      "id": "v032",
+      "text": "grilling a meat on a charcoal grill",
+      "category": "food",
+      "seed": 2026110932,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "7c7af8be1021b8d1970265ef8103da67e523f92125ed6f31ad38228ff8c4a6f8"
+  },
+  {
+    "prompt": {
+      "id": "v045",
+      "text": "a group of campers with a cute dog",
+      "category": "human",
+      "seed": 2026110945,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "572096b4dafca12eece29ad97faaf93294e2109eeba527f650d648307f6e2d21"
+  },
+  {
+    "prompt": {
+      "id": "v058",
+      "text": "aerial shot of interior of the warehouse",
+      "category": "lifestyle",
+      "seed": 2026110958,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "c3bef47d22e0eae58232ef420c1483628886b8dd7e77967ecb65cd2a71962ab9"
+  },
+  {
+    "prompt": {
+      "id": "v070",
+      "text": "a mossy fountain and green plants in a botanical garden",
+      "category": "plant",
+      "seed": 2026110970,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "f3cc0646f56441e839745dbf57f37b4177b7406ce1ce9e08811ea95696719d26"
+  },
+  {
+    "prompt": {
+      "id": "v082",
+      "text": "a bonfire near river",
+      "category": "scenery",
+      "seed": 2026110982,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "9627873c82c6589a683a29996cbdf356a2cbeeb0f505b51855634e56d8da402f"
+  },
+  {
+    "prompt": {
+      "id": "v094",
+      "text": "a woman in a halloween costume posing on a motorcycle",
+      "category": "vehicles",
+      "seed": 2026110994,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "4096a64c61af0635b06c92d422d6c8a6e597c567e2064c1fd7dd5de111f5ec19"
+  },
+  {
+    "prompt": {
+      "id": "v007",
+      "text": "a pig wallowing in mud",
+      "category": "animal",
+      "seed": 2026110907,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "3e43e89509baa25b0661a562d2e9fa1349c3708e8d8d30708de05779d006ea1d"
+  },
+  {
+    "prompt": {
+      "id": "v020",
+      "text": "aerial view of the highway and building in a city",
+      "category": "architecture",
+      "seed": 2026110920,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "e17db23ce753e3fb8311a4a3228ea3ab37689b6fc376895b10fe798ade968a55"
+  },
+  {
+    "prompt": {
+      "id": "v033",
+      "text": "an orange fruit cut in half",
+      "category": "food",
+      "seed": 2026110933,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "442b3a52b2278bfda967cc0dba7ca67de62f545f6e16cf7c35181eae759f6721"
+  },
+  {
+    "prompt": {
+      "id": "v046",
+      "text": "a man video recording the movie in theater",
+      "category": "human",
+      "seed": 2026110946,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "76f2862ed93b1725d564a76934296ef84b8baef53b2f30aabbb8d3e4e4907964"
+  },
+  {
+    "prompt": {
+      "id": "v059",
+      "text": "sunlight inside a room",
+      "category": "lifestyle",
+      "seed": 2026110959,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "d52cba4e6a34823767a1fb5ff3fc2252226a0e21d3b07f8f14efe887a468e1c1"
+  },
+  {
+    "prompt": {
+      "id": "v071",
+      "text": "a woman opening a book with a flower inside",
+      "category": "plant",
+      "seed": 2026110971,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "ef0cc626854a80a02fe50ae8b4f2051302f75328a9a97e9b44a0d6c707c57ee5"
+  },
+  {
+    "prompt": {
+      "id": "v083",
+      "text": "view of the sea from an abandoned building",
+      "category": "scenery",
+      "seed": 2026110983,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "a138483b18149fe514dec401eb4c192c9e41ed82d48c010bdcd35dc707f8698e"
+  },
+  {
+    "prompt": {
+      "id": "v095",
+      "text": "drone footage of a wreck ship on shore",
+      "category": "vehicles",
+      "seed": 2026110995,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "fe5bf382c1e6ee435623fef20516ec3101677dfda2c376e0d9ae54d72e561cce"
+  },
+  {
+    "prompt": {
+      "id": "v008",
+      "text": "spider making a web",
+      "category": "animal",
+      "seed": 2026110908,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "85bae9bc7a88bbe94749613ad79f75f8c9cd43188ec04473a1c1f5328322723f"
+  },
+  {
+    "prompt": {
+      "id": "v021",
+      "text": "city view reflected on a glass building",
+      "category": "architecture",
+      "seed": 2026110921,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "3362c4b68dfbec5dbe7081541d39307e7499c8354222709608ee2540393bbdb2"
+  },
+  {
+    "prompt": {
+      "id": "v034",
+      "text": "grilling a steak on a pan grill",
+      "category": "food",
+      "seed": 2026110934,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "222aa9fe74ba1910c553b08a9611d507e8d91b26bf51aa4ad202ff1dc45775f3"
+  },
+  {
+    "prompt": {
+      "id": "v047",
+      "text": "pregnant woman exercising with trainer",
+      "category": "human",
+      "seed": 2026110947,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "8a0d47d1ce4512cc5409ebfcfddc10de269f994691b7879522836e50e338b9c4"
+  },
+  {
+    "prompt": {
+      "id": "v060",
+      "text": "a person sanitizing an office space using smoke machine",
+      "category": "lifestyle",
+      "seed": 2026110960,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "1a96d017bc17fa210c43620ad8d48878cfbd3709e8ca168b9a6bae67922ce9d2"
+  },
+  {
+    "prompt": {
+      "id": "v072",
+      "text": "trees in the forest during sunny day",
+      "category": "plant",
+      "seed": 2026110972,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "56bd9a51006f18d6861c5281b9d125c880dd67b93f2dcc3ffa9064afa813e3c1"
+  },
+  {
+    "prompt": {
+      "id": "v084",
+      "text": "view of golden domed church",
+      "category": "scenery",
+      "seed": 2026110984,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "10ca765d1f9211313e1eacc1284cfa00960a58da0284f640dfd9bbe7054fb2d0"
+  },
+  {
+    "prompt": {
+      "id": "v096",
+      "text": "boat sailing in the middle of the ocean",
+      "category": "vehicles",
+      "seed": 2026110996,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "d514632667ad286b6ced4d53e7aed3bc53aeef4b96922c8702eb1f368f31d84a"
+  },
+  {
+    "prompt": {
+      "id": "v009",
+      "text": "an american crocodile",
+      "category": "animal",
+      "seed": 2026110909,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "346496a3433711b88f5343c7875005af47b91a475374c5fe8604aaa27c04ad4c"
+  },
+  {
+    "prompt": {
+      "id": "v022",
+      "text": "time lapse footage of the sun light in front of a small house porch",
+      "category": "architecture",
+      "seed": 2026110922,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "7bbbe933808595857dda6c46c61bdd2c9dd41968217360e8dbc06069513790ee"
+  },
+  {
+    "prompt": {
+      "id": "v035",
+      "text": "girl peeling a banana",
+      "category": "food",
+      "seed": 2026110935,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "4e55a5088b4b3ea14dc6256da0ca3f4a0c97e5bc6354744e728539ad7f7bdb75"
+  },
+  {
+    "prompt": {
+      "id": "v048",
+      "text": "a family wearing paper bag masks",
+      "category": "human",
+      "seed": 2026110948,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "b38cef880b9d0e812d73bf53b8ccd307c4bf2db9a6c9c78db4f6f8c5d9c7d359"
+  },
+  {
+    "prompt": {
+      "id": "v061",
+      "text": "a woman recording herself while exercising at home",
+      "category": "lifestyle",
+      "seed": 2026110961,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "83157ffc6e503a9f2dd8fde671736dfb217a963f8020d9ab7e7cf3ec39cc147d"
+  },
+  {
+    "prompt": {
+      "id": "v073",
+      "text": "plucking leaves from plant",
+      "category": "plant",
+      "seed": 2026110973,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "5a825d78b081d95abbb2bf14e3e27bc5585315ae5a8834916ac8a7fec3e0fac9"
+  },
+  {
+    "prompt": {
+      "id": "v085",
+      "text": "waterfalls in between mountain",
+      "category": "scenery",
+      "seed": 2026110985,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "4fe335e687a42b22ec35e62a90ba0963db9de45b2d39114823c7c3885b673e4c"
+  },
+  {
+    "prompt": {
+      "id": "v097",
+      "text": "people in queue to military ship",
+      "category": "vehicles",
+      "seed": 2026110997,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "e4a1d86931c600a520454a4b7733052f32591b2ad2154a6458c0a3af127b75fa"
+  },
+  {
+    "prompt": {
+      "id": "v010",
+      "text": "cat licking another cat",
+      "category": "animal",
+      "seed": 2026110910,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "99b34c2878159565a3d471e713755681335c2efc199edefcb3325ba5ad487d45"
+  },
+  {
+    "prompt": {
+      "id": "v023",
+      "text": "waterfall and house",
+      "category": "architecture",
+      "seed": 2026110923,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "48add3582f12757a409c268d120ecee8051e138ed4c2c1dae9f4e76b660659fc"
+  },
+  {
+    "prompt": {
+      "id": "v036",
+      "text": "pancake with blueberry on the top",
+      "category": "food",
+      "seed": 2026110936,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "6dba40c38ba6a4b86808bf3389d8eb7fa14f48dd53cc0c5cb81219340035fbca"
+  },
+  {
+    "prompt": {
+      "id": "v049",
+      "text": "woman adding honey to the cinnamon rolls",
+      "category": "human",
+      "seed": 2026110949,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "a351368e41fe3df2761f209b297d261c4440a1ca53dae9e152ac91ba85042612"
+  },
+  {
+    "prompt": {
+      "id": "v062",
+      "text": "a family stacking cardboard boxes in a room",
+      "category": "lifestyle",
+      "seed": 2026110962,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "04321850efef1e46381533880bfa3de6533057f04e8c8048d01d1a43120d40f9"
+  },
+  {
+    "prompt": {
+      "id": "v074",
+      "text": "reflection of tree branches",
+      "category": "plant",
+      "seed": 2026110974,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "71146507751ba009f4f09f19ff126843d9a7a06e84fbace95766100081e129e2"
+  },
+  {
+    "prompt": {
+      "id": "v086",
+      "text": "close up view of lighted candles",
+      "category": "scenery",
+      "seed": 2026110986,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "51d9df6863d2c00c5760aa57115397b027d761f7500dd41a23671c3442c6590e"
+  },
+  {
+    "prompt": {
+      "id": "v098",
+      "text": "video of a kayak boat in a river",
+      "category": "vehicles",
+      "seed": 2026110998,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "1f4943b9f1f13bbb75577b0e05f3eff714dbc8bc3f96b27bf954b290e28ad837"
+  },
+  {
+    "prompt": {
+      "id": "v011",
+      "text": "brown chicken hunting for its food",
+      "category": "animal",
+      "seed": 2026110911,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "c70898d9fef8971fe8e639f756d3572f80dfd918d1b421eeb39612e0356b9810"
+  },
+  {
+    "prompt": {
+      "id": "v024",
+      "text": "a beach house built over a seawall protected from the sea waves",
+      "category": "architecture",
+      "seed": 2026110924,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "186958267f8717596ab44d71b8ea3a61666c5c3a7b92a1615eab6d6060c71ca0"
+  },
+  {
+    "prompt": {
+      "id": "v037",
+      "text": "a chef cutting sushi rolls",
+      "category": "food",
+      "seed": 2026110937,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "579af4b95c99e87f1d7c88023497613b5981f62e642f6fb12782db2467d1c7f7"
+  },
+  {
+    "prompt": {
+      "id": "v050",
+      "text": "a child playing with water",
+      "category": "human",
+      "seed": 2026110950,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "02d33e40b351b5db5ab895ae5c7cc263ccfaaddf29a165c6829f042861b597c4"
+  },
+  {
+    "prompt": {
+      "id": "v063",
+      "text": "man doing handstand in indoor garden",
+      "category": "lifestyle",
+      "seed": 2026110963,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "5eee0068390d88ab96b9bbbadddd6f57b24966edbf59e69ecdec462308e5f3df"
+  },
+  {
+    "prompt": {
+      "id": "v075",
+      "text": "a coconut tree by the house",
+      "category": "plant",
+      "seed": 2026110975,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "9daf195fb030f3b73ca5e0dcf02199b89ba6a75d9ee4b0f657bc0248206b7a3a"
+  },
+  {
+    "prompt": {
+      "id": "v087",
+      "text": "a dark clouds over shadowing the full moon",
+      "category": "scenery",
+      "seed": 2026110987,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "c83e2a88626704de8bdc83159aaa147b7882a4916d943163c82a7274fa67e75f"
+  },
+  {
+    "prompt": {
+      "id": "v099",
+      "text": "a white yacht traveling on a river and passing under the bridge",
+      "category": "vehicles",
+      "seed": 2026110999,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "f078d4f41a22d42fe759e75f309d32432d72e1631715de6388c7f3f4b5bb218d"
+  },
+  {
+    "prompt": {
+      "id": "v012",
+      "text": "wild rabbit in a green meadow",
+      "category": "animal",
+      "seed": 2026110912,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "9b2bea182bc99e466a90e675106f07dfc3039e1825f72fa685df4684c33e0b02"
+  },
+  {
+    "prompt": {
+      "id": "v025",
+      "text": "water tower on the desert",
+      "category": "architecture",
+      "seed": 2026110925,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "fe33eda3282419cd12d25ce889996a22accfdd79b8feba69521bdca35fadab4e"
+  },
+  {
+    "prompt": {
+      "id": "v038",
+      "text": "little boy pretending to eat the watermelon",
+      "category": "food",
+      "seed": 2026110938,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "2ed13837abce9950b51bc294cec18450da1a2d756bf36b3fc03246431c44fca9"
+  },
+  {
+    "prompt": {
+      "id": "v051",
+      "text": "a man in a hoodie and woman with a red bandana talking to each other and smiling",
+      "category": "human",
+      "seed": 2026110951,
+      "audit": false
+    },
+    "arm": "damage16_means",
+    "center_mode": "mean",
+    "selection": {
+      "default_high_masks": false,
+      "cell_invariant_masks": false,
+      "pairs_per_cell_q": 16.0,
+      "pairs_per_cell_k": 16.0,
+      "q_k_intersection_mean": 16.0,
+      "nope_pairs_per_cell": 0.0,
+      "wide_head": false,
+      "content_pairs": 0
+    },
+    "exempt": {
+      "layers": [],
+      "steps": []
+    },
+    "intervention_calls": 2400,
+    "nope_calls": 0,
+    "video_sha256": "ccd84de737dd5b14de595908356aa9633365de56c612073295fbcfd675e234a2"
+  }
+]
