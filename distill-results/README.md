@@ -7,14 +7,14 @@ Committed evidence of phases 2 and 3. One folder per study; the log entry of eac
 Scope of the benchmark files: 100 prompts, one seed each, seven VBench dimensions; `baseline` is the teacher.
 Videos, student weights and trajectories are on the lab host, not in git.
 
-| Folder | Study | Dates (Nov 2026) | Log |
+| Folder | Study | Dates of the result commits (November unless stated) | Log |
 |---|---|---|---|
-| `reference.json`, `stage0-timing.json`, `calibration-spread.json` | references and stage 0 | 10-12 | 2.0 |
-| `stage1`, `stage2`, `stage3` | fixed high third: training and validation of the three stages | 12-14 | 2.1 |
-| `static-paired`, `s1-paired`, `student-paired` | fixed high third: benchmarks of the static, stage-1 and stage-3 arms | 12-14 | 2.1 |
-| `dense`, `dense-paired` | dense control (nothing replaced) | 13-14 | 2.1 |
-| `narrow`, `narrow-paired` | narrow control (pairs zeroed before the norm) | 14 | 2.1 |
-| `selection` | per-pair selection and its training-free screens | 14-16 | 2.2 |
+| `reference.json`, `stage0-timing.json`, `calibration-spread.json` | references and stage 0 | 14-15 | 2.0 |
+| `stage1`, `stage2`, `stage3` | fixed high third: training and validation of the three stages | 15 | 2.1 |
+| `static-paired`, `s1-paired`, `student-paired` | fixed high third: benchmarks of the static, stage-1 and stage-3 arms | 14-15 | 2.1 |
+| `dense`, `dense-paired` | dense control (nothing replaced) | 16 | 2.1 |
+| `narrow`, `narrow-paired` | narrow control (pairs zeroed before the norm) | 16-17 | 2.1 |
+| `selection` | per-pair selection and its training-free screens | 16 | 2.2 |
 | `static-shared30` | training-free shared22 and shared32 videos, 30 prompts | 16 | 2.2 |
 | `fast-shared22` | the 500-update attempt at learning rate 3e-5 | 16 | 2.2 |
 | `shared22` | shared22 with the tuned recipe (`benchmark` 30 prompts, `full100` 100) | 16-17 | 2.3 |
@@ -27,9 +27,9 @@ Videos, student weights and trajectories are on the lab host, not in git.
 | `wide` | widened head | 20-21 | 2.10 |
 | `shared32` | 32 pairs, nothing exempt | 21-22 | 2.11 |
 | `hybrid-steps` | teacher on some steps, shared32 student on the others | 25-26 | 2.12 |
-| `profile` | where one optimizer update goes | 26 | 2.13 |
+| `profile` | where one optimizer update goes | 25-26 | 2.13 |
 | `error16`, `damage16` | selection criterion test at 16 pairs | 27-30 | 2.14 |
-| `combined-c` | three-role selections, training-free screen (7 December; lab-side, not reviewed) | | 2.15 |
+| `combined-c` | three-role selections (zero, unrotated, means), training-free screen | 7 Dec | 2.15 |
 | `score-attribution`, `score-attribution-val` | pair-score attribution of the teacher: calibration and held-out prompts | 18-22 | 3.A-3.C |
 | `score-attribution-students` | share of the replaced pairs inside three students | 22 | 3.D |
 | `score-attribution-cell` | twelve single cells and their pairwise comparisons | 23 | 3.F |

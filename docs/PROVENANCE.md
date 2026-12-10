@@ -118,8 +118,10 @@ validation and training splits).
   reached (its messages are restricted to a trusted device), so phase 1 is documented from `docs/handoff.md` and
   the two reports only.
 - `out/rank-scan/RELATED-WORK.md` was collected by a search agent and never re-checked.
-- The lab agent's 7 December additions (`pair_selection.py` role sets, `distill-results/combined-c`) were imported
-  as committed and not reviewed by a research session.
+- The 7 December additions (`zero` role, thresholds, `among`, two criteria in `pair_selection.py`, and
+  `distill-results/combined-c`) were imported as committed. They were made on the lab host at the owner's request,
+  under the owner's git identity, and no research session reviewed them. No test covers the new options; the
+  existing tests show only that the presets are unchanged.
 - The analysis script of research log 3.I was never committed; that entry is a record of a discussion.
 - `.github/workflows/handoff-notify.yml` ignores `main` and `handoff-codex.yml` runs only for the distillation
   branch. Both are inert on `main`.

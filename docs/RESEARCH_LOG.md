@@ -31,6 +31,47 @@ How the numbers got here:
 
 One seed per prompt everywhere. No speed-up was measured in any phase.
 
+## Timeline across topics
+
+The phases below are topics, and each is in date order inside. Phases 2 and 3 ran side by side from 18 to 26
+November, so this table puts every step of every topic in one calendar order. Dates are the commit dates of each step's results (the working branches' commits, mostly in UTC+8). A brief's
+date is its commit date and can be later than the work it describes (2.1). Briefs are listed in
+[briefs/README.md](briefs/README.md).
+
+| Date (2026) | Topic | Step | Log | Brief, plan or spec |
+|---|---|---|---|---|
+| 29-31 Oct | Observation | synthetic-input probe on Wan, LTX, CogVideoX | [1.1](#11-synthetic-input-probe-on-three-models-29-31-october) | |
+| 31 Oct | Observation | real-prompt pipeline probe; later found to be the unconditional pass | [1.2](#12-real-prompt-pipeline-probe-31-october) | |
+| 1-8 Nov | Observation | complete conditional Wan sweep and its analyses | [1.3](#13-complete-conditional-wan-sweep-from-1-november), [1.4](#14-how-the-mrl-pattern-moves-across-steps-heads-and-layers-to-8-november) | [plans/FULL_SWEEP_PLAN.md](plans/FULL_SWEEP_PLAN.md) |
+| 9 Nov | Observation | mean replacement in generation, 100 prompts | [1.5](#15-mean-replacement-in-generation-9-november) | [plans/CENTER_BENCHMARK_PLAN.md](plans/CENTER_BENCHMARK_PLAN.md) |
+| 9 Nov | Observation | audit against the official TriAttention code | [1.6](#16-audit-against-the-official-triattention-code-9-november) | |
+| 9 Nov | Observation | center-guided key pruning, then profiling started and stopped | [1.7](#17-triattention-style-key-pruning-on-base-wan-9-november), [1.8](#18-performance-profiling-of-the-pruning-prototype) | |
+| 13-15 Nov | Distillation | plan, prompts, teacher trajectories, references | [2.0](#20-data-and-references-13-15-november) | [plans/DISTILL_PLAN.md](plans/DISTILL_PLAN.md) |
+| 14-17 Nov | Distillation | fixed high third: static arm, stages 1-3, dense and narrow controls | [2.1](#21-fixed-high-third-three-stages-and-three-controls-14-17-november) | DISTILL_AGENT (14 Nov), DISTILL_CONTROLS (16 Nov) |
+| 16 Nov | Distillation | pair selection by damage; training-free screen | [2.2](#22-choosing-the-pairs-per-cell-16-november) | DISTILL_SELECTION |
+| 16-17 Nov | Distillation | shared22 with a tuned recipe | [2.3](#23-shared22-with-a-tuned-recipe-16-17-november) | |
+| 17 Nov | Distillation | zeros instead of means | [2.4](#24-zeros-instead-of-means-17-november) | |
+| 17-18 Nov | Distillation | removal before the norm | [2.5](#25-removing-the-pairs-before-the-norm-17-18-november) | DISTILL_REMOVAL |
+| 18 Nov | Distillation | means and zeros swapped at inference | [2.6](#26-fine-tune-then-swap-means-and-zeros-18-november) | DISTILL_SWAP |
+| 18 Nov | Attribution | whole-teacher pair-score attribution | [3.A](#3a-attribution-over-the-whole-teacher-18-november) | SCORE_ATTRIBUTION |
+| 19 Nov | Distillation | the benchmark protocol saturates (side note) | [2.7](#27-side-note-the-benchmark-protocol-saturates-19-november) | |
+| 19-20 Nov | Distillation | content/position split with NoPE | [2.8](#28-contentposition-split-with-nope-19-20-november) | DISTILL_NOPE |
+| 20-21 Nov | Distillation | shared22 with nothing exempt | [2.9](#29-shared22-with-nothing-exempt-20-21-november) | DISTILL_NOEXEMPT, AGENT_TAKEOVER |
+| 20-21 Nov | Distillation | widened head | [2.10](#210-widened-head-20-21-november) | DISTILL_WIDE |
+| 21-22 Nov | Distillation | shared32; first study run from a spec | [2.11](#211-shared32-with-nothing-exempt-21-22-november) | `configs/studies/shared32.json` |
+| 22 Nov | Attribution | shares across steps; selected sets in the teacher; inside the students | [3.B](#3b-across-denoising-steps-22-november), [3.C](#3c-share-of-the-selected-sets-in-the-teacher-22-november), [3.D](#3d-inside-the-trained-students-22-november) | DISTILL_SCORE_STEPS, _SHARED32, _STUDENTS |
+| 23 Nov | Attribution | summary document; twelve single cells | [reports/SCORE_ATTRIBUTION_HANDOFF.md](reports/SCORE_ATTRIBUTION_HANDOFF.md), [3.F](#3f-single-cells-23-november) | DISTILL_SCORE_CELL, _CELL2, _CELL3, _CELL4 |
+| 25 Nov | Attribution | text or noise seed; one query; per-query attention change | [3.G](#3g-text-or-noise-seed-25-november), [3.H](#3h-one-query-against-all-keys-25-november), [3.I](#3i-per-query-attention-change-25-november-discussion-only) | DISTILL_SCORE_SEED |
+| 25-26 Nov | Distillation | teacher on the first steps, student on the rest | [2.12](#212-teacher-on-some-steps-student-on-the-others-25-26-november) | DISTILL_PROFILE |
+| 25-26 Nov | Distillation | where one optimizer update goes | [2.13](#213-where-one-optimizer-update-goes-25-26-november) | DISTILL_PROFILE |
+| 27-30 Nov | Distillation | error16 against damage16; selection policies and bypass rules added | [2.14](#214-which-criterion-replacement-error-alone-or-with-partner-energy-27-30-november) | `configs/studies/error16.json`, `damage16.json` |
+| 2 Dec | Rank scan | weights, activations, low-rank latents, positional heads | [4.A-4.E](#phase-4-rank-scan-of-weights-and-activations-2-december) | [plans/RANK_SCAN_PLAN.md](plans/RANK_SCAN_PLAN.md) (GPU part not run) |
+| 7 Dec | Distillation | three-role selections, training-free screen | [2.15](#215-three-role-selections-training-free-screen-only-7-december) | none (shell scripts in the result folder) |
+| 8-10 Dec | | consolidation into one branch; nothing rerun | | [PROVENANCE.md](PROVENANCE.md) |
+
+Phase 1 left few commits (30 October to 9 November); its record is [handoff.md](handoff.md) sections 1-15 and the
+two reports. Exploration that never reached git, such as discussions in chat sessions, is not in this log.
+
 ---
 
 ## Phase 1. Is the TriAttention observation true in video diffusion? (29 October to 9 November)
@@ -148,14 +189,14 @@ live with constants.
 
 ---
 
-## Phase 2. Learned mean-vector distillation (10 to 30 November, one screen on 7 December)
+## Phase 2. Learned mean-vector distillation (13 to 30 November, one screen on 7 December)
 
 The student: after the QK-norm and before RoPE, selected pairs of Q and K are replaced by learned constants
 `mu[layer, step, branch, head]`, and the transformer is fine-tuned against the teacher's velocity. Plan:
 [plans/DISTILL_PLAN.md](plans/DISTILL_PLAN.md). Report with every table: [reports/DISTILL_REPORT.md](reports/DISTILL_REPORT.md).
 Result folders: [`distill-results/`](../distill-results/README.md).
 
-### 2.0 Data and references (10-12 November)
+### 2.0 Data and references (13-15 November)
 
 - 3,641 OpenVid prompts; teacher trajectories for them (137 GB on the lab host); 64 calibration and 32 validation
   prompts, disjoint from the 100 benchmark prompts. 15.8 GPU-hours.
@@ -163,7 +204,7 @@ Result folders: [`distill-results/`](../distill-results/README.md).
   calibrated means 0.350.
 - Evidence: `distill-results/reference.json`, `stage0-timing.json`, `calibration-spread.json`.
 
-### 2.1 Fixed high third: three stages and three controls (12-14 November)
+### 2.1 Fixed high third: three stages and three controls (14-17 November)
 
 Layer 0 and step 1 exempt in this study.
 
@@ -182,7 +223,7 @@ Layer 0 and step 1 exempt in this study.
   dense control does not: the deficit comes from the replacement, not from fine-tuning.
 - The narrow control differs from the student in mode, norm statistics and step coverage; it is not a matched pair.
 
-### 2.2 Choosing the pairs per cell (14-16 November)
+### 2.2 Choosing the pairs per cell (16 November)
 
 - **Idea.** Rank pairs inside each cell by damage = replacement error x partner energy, pooled over the 64
   calibration prompts, and replace the 22 lowest. `shared`: one set for Q and K. `separate`: one set per side.
@@ -305,7 +346,7 @@ recipe. Evidence: `distill-results/v000-saturation`.
 - Evidence: `distill-results/hybrid-steps`. Brief: `briefs/DISTILL_PROFILE_PROMPT.md` part 2. Code: `StepHandover`
   in `scripts/generate_learned_center.py`.
 
-### 2.13 Where one optimizer update goes (26 November)
+### 2.13 Where one optimizer update goes (25-26 November)
 
 - **Ran.** The no-exemption shared22 recipe on two RTX 5090 with FSDP2; 5 warm-up and 30 measured updates per arm;
   timers synchronized at every phase boundary. One sample is one prompt at one step with both CFG branches.
@@ -343,9 +384,30 @@ recipe. Evidence: `distill-results/v000-saturation`.
 
 ### 2.15 Three-role selections, training-free screen only (7 December)
 
-Run by the lab agent and not reviewed by the research session. Selections with three roles (zero by attention-share
-threshold, low third unrotated, mean by relative-damage threshold) screened at thresholds 0.0003, 0.001, 0.003. No
-fine-tune. Evidence: `distill-results/combined-c` (no README; the spec files and shell scripts are the record).
+- **Question (asked by the owner on 7 December).** Can one selection per cell combine the three lines: remove the
+  pairs that carry almost no attention score (phase 3), leave the low-frequency third unrotated (2.8), and replace
+  the lowest-damage pairs that remain by means, with counts free to vary by layer and head?
+- **Selection.** Three policies in order, all `shared` (one set for Q and K), pooled over the 64 calibration prompts,
+  nothing exempt:
+  1. `zero`: every pair whose `attn_own_share` is at most 1e-4. `attn_own_share` is the teacher's own row-centred
+     score variance of the pair over the variance of the whole logit row, every query against every key, averaged
+     over the 64 prompts (`combined-c/score_share.py`, from the phase-3 records).
+  2. `content_nope`: the low third of each axis (t 14-21, h 36-42, w 57-63), minus pairs already zeroed.
+  3. `mean`: every remaining pair whose `damage_rel` (damage over the cell's total pair energy product) is at most
+     the threshold 0.0003, 0.001 or 0.003.
+- **Pairs per cell** (mean over the 14,400 cells of layer x step x branch x head, from `selection-report.json`):
+  zero 6.96, unrotated 18.76 at every threshold; means 0.89, 4.28 and 10.75; rotated content pairs left 37.4, 34.0
+  and 27.5. The zeroed pairs sit mostly in layers 0-2, 5, 20-21 and 27-29 (about 17-40 per cell there, under 2 in
+  most middle layers).
+- **Result, training-free (val, 32 held-out prompts x 20 teacher entering states, static calibration means).**
+  Guided error 0.026, 0.032 and 0.047 for the three thresholds. Same measure as 2.2, where training-free shared22
+  (22 means, nothing unrotated or zeroed) was 0.032. Per branch, conditional 0.0041, 0.0056 and 0.0128.
+- **Not done.** No fine-tune, no video, no benchmark. Whether the unrotated third repeats the NoPE failure of 2.8
+  after training is unknown.
+- **Record.** Code commits `db92a07`, `a333226`, `d751208`, `bd5f420` and results `0c624b3`, made on the lab host
+  under the owner's git identity with no research-session trailer; no research session reviewed them. Evidence:
+  `distill-results/combined-c` (no README: `build_sel.sh`, `screen_c.sh`, the spec files, `sel-*/selection-report.json`
+  and `screen-*/complete.json` are the record).
 
 ### 2.16 Every benchmark arm against the teacher
 

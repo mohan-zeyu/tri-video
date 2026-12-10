@@ -16,13 +16,15 @@ in any phase.** All quality numbers are VBench scores of 100 prompts with one se
 | Which result folder belongs to which study | [distill-results/README.md](distill-results/README.md) |
 | Where this branch came from and what is not in it | [docs/PROVENANCE.md](docs/PROVENANCE.md) |
 | The operational record of each phase, as written at the time | [docs/handoff.md](docs/handoff.md) |
+| Every step of every topic in one calendar order | [docs/RESEARCH_LOG.md, timeline](docs/RESEARCH_LOG.md#timeline-across-topics) |
+| The task briefs sent to the lab agent, by date | [docs/briefs/README.md](docs/briefs/README.md) |
 
 ## The work in four phases
 
 | Phase | Question | Verdict | Report |
 |---|---|---|---|
 | 1. Observation (29 Oct to 9 Nov) | Do pre-RoPE Q/K of Wan, LTX and CogVideoX concentrate per rotary pair, and can the centers stand in for the vectors? | Concentration is real, strongest in high-frequency pairs. Replacing those pairs by their means without training breaks the video. Center-guided key pruning at 75% of the keys lowers imaging quality, ran slower than the teacher as a prototype, and was never compared with random pruning. | [Observation 3.1](docs/reports/OBSERVATION_3_1_REPORT.md), [full sweep](docs/reports/FULL_SWEEP_REPORT.md) |
-| 2. Distillation (10 to 30 Nov) | Can a fine-tuned student run with a third of each head's rotary pairs replaced by constants? | Yes, if the pairs are chosen by their contribution to the logit and not by frequency: 22 of 64 pairs per head, on all layers and steps, at teacher-level scores after 2,500 updates. On those pairs zeros work as well as learned means. | [distillation report](docs/reports/DISTILL_REPORT.md) |
+| 2. Distillation (13 to 30 Nov) | Can a fine-tuned student run with a third of each head's rotary pairs replaced by constants? | Yes, if the pairs are chosen by their contribution to the logit and not by frequency: 22 of 64 pairs per head, on all layers and steps, at teacher-level scores after 2,500 updates. On those pairs zeros work as well as learned means. | [distillation report](docs/reports/DISTILL_REPORT.md) |
 | 3. Attribution (18 to 25 Nov) | Which rotary pairs carry the attention score? | It depends on the layer: about 16-18 high-frequency pairs at layer 0, mostly low-frequency content-following pairs in the middle layers. A share of the score is not a removal criterion. | [attribution hand-off](docs/reports/SCORE_ATTRIBUTION_HANDOFF.md) |
 | 4. Rank scan (2 Dec) | Are the attention weights or activations low rank enough to shrink K/V? | No. Truncating K/V to a low-rank latent changes the attention output well before the energy spectrum suggests. | [out/rank-scan/README.md](out/rank-scan/README.md) |
 

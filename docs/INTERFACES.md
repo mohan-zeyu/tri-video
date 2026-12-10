@@ -91,8 +91,10 @@ pairs a role.
   `spec_hash(spec)`, `PRESETS`.
 - Presets `shared`, `separate`, `pooled`, `split`, `wide`, `fixed_high` reproduce the historical variants exactly
   (tested).
-- `threshold`, `zero`, `among`, `damage_rel`, `attn_own_share` and `fixed_low` were added on 7 December by the lab
-  agent for the combined-selection screen and were not reviewed by the research session.
+- `threshold`, `zero`, `among`, `damage_rel`, `attn_own_share` and `fixed_low` were added on 7 December at the
+  owner's request for the three-role selections (research log 2.15), on the lab host with no research-session
+  review. `attn_own_share` needs `select_pairs.py --score-shares FILE` (per-cell teacher shares from phase 3).
+  Presets are unchanged by them (default `among` is `all`, default size is a pair count).
 - `select_pairs.py --stats DIR --out DIR [--pairs N | --spec JSON] [--bypass JSON]` writes `selection.pt`
   (`["variants"][name]["mask_q" | "mask_k" | "mask_nope" | "mask_zero"]`), `pair-statistics.pt` (the calibration
   for the trainer), `static-<variant>/learned_center.pt` and `selection-report.json`.
